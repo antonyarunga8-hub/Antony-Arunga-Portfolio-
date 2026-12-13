@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /admin/audit-logs
+Disallow: /admin-audit-logs.html
+
+Sitemap: https://myportfolio-202-6.netlify.app/sitemap.xml

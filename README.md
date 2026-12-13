@@ -66,22 +66,18 @@ A modern, full-stack portfolio website showcasing projects, skills, certificates
   </tr>
   <tr>
     <td width="50%" align="center">
-      <b>🦁 Safari Tour Booking Platform</b><br><br>
-      <img src="frontend/assets/images/Safari%20Tour%20Company%20Platform.jpg" alt="Safari Tour Company" width="100%">
+      <b>🦁 Wild Safari Tours</b><br><br>
+      <img src="frontend/assets/images/Safari%20Tour%20Company%20Platform.jpg" alt="Wild Safari Tours" width="100%">
     </td>
     <td width="50%" align="center">
-      <b>☕ Modern Cafe Commerce Platform</b><br><br>
-      <img src="frontend/assets/images/Modern%20Cafe%20Commerce%20Platform1%20Home.jpg" alt="Modern Cafe Commerce" width="100%">
+      <b>☕ Lmonde Cafe</b><br><br>
+      <img src="frontend/assets/images/Modern%20Cafe%20Commerce%20Platform1%20Home.jpg" alt="Lmonde Cafe" width="100%">
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <b>🏛️ Kaisha Ubbaga Foundation (Home)</b><br><br>
-      <img src="frontend/assets/images/Kaisha%20Ubbaga%20Foundation1%20Home.jpg" alt="Kaisha Ubbaga Foundation Home" width="100%">
-    </td>
-    <td width="50%" align="center">
-      <b>🏛️ Kaisha Ubbaga Foundation (Dashboard)</b><br><br>
-      <img src="frontend/assets/images/Kaisha%20Ubbaga%20Foundation%203%20Dashboard.jpg" alt="Kaisha Ubbaga Foundation Dashboard" width="100%">
+    <td colspan="2" align="center">
+      <b>🏛️ Ubbaga Foundation</b><br>
+      <sub>Non-profit foundation platform with M-Pesa donation processing and admin portal. Imagery removed from public preview.</sub>
     </td>
   </tr>
 </table>

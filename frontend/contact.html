@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Contact Antony Arunga - Full Stack Developer. Get in touch for web development projects, collaborations, or freelance opportunities.">
     <title>Contact - Antony Arunga</title>
+    <link rel="canonical" href="https://myportfolio-202-6.netlify.app/contact">
     <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
     <link rel="apple-touch-icon" href="assets/images/favicon.jpg">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
@@ -26,6 +27,7 @@
                 <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
                 <li><a href="about.html" class="hover:text-blue-400 transition">About</a></li>
                 <li><a href="projects.html" class="hover:text-blue-400 transition">Projects</a></li>
+                <li><a href="walkthroughs.html" class="hover:text-blue-400 transition">Walkthroughs</a></li>
                 <li><a href="contact.html" class="hover:text-blue-400 transition active-link">Contact</a></li>
                 </ul>
                 <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-800 transition" aria-label="Toggle theme">
@@ -171,8 +173,27 @@
                         </div>
                     </div>
 
-                    <!-- Resume Download -->
-                    <div class="bg-white rounded-xl shadow-lg p-6 fade-in" style="animation-delay: 0.3s">
+                    <!-- WhatsApp Direct Contact CTA -->
+                    <div class="bg-gradient-to-r from-emerald-600 to-green-700 text-white rounded-xl shadow-lg p-6 fade-in" style="animation-delay: 0.25s">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/20 p-3 rounded-lg">
+                                <i class="fab fa-whatsapp text-3xl"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="text-xl font-bold mb-1">WhatsApp Direct Chat</h4>
+                                <p class="text-emerald-100 text-sm mb-4">
+                                    Prefer instant messaging? Start a direct WhatsApp conversation (opens WhatsApp Web or Mobile App).
+                                </p>
+                                <a href="https://wa.me/254702398699?text=Hello%20Antony%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20or%20opportunity." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-5 py-2.5 rounded-lg font-bold hover:bg-emerald-50 transition shadow">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                    <span>Chat on WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resume Download (Gated by SHOW_RESUME_SECTION) -->
+                    <div id="contact-resume-card" class="bg-white rounded-xl shadow-lg p-6 fade-in resume-gated hidden" data-resume-gate="true" style="animation-delay: 0.3s">
                         <div class="flex items-start">
                             <div class="bg-blue-100 p-3 rounded-lg mr-4">
                                 <i class="fas fa-file-pdf text-blue-600 text-3xl"></i>
@@ -230,6 +251,7 @@
     </footer>
 </div>
 
+    <script src="js/config.js"></script>
     <script src="js/main.js"></script>
     <script src="js/chatbot.js"></script>
 </body>

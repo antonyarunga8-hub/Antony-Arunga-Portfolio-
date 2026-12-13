@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Contact Delivery Audit Logs — Admin</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/space-theme.css">
+</head>
+<body class="bg-gray-950 text-slate-100 min-h-screen flex flex-col">
+    <!-- Auth Gate -->
+    <div id="audit-login-gate" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4">
+        <div class="cosmic-card w-full max-w-md p-8 rounded-2xl border border-slate-700/80 shadow-2xl">
+            <h1 class="text-2xl font-bold text-white text-center mb-1">Admin Audit Logs</h1>
+            <p class="text-xs text-blue-400 font-semibold uppercase tracking-wider text-center mb-6">Protected Server-Side Access</p>
+            <form id="audit-login-form" class="space-y-4">
+                <input type="text" id="audit-user" required placeholder="Admin username" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white">
+                <input type="password" id="audit-pass" required placeholder="Admin password" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white">
+                <div id="audit-login-error" class="hidden text-red-400 text-sm bg-red-950/60 border border-red-800 p-3 rounded-lg"></div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition">Sign In</button>
+            </form>
+            <div class="mt-4 text-center">
+                <a href="admin.html" class="text-xs text-slate-400 hover:text-blue-400">&larr; Back to Admin Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Audit Console -->
+    <div id="audit-content" class="hidden flex-1 flex flex-col">
+        <header class="bg-gray-900 border-b border-slate-800 px-4 py-3 sticky top-0 z-40">
+            <div class="container mx-auto flex flex-wrap justify-between items-center gap-3">
+                <div>
+                    <h1 class="text-xl font-bold text-white">Contact Delivery Audit Logs</h1>
+                    <p class="text-xs text-slate-400">Verified delivery statuses, retry history &amp; authorized exports</p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button id="export-csv-btn" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+                        <i class="fas fa-download mr-1"></i>Export CSV
+                    </button>
+                    <a href="admin.html" class="px-3 py-2 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">Main Admin</a>
+                    <button id="audit-logout-btn" class="px-3 py-2 rounded-lg border border-red-800 bg-red-950/40 text-red-300 text-xs">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8 flex-1 space-y-6">
+            <!-- KPIs -->
+            <section class="grid grid-cols-2 lg:grid-cols-6 gap-4">
+                <div class="cosmic-card p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400 uppercase">Total</p><p id="kpi-total" class="text-2xl font-bold text-white">0</p></div>
+                <div class="cosmic-card p-4 rounded-xl border border-slate-800"><p class="text-xs text-emerald-400 uppercase">Delivered</p><p id="kpi-delivered" class="text-2xl font-bold text-emerald-400">0</p></div>
+                <div class="cosmic-card p-4 rounded-xl border border-slate-800"><p class="text-xs text-red-400 uppercase">Failed</p><p id="kpi-failed" class="text-2xl font-bold text-red-400">0</p></div>
+                <div class="cosmic-card p-4 rounded-xl border border-slate-800"><p class="text-xs text-amber-400 uppercase">Pending</p><p id="kpi-pending" class="text-2xl font-bold text-amber-400">0</p></div>
+                <div class="cosmic-card p-4 rounded-xl border border-slate-800"><p class="text-xs text-blue-400 uppercase">Success Rate</p><p id="kpi-rate" class="text-2xl font-bold text-blue-400">0%</p></div>
+                <div class="cosmic-card p-4 rounded-xl border border-slate-800"><p class="text-xs text-purple-400 uppercase">Retries</p><p id="kpi-retries" class="text-2xl font-bold text-purple-400">0</p></div>
+            </section>
+
+            <!-- Filters -->
+            <section class="cosmic-card p-4 rounded-xl border border-slate-800 flex flex-wrap gap-3 items-end">
+                <div class="flex-1 min-w-[200px]">
+                    <label class="block text-xs text-slate-400 mb-1">Search</label>
+                    <input id="filter-search" type="text" placeholder="Name, email, message, provider ref..." class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Status</label>
+                    <select id="filter-status" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white">
+                        <option value="">All Statuses</option>
+                        <option value="DELIVERED">DELIVERED</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="ACCEPTED">ACCEPTED</option>
+                        <option value="FAILED">FAILED</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">From</label>
+                    <input id="filter-from" type="date" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">To</label>
+                    <input id="filter-to" type="date" class="px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white">
+                </div>
+                <button id="apply-filters-btn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold">Apply</button>
+            </section>
+
+            <!-- Table -->
+            <section class="cosmic-card rounded-xl border border-slate-800 overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-900 text-slate-400 text-xs uppercase border-b border-slate-800">
+                        <tr>
+                            <th class="px-4 py-3">ID</th>
+                            <th class="px-4 py-3">Timestamp (UTC)</th>
+                            <th class="px-4 py-3">Channel</th>
+                            <th class="px-4 py-3">Sender</th>
+                            <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">Provider Ref</th>
+                            <th class="px-4 py-3">Retries</th>
+                            <th class="px-4 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="audit-tbody" class="divide-y divide-slate-800"></tbody>
+                </table>
+                <div class="p-4 flex justify-between items-center text-xs text-slate-400 border-t border-slate-800">
+                    <span id="pagination-info">Page 1 of 1</span>
+                    <div class="flex gap-2">
+                        <button id="prev-page" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white">Prev</button>
+                        <button id="next-page" class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 text-white">Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Details Modal -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+        <div class="cosmic-card max-w-2xl w-full p-6 rounded-2xl border border-slate-700 max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-white">Submission Details</h2>
+                <button onclick="document.getElementById('detail-modal').classList.add('hidden')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+            </div>
+            <div id="detail-body" class="space-y-3 text-sm text-slate-300"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        (function () {
+            const API = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.API_BASE_URL) || 'http://localhost:5000/api';
+            let token = localStorage.getItem('arunga_admin_token') || '';
+            let currentPage = 1;
+            let totalPages = 1;
+            let lastLogs = [];
+
+            const badgeClass = (status) => {
+                if (status === 'DELIVERED') return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+                if (status === 'FAILED') return 'bg-red-500/20 text-red-300 border-red-500/40';
+                return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+            };
+
+            async function verifyAndInit() {
+                if (!token) return;
+                try {
+                    const r = await fetch(`${API}/admin/verify`, { headers: { Authorization: `Bearer ${token}` } });
+                    if (r.ok) {
+                        document.getElementById('audit-login-gate').classList.add('hidden');
+                        document.getElementById('audit-content').classList.remove('hidden');
+                        loadLogs(1);
+                    }
+                } catch (e) { /* keep gate visible */ }
+            }
+
+            document.getElementById('audit-login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const err = document.getElementById('audit-login-error');
+                err.classList.add('hidden');
+                try {
+                    const r = await fetch(`${API}/admin/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: document.getElementById('audit-user').value.trim(),
+                            password: document.getElementById('audit-pass').value
+                        })
+                    });
+                    const data = await r.json();
+                    if (!r.ok) throw new Error(data.error || 'Authentication failed');
+                    token = data.token;
+                    localStorage.setItem('arunga_admin_token', token);
+                    verifyAndInit();
+                } catch (ex) {
+                    err.textContent = ex.message;
+                    err.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('audit-logout-btn').addEventListener('click', () => {
+                localStorage.removeItem('arunga_admin_token');
+                location.reload();
+            });
+
+            async function loadLogs(page) {
+                currentPage = page;
+                const q = new URLSearchParams({
+                    page: String(page),
+                    per_page: '15',
+                    search: document.getElementById('filter-search').value.trim(),
+                    status: document.getElementById('filter-status').value,
+                    date_from: document.getElementById('filter-from').value,
+                    date_to: document.getElementById('filter-to').value
+                });
+                const r = await fetch(`${API}/admin/audit-logs?${q}`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                if (!r.ok) return;
+                const data = await r.json();
+                lastLogs = data.logs || [];
+                const s = data.summary || {};
+                document.getElementById('kpi-total').textContent = s.total_submissions ?? 0;
+                document.getElementById('kpi-delivered').textContent = s.delivered ?? 0;
+                document.getElementById('kpi-failed').textContent = s.failed ?? 0;
+                document.getElementById('kpi-pending').textContent = s.pending ?? 0;
+                document.getElementById('kpi-rate').textContent = `${s.success_rate ?? 0}%`;
+                document.getElementById('kpi-retries').textContent = s.total_retries ?? 0;
+
+                totalPages = data.pagination ? data.pagination.pages : 1;
+                document.getElementById('pagination-info').textContent = `Page ${currentPage} of ${totalPages} (${data.pagination?.total || 0} records)`;
+
+                const tbody = document.getElementById('audit-tbody');
+                if (!lastLogs.length) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">No audit records match your filters.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = lastLogs.map((row) => `
+                    <tr class="hover:bg-slate-900/50">
+                        <td class="px-4 py-3 font-mono text-xs">#${row.id}</td>
+                        <td class="px-4 py-3 text-xs text-slate-400">${(row.created_at || '').replace('T', ' ').slice(0, 19)}</td>
+                        <td class="px-4 py-3 text-xs">${row.channel || 'web_form'}</td>
+                        <td class="px-4 py-3"><div class="font-semibold text-white">${row.name}</div><div class="text-xs text-slate-400">${row.email}</div></td>
+                        <td class="px-4 py-3"><span class="px-2.5 py-0.5 text-xs font-bold border rounded-full ${badgeClass(row.delivery_status)}">${row.delivery_status}</span></td>
+                        <td class="px-4 py-3 font-mono text-xs text-slate-300">${row.provider_reference || '—'}</td>
+                        <td class="px-4 py-3 text-xs">${row.retry_count || 0}</td>
+                        <td class="px-4 py-3 flex gap-2">
+                            <button onclick="window.__viewAudit(${row.id})" class="px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 text-blue-300">Details</button>
+                            <button onclick="window.__retryAudit(${row.id})" class="px-2.5 py-1 text-xs rounded bg-blue-600/30 hover:bg-blue-600/50 text-blue-200">Retry</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            window.__viewAudit = (id) => {
+                const row = lastLogs.find((x) => x.id === id);
+                if (!row) return;
+                document.getElementById('detail-body').innerHTML = `
+                    <p><strong>Submission ID:</strong> #${row.id}</p>
+                    <p><strong>Status:</strong> ${row.delivery_status}</p>
+                    <p><strong>Provider Reference:</strong> ${row.provider_reference || 'None'}</p>
+                    <p><strong>Error Reason:</strong> ${row.error_reason || 'None'}</p>
+                    <p><strong>Message:</strong><br><span class="text-slate-200 whitespace-pre-wrap">${row.message}</span></p>
+                    <p><strong>Retry History:</strong></p>
+                    <pre class="bg-slate-900 p-3 rounded-lg text-xs overflow-x-auto">${row.retry_history || '[]'}</pre>
+                `;
+                document.getElementById('detail-modal').classList.remove('hidden');
+            };
+
+            window.__retryAudit = async (id) => {
+                await fetch(`${API}/admin/audit-logs/${id}/retry`, {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                loadLogs(currentPage);
+            };
+
+            document.getElementById('apply-filters-btn').addEventListener('click', () => loadLogs(1));
+            document.getElementById('prev-page').addEventListener('click', () => { if (currentPage > 1) loadLogs(currentPage - 1); });
+            document.getElementById('next-page').addEventListener('click', () => { if (currentPage < totalPages) loadLogs(currentPage + 1); });
+            document.getElementById('export-csv-btn').addEventListener('click', () => {
+                window.open(`${API}/admin/audit-logs/export?token=${encodeURIComponent(token)}`, '_blank');
+            });
+
+            verifyAndInit();
+        })();
+    </script>
+</body>
+</html>

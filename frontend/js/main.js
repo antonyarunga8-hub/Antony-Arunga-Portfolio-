@@ -243,18 +243,38 @@ async function handleContactForm(e) {
         const result = await response.json();
 
         if (response.ok) {
-            messageDiv.innerHTML = `
-                <div class="message-success fade-in">
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-2xl mr-3"></i>
-                        <div>
-                            <h4 class="font-bold">Message Sent Successfully!</h4>
-                            <p>Thank you for reaching out. I'll get back to you soon.</p>
+            const status = result.delivery_status || 'PENDING';
+            const subId = result.submission_id ? ` (Ref #${result.submission_id})` : '';
+            if (status === 'DELIVERED') {
+                messageDiv.innerHTML = `
+                    <div class="message-success fade-in">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-2xl mr-3"></i>
+                            <div>
+                                <h4 class="font-bold">Message Delivered${subId}</h4>
+                                <p>${result.message || 'Confirmed delivered by the mail server.'}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `;
-            document.getElementById('contact-form').reset();
+                `;
+                document.getElementById('contact-form').reset();
+            } else if (status === 'PENDING' || status === 'ACCEPTED') {
+                messageDiv.innerHTML = `
+                    <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 fade-in">
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-2xl mr-3 mt-0.5 text-amber-400"></i>
+                            <div>
+                                <h4 class="font-bold">Submission Recorded — Pending Email Delivery${subId}</h4>
+                                <p class="text-sm">${result.message || 'Your message is saved, but email delivery confirmation is pending provider setup.'}</p>
+                                <p class="text-xs mt-2">Need an instant reply? <a href="https://wa.me/${(window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.WHATSAPP_PHONE) || '254702398699'}?text=${encodeURIComponent('Hello Antony, I just submitted a message via your portfolio.')}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-emerald-300">Chat on WhatsApp</a></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('contact-form').reset();
+            } else {
+                throw new Error(result.message || 'Email delivery failed. Please retry or reach out directly.');
+            }
         } else {
             throw new Error(result.error || 'Failed to send message');
         }
@@ -435,10 +455,54 @@ function initDarkMode() {
     });
 }
 
+// Apply SHOW_RESUME_SECTION visibility gate
+function applyResumeVisibilityGate() {
+    const show = Boolean(window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.SHOW_RESUME_SECTION === true);
+    document.querySelectorAll('.resume-gated, [data-resume-gate="true"]').forEach(el => {
+        if (show) {
+            el.classList.remove('hidden');
+        } else {
+            el.classList.add('hidden');
+            el.setAttribute('aria-hidden', 'true');
+        }
+    });
+}
+
+// Inject Floating WhatsApp Contact Button (Direct wa.me redirect)
+function initFloatingWhatsApp() {
+    if (document.getElementById('floating-whatsapp-btn')) return;
+    const phone = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.WHATSAPP_PHONE) || '';
+    if (!phone) return;
+    const msg = encodeURIComponent('Hello Antony, I visited your portfolio and would like to connect.');
+    const btn = document.createElement('a');
+    btn.id = 'floating-whatsapp-btn';
+    btn.href = `https://wa.me/${phone}?text=${msg}`;
+    btn.target = '_blank';
+    btn.rel = 'noopener noreferrer';
+    btn.setAttribute('aria-label', 'Chat on WhatsApp (opens WhatsApp)');
+    btn.title = 'Chat on WhatsApp (direct redirect)';
+    btn.style.cssText = 'position:fixed;bottom:24px;left:24px;z-index:45;width:54px;height:54px;border-radius:9999px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 10px 25px rgba(22,163,74,0.4);transition:transform 0.2s ease;';
+    btn.innerHTML = '<i class="fab fa-whatsapp"></i>';
+    btn.addEventListener('mouseenter', () => { btn.style.transform = 'scale(1.08)'; });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = 'scale(1)'; });
+    document.body.appendChild(btn);
+}
+
 // Initialize page
 document.addEventListener('DOMContentLoaded', function() {
     // Track page visit
     trackPageVisit();
+
+    // Enforce resume visibility flag
+    applyResumeVisibilityGate();
+
+    // Render centralized experience, education & training data if containers exist
+    if (window.PORTFOLIO_EXPERIENCE_DATA) {
+        window.PORTFOLIO_EXPERIENCE_DATA.renderHomepageExperience('homepage-experience-grid');
+        window.PORTFOLIO_EXPERIENCE_DATA.renderExperienceTimeline('experience-timeline-container');
+        window.PORTFOLIO_EXPERIENCE_DATA.renderEducationSection('education-container');
+        window.PORTFOLIO_EXPERIENCE_DATA.renderTrainingSection('training-container');
+    }
     
     // Initialize dark mode
     initDarkMode();
@@ -457,6 +521,7 @@ document.addEventListener('DOMContentLoaded', function() {
     animateProgressBars();
     initCounters();
     initBackToTop();
+    initFloatingWhatsApp();
     updateActiveNav();
 
     // Add fade-in animation to main content
@@ -482,11 +547,13 @@ window.addEventListener('resize', () => {
     }, 250);
 });
 
-// Performance optimization: Lazy load images
+// Performance optimization: Lazy load images (only swap when data-src is explicitly set)
 if ('loading' in HTMLImageElement.prototype) {
-    const images = document.querySelectorAll('img[loading="lazy"]');
+    const images = document.querySelectorAll('img[loading="lazy"][data-src]');
     images.forEach(img => {
-        img.src = img.dataset.src;
+        if (img.dataset.src) {
+            img.src = img.dataset.src;
+        }
     });
 } else {
     // Fallback for browsers that don't support lazy loading

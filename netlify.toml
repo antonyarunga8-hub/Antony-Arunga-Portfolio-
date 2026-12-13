@@ -17,7 +17,21 @@
   status = 200
 
 [[redirects]]
+  from = "/walkthroughs"
+  to = "/walkthroughs.html"
+  status = 200
+
+[[redirects]]
+  from = "/walkthroughs/*"
+  to = "/walkthrough.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/audit-logs"
+  to = "/admin-audit-logs.html"
+  status = 200
+
+[[redirects]]
   from = "/admin"
   to = "/admin.html"
   status = 200
-

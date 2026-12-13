@@ -32,10 +32,10 @@ projects_data = [
         "completed"
     ),
     (
-        "Modern Cafe Commerce Platform",
-        "Full-stack e-commerce shopping web application built with React, Vite, and Material-UI. Features product catalog, cart, order management, and admin dashboard.",
+        "Lmonde Cafe",
+        "Full-stack brand website, frictionless online ordering, delivery/pickup infrastructure, CRM tools, and restaurant admin dashboard.",
         "React,TypeScript,Vite,Material-UI,Tailwind CSS",
-        "https://github.com/antonyarunga8-hub/apseshopping-react",
+        "https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app",
         "assets/images/Modern Cafe Commerce Platform1 Home.jpg",
         "completed"
     ),
@@ -56,7 +56,7 @@ projects_data = [
         "completed"
     ),
     (
-        "AI4SMES Africa Platform",
+        "AI4SMEs Automation Platform",
         "Pan-African AI business operating system empowering African SMEs with digital automation tools, multilingual assistant, and WhatsApp Business OS simulator.",
         "React 18,Vite,Tailwind CSS,Python,PyTorch",
         "https://github.com/antonyarunga8-hub/AI4SMES",
@@ -80,15 +80,15 @@ projects_data = [
         "completed"
     ),
     (
-        "Kaisha Ubbaga Foundation",
+        "Ubbaga Foundation",
         "Official non-profit foundation web platform supporting ethical leadership and community empowerment in Vihiga County with M-Pesa donation processing and admin portal.",
         "PHP 8,MySQL,M-Pesa API,JavaScript,HTML5",
         "https://github.com/antonyarunga8-hub/Kaisha-Ubbaga-Foundation-",
-        "assets/images/Kaisha Ubbaga Foundation1 Home.jpg",
+        "",
         "completed"
     ),
     (
-        "Wild Safari Tours Booking Platform",
+        "Wild Safari Tours",
         "Modern safari tour booking and reservation platform with tour package management, customer reviews, photo gallery, and serverless Firebase booking management.",
         "HTML5,CSS3,JavaScript,Firebase Cloud Functions",
         "https://github.com/antonyarunga8-hub/Safari-tour-company-",

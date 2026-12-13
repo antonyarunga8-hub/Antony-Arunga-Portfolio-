@@ -645,7 +645,7 @@ img {
 /* Back to Top Button */
 .back-to-top {
     position: fixed;
-    bottom: 2rem;
+    bottom: 6rem;
     right: 2rem;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
@@ -836,4 +836,23 @@ textarea {
     gap: 4px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     z-index: 10;
+}
+
+/* Accessibility: Respect reduced motion preferences & keyboard focus */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
 }

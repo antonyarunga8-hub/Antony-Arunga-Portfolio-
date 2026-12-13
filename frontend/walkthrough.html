@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detailed architecture walkthrough for a private or commercial software project by Antony Arunga.">
+    <title>Project Walkthrough - Antony Arunga</title>
+    <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="assets/css/space-theme.css">
+</head>
+<body class="bg-gray-950 text-slate-100">
+    <nav class="bg-gray-900/95 text-white p-4 sticky top-0 z-50 shadow-lg backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center flex-wrap gap-3">
+            <div class="flex items-center gap-3">
+                <img src="assets/images/favicon.jpg" alt="Antony Arunga Logo" class="w-9 h-9 md:w-10 md:h-10 rounded-lg object-cover shadow-sm ring-1 ring-white/10">
+                <a href="index.html" class="text-xl md:text-2xl font-bold gradient-text">Antony Arunga</a>
+            </div>
+            <div class="flex items-center gap-3 md:gap-6">
+                <ul class="flex space-x-3 md:space-x-6 text-sm md:text-base font-medium">
+                    <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-blue-400 transition">About</a></li>
+                    <li><a href="projects.html" class="hover:text-blue-400 transition">Projects</a></li>
+                    <li><a href="walkthroughs.html" class="hover:text-blue-400 transition active-link">Walkthroughs</a></li>
+                    <li><a href="contact.html" class="hover:text-blue-400 transition">Contact</a></li>
+                </ul>
+                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-800 transition" aria-label="Toggle theme">
+                    <i class="fas fa-sun text-lg md:text-xl" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cosmic-bg relative overflow-hidden py-14 min-h-screen">
+        <main class="container mx-auto px-4 max-w-4xl">
+            <a href="walkthroughs.html" class="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 text-sm font-semibold mb-8">
+                <i class="fas fa-arrow-left"></i> Back to All Walkthroughs
+            </a>
+            <div id="walkthrough-detail"></div>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/walkthroughs-data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            let slug = params.get('slug');
+            if (!slug) {
+                const match = window.location.pathname.match(/\/walkthroughs\/([^\/?#]+)/);
+                if (match) slug = decodeURIComponent(match[1]);
+            }
+            const items = window.PORTFOLIO_WALKTHROUGHS || [];
+            const w = items.find((item) => item.slug === slug);
+            const target = document.getElementById('walkthrough-detail');
+
+            if (!w) {
+                target.innerHTML = `
+                    <div class="cosmic-card rounded-2xl p-10 text-center border border-slate-700/60">
+                        <i class="fas fa-compass text-5xl text-slate-400 mb-4"></i>
+                        <h1 class="text-3xl font-bold text-white mb-3">Walkthrough Not Found</h1>
+                        <p class="text-slate-300 mb-6">The requested project walkthrough does not exist or has been moved.</p>
+                        <a href="walkthroughs.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold">Browse Walkthroughs</a>
+                    </div>`;
+                return;
+            }
+
+            document.title = `${w.title} Walkthrough - Antony Arunga`;
+            const mediaBlock = w.videoUrl
+                ? `<div class="rounded-xl overflow-hidden border border-slate-700 aspect-video"><iframe src="${w.videoUrl}" title="${w.title} Demo" class="w-full h-full" allowfullscreen></iframe></div>`
+                : `<div class="rounded-xl border border-dashed border-slate-600 bg-slate-900/60 p-10 text-center">
+                        <i class="fas fa-video-slash text-4xl text-slate-400 mb-3"></i>
+                        <h3 class="text-lg font-bold text-white mb-1">Demo Video Placeholder</h3>
+                        <p class="text-slate-400 text-sm">No verified walkthrough video URL is published yet. Source code remains private to protect architecture and client security.</p>
+                   </div>`;
+
+            const related = items.filter((i) => (w.relatedSlugs || []).includes(i.slug));
+
+            target.innerHTML = `
+                <article class="space-y-8">
+                    <header class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-500/20 text-blue-300 border border-blue-500/40 text-xs font-bold px-3 py-1 rounded-full">${w.category}</span>
+                            <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-3 py-1 rounded-full">${w.status}</span>
+                        </div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">${w.title}</h1>
+                        <p class="text-blue-400 text-lg mb-4">${w.subtitle}</p>
+                        <p class="text-slate-300 leading-relaxed mb-4">${w.introduction}</p>
+                        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+                            <i class="fas fa-info-circle mr-2"></i><strong>Status Disclosure:</strong> ${w.statusNote}
+                        </div>
+                        ${w.productUrl ? `
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <a href="${w.productUrl}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition">
+                                <i class="fas fa-cube mr-2"></i>Explore Product on ArungaStudio
+                            </a>
+                            <a href="${w.checkoutUrl}" target="_blank" rel="noopener noreferrer" class="border border-indigo-400 text-indigo-300 hover:bg-indigo-600/20 px-6 py-3 rounded-xl font-semibold transition">
+                                <i class="fas fa-shopping-cart mr-2"></i>Go to Checkout
+                            </a>
+                        </div>` : ''}
+                    </header>
+
+                    <section class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
+                        <h2 class="text-2xl font-bold text-white mb-4">Demonstration Media</h2>
+                        ${mediaBlock}
+                    </section>
+
+                    <section class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
+                        <h2 class="text-2xl font-bold text-white mb-4">Architecture &amp; System Design</h2>
+                        <ul class="list-disc list-inside space-y-2 text-slate-300 text-sm">
+                            ${w.architecture.map((a) => `<li>${a}</li>`).join('')}
+                        </ul>
+                        <h3 class="text-lg font-bold text-white mt-6 mb-3">Technology Stack</h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${w.techStack.map((t) => `<span class="project-badge">${t}</span>`).join('')}
+                        </div>
+                    </section>
+
+                    <section class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
+                        <h2 class="text-2xl font-bold text-white mb-4">Key Features &amp; Implementation Status</h2>
+                        <div class="space-y-3">
+                            ${w.features.map((f) => `
+                                <div class="flex justify-between items-center p-3 rounded-lg bg-slate-900/60 border border-slate-700/60 gap-4 flex-wrap">
+                                    <span class="text-slate-200 text-sm font-medium">${f.name}</span>
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-blue-300 border border-slate-600">${f.state}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="cosmic-card rounded-2xl p-6 border border-slate-700/60">
+                            <h3 class="text-lg font-bold text-white mb-2">Engineering Challenge</h3>
+                            <p class="text-slate-300 text-sm">${w.challenges}</p>
+                        </div>
+                        <div class="cosmic-card rounded-2xl p-6 border border-slate-700/60">
+                            <h3 class="text-lg font-bold text-white mb-2">Key Decision</h3>
+                            <p class="text-slate-300 text-sm">${w.decisions}</p>
+                        </div>
+                        <div class="cosmic-card rounded-2xl p-6 border border-slate-700/60">
+                            <h3 class="text-lg font-bold text-white mb-2">Lessons &amp; Outcomes</h3>
+                            <p class="text-slate-300 text-sm">${w.lessons}</p>
+                        </div>
+                    </section>
+
+                    ${related.length ? `
+                    <section class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
+                        <h2 class="text-xl font-bold text-white mb-4">Related Walkthroughs</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${related.map((r) => `
+                                <a href="walkthrough.html?slug=${encodeURIComponent(r.slug)}" class="block p-4 rounded-xl bg-slate-900/60 border border-slate-700/60 hover:border-blue-500 transition">
+                                    <div class="font-bold text-white">${r.title}</div>
+                                    <div class="text-xs text-slate-400 mt-1">${r.category} · ${r.status}</div>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </section>` : ''}
+                </article>
+            `;
+        })();
+    </script>
+</body>
+</html>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore Antony Arunga's portfolio of web development projects.">
     <title>Projects - Antony Arunga</title>
+    <link rel="canonical" href="https://myportfolio-202-6.netlify.app/projects">
     <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
     <link rel="apple-touch-icon" href="assets/images/favicon.jpg">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
@@ -49,6 +50,7 @@
                 <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
                 <li><a href="about.html" class="hover:text-blue-400 transition">About</a></li>
                 <li><a href="projects.html" class="hover:text-blue-400 transition active-link">Projects</a></li>
+                <li><a href="walkthroughs.html" class="hover:text-blue-400 transition">Walkthroughs</a></li>
                 <li><a href="contact.html" class="hover:text-blue-400 transition">Contact</a></li>
                 </ul>
                 <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-800 transition" aria-label="Toggle theme">
@@ -100,6 +102,9 @@
             </button>
             <button class="filter-btn" onclick="filterProjects('aiml', this)">
                 AI/ML
+            </button>
+            <button class="filter-btn" onclick="filterProjects('arungastudio', this)">
+                ArungaStudio
             </button>
         </div>
 
@@ -156,10 +161,10 @@
                     </div>
                 </div>
 
-                <!-- Modern Cafe Platform -->
+                <!-- Lmonde Cafe Platform -->
                 <div class="project-card cosmic-card rounded-2xl shadow-xl overflow-hidden group border border-slate-700/60" data-category="web">
-                    <div class="relative overflow-hidden h-64 cursor-pointer" onclick="openGallery('Modern Cafe Commerce Platform', ['Modern Cafe Commerce Platform1 Home.jpg', 'Modern Cafe Commerce Platform2 About us.jpg'])">
-                        <img src="assets/images/Modern Cafe Commerce Platform1 Home.jpg" alt="Modern Cafe Commerce Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="relative overflow-hidden h-64 cursor-pointer" onclick="openGallery('Lmonde Cafe', ['Modern Cafe Commerce Platform1 Home.jpg', 'Modern Cafe Commerce Platform2 About us.jpg'])">
+                        <img src="assets/images/Modern Cafe Commerce Platform1 Home.jpg" alt="Lmonde Cafe Web Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
                             <div class="text-white text-center">
@@ -171,12 +176,11 @@
                     <div class="p-8">
                         <div class="flex items-center gap-2 mb-4">
                             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                            <span class="text-slate-400 text-sm">E-Commerce</span>
+                            <span class="text-slate-400 text-sm">Hospitality &amp; Commerce</span>
                         </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Modern Cafe Commerce Platform</h3>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Lmonde Cafe</h3>
                         <p class="text-slate-300 mb-6 leading-relaxed">
-                            Full-stack e-commerce shopping web app built with React, Vite, and Material-UI. Features product catalog, 
-                            shopping cart, order management, retail/wholesale tiers, and admin dashboard.
+                            Full-stack brand website, frictionless online ordering system, delivery/pickup infrastructure, customer relationship tools, and restaurant admin dashboard working as one unified platform.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-6">
                             <span class="project-badge">React</span>
@@ -186,7 +190,7 @@
                             <span class="project-badge">Tailwind</span>
                         </div>
                         <div class="flex gap-3">
-                            <a href="https://github.com/antonyarunga8-hub/apseshopping-react" target="_blank" 
+                            <a href="https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app" target="_blank" rel="noopener noreferrer"
                                class="flex-1 text-center bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all">
                                 <i class="fab fa-github mr-2"></i>View Code
                             </a>
@@ -278,7 +282,7 @@
                         <div class="mb-3">
                             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ ACTIVE</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">AI4SMES Automation Platform</h3>
+                        <h3 class="text-xl font-bold mb-3 text-white">AI4SMEs Automation Platform</h3>
                         <p class="text-slate-300 mb-4 text-sm">
                             AI-powered SaaS platform enabling businesses to automate operations, improve productivity, increase revenue, and make smarter decisions with easy-to-use AI tools.
                         </p>
@@ -406,10 +410,10 @@
                     </div>
                 </div>
 
-                <!-- Safari Tour Company -->
+                <!-- Wild Safari Tours -->
                 <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('Safari Tour Company Platform', ['Safari Tour Company Platform.jpg'])">
-                        <img src="assets/images/Safari Tour Company Platform.jpg" alt="Safari Tour Company Platform" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500">
+                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('Wild Safari Tours', ['Safari Tour Company Platform.jpg'])">
+                        <img src="assets/images/Safari Tour Company Platform.jpg" alt="Wild Safari Tours Platform" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                         <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
                             <div class="text-white text-center">
@@ -422,7 +426,7 @@
                         <div class="mb-3">
                             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Safari Tour Company Platform</h3>
+                        <h3 class="text-xl font-bold mb-3 text-white">Wild Safari Tours</h3>
                         <p class="text-slate-300 mb-4 text-sm">
                             Booking platform for safari tours with package management, gallery, and customer reviews.
                         </p>
@@ -531,11 +535,17 @@
                     </div>
                 </div>
 
-                <!-- Kaisha Ubbaga Foundation -->
+                <!-- Ubbaga Foundation -->
                 <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-green-700 to-teal-800 flex items-center justify-center">
-                        <i class="fas fa-hand-holding-heart text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 border-b border-slate-700/60 flex flex-col items-center justify-center gap-3 px-4 text-center" role="img" aria-label="Ubbaga Foundation placeholder">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shadow-inner">
+                            <i class="fas fa-hand-holding-heart text-emerald-400 text-3xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold tracking-wide uppercase text-slate-200">Ubbaga Foundation</p>
+                            <p class="text-xs text-slate-400">Preview image removed</p>
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-emerald-500/90 text-white px-3 py-1 rounded-full text-xs font-bold">
                             Non-Profit Portal
                         </div>
                     </div>
@@ -543,7 +553,7 @@
                         <div class="mb-3">
                             <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
                         </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Kaisha Ubbaga Foundation</h3>
+                        <h3 class="text-xl font-bold mb-3 text-white">Ubbaga Foundation</h3>
                         <p class="text-slate-300 mb-4 text-sm">
                             Non-profit foundation web platform supporting community education, youth empowerment, and ethical leadership with M-Pesa donation processing and admin portal.
                         </p>
@@ -553,7 +563,7 @@
                             <span class="project-badge">M-Pesa API</span>
                             <span class="project-badge">JavaScript</span>
                         </div>
-                        <a href="https://github.com/antonyarunga8-hub/Kaisha-Ubbaga-Foundation-" target="_blank" 
+                        <a href="https://github.com/antonyarunga8-hub/Kaisha-Ubbaga-Foundation-" target="_blank" rel="noopener noreferrer"
                            class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition font-semibold">
                             <i class="fab fa-github mr-2"></i>View Code
                         </a>
@@ -582,9 +592,191 @@
                             <span class="project-badge">Netlify</span>
                             <span class="project-badge">Transit GPS</span>
                         </div>
-                        <a href="https://github.com/antonyarunga8-hub/studocorp" target="_blank" 
+                        <a href="https://github.com/antonyarunga8-hub/studocorp" target="_blank" rel="noopener noreferrer"
                            class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition font-semibold">
                             <i class="fab fa-github mr-2"></i>View Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Swipe Next Door (SND) -->
+                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-orange-500/70" data-category="mobile web">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-orange-500 via-pink-600 to-purple-700 flex items-center justify-center">
+                        <i class="fas fa-id-card text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
+                        <div class="absolute bottom-2 right-2 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Key-Card Gated
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ PUBLIC REPO</span>
+                            <span class="text-slate-400 text-xs">Community App</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Swipe Next Door (SND)</h3>
+                        <p class="text-slate-300 mb-4 text-sm">
+                            Community-only swipe and matching app for residents of Qwetu and Qejani student housing, gated by Qwetu (orange) or Qejani (purple) key card scan verification.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="project-badge">Community Auth</span>
+                            <span class="project-badge">Key Card Scan</span>
+                            <span class="project-badge">Profile Matching</span>
+                        </div>
+                        <a href="https://github.com/antonyarunga8-hub/Swipe-Next-Door" target="_blank" rel="noopener noreferrer"
+                           class="block text-center bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition font-semibold">
+                            <i class="fab fa-github mr-2"></i>View Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Marketplace Platform -->
+                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web saas">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-800 flex items-center justify-center">
+                        <i class="fas fa-store text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
+                        <div class="absolute bottom-2 right-2 bg-cyan-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Commerce
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ PUBLIC REPO</span>
+                            <span class="text-slate-400 text-xs">E-Commerce</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Marketplace Platform</h3>
+                        <p class="text-slate-300 mb-4 text-sm">
+                            Multi-vendor React commerce platform built with Vite featuring product discovery, category filtering, retail and wholesale listings, and buyer/seller workflows.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="project-badge">React</span>
+                            <span class="project-badge">Vite</span>
+                            <span class="project-badge">JavaScript</span>
+                            <span class="project-badge">Retail &amp; Wholesale</span>
+                        </div>
+                        <a href="https://github.com/antonyarunga8-hub/react-webapp" target="_blank" rel="noopener noreferrer"
+                           class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
+                            <i class="fab fa-github mr-2"></i>View Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ArungaStudio Dev Studio IDE -->
+                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-indigo-500/80" data-category="saas web arungastudio">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-indigo-700 via-blue-800 to-slate-900 flex items-center justify-center">
+                        <i class="fas fa-terminal text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
+                        <div class="absolute bottom-2 right-2 bg-indigo-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Commercial Product
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-bold px-3 py-1 rounded-full">★ ARUNGASTUDIO</span>
+                            <span class="text-slate-400 text-xs">Developer Tool</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">ArungaStudio Dev Studio IDE</h3>
+                        <p class="text-slate-300 mb-4 text-sm">
+                            Developer-oriented productivity environment in the ArungaStudio commercial software ecosystem, connecting project workflows, code tooling, and product licensing.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="project-badge">ArungaStudio</span>
+                            <span class="project-badge">Developer IDE</span>
+                            <span class="project-badge">Commercial Product</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="https://arunga-studio.web.app/products" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 text-center bg-indigo-600 text-white px-3 py-2 rounded-lg hover:bg-indigo-700 transition text-sm font-semibold">
+                                <i class="fas fa-cube mr-1"></i>Explore Product
+                            </a>
+                            <a href="https://arunga-studio.web.app/checkout" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 text-center border border-indigo-400 text-indigo-300 px-3 py-2 rounded-lg hover:bg-indigo-600/20 transition text-sm font-semibold">
+                                <i class="fas fa-shopping-cart mr-1"></i>Purchase
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ArungaStudio Home Link -->
+                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-cyan-500/70" data-category="saas web arungastudio">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-cyan-700 via-teal-800 to-slate-900 flex items-center justify-center">
+                        <i class="fas fa-wifi text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
+                        <div class="absolute bottom-2 right-2 bg-cyan-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Private Walkthrough
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-3 py-1 rounded-full">ARCHITECTURE &amp; MVP</span>
+                            <span class="text-slate-400 text-xs">Network Platform</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">ArungaStudio Home Link</h3>
+                        <p class="text-slate-300 mb-4 text-sm">
+                            Remote home Wi-Fi connectivity and gateway management platform designed for authorized device visibility, network diagnostics, and secure gateway-mediated administration.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="project-badge">Gateway Architecture</span>
+                            <span class="project-badge">Network Diagnostics</span>
+                            <span class="project-badge">Secure Auth</span>
+                        </div>
+                        <a href="walkthrough.html?slug=arungastudio-home-link"
+                           class="block text-center bg-cyan-600 text-white px-4 py-2 rounded-lg hover:bg-cyan-700 transition font-semibold">
+                            <i class="fas fa-lock-open mr-2"></i>View Walkthrough
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Community Forum Platform -->
+                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web saas">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-violet-600 via-purple-700 to-fuchsia-800 flex items-center justify-center">
+                        <i class="fas fa-comments text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
+                        <div class="absolute bottom-2 right-2 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Private Walkthrough
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold px-3 py-1 rounded-full">PRIVATE WALKTHROUGH</span>
+                            <span class="text-slate-400 text-xs">Community</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Community Forum Platform</h3>
+                        <p class="text-slate-300 mb-4 text-sm">
+                            Structured discussion and community platform supporting topic categories, threaded replies, search, member profiles, moderation queues, and admin controls.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="project-badge">Threads &amp; Replies</span>
+                            <span class="project-badge">Moderation</span>
+                            <span class="project-badge">Search &amp; Auth</span>
+                        </div>
+                        <a href="walkthrough.html?slug=community-forum-platform"
+                           class="block text-center bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition font-semibold">
+                            <i class="fas fa-eye mr-2"></i>View Walkthrough
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dwell East — Kenyan Real Estate Platform -->
+                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-emerald-500/70" data-category="web saas">
+                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-green-700 to-teal-900 flex items-center justify-center">
+                        <i class="fas fa-building text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
+                        <div class="absolute bottom-2 right-2 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                            Kenyan PropTech MVP
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">MVP · WALKTHROUGH</span>
+                            <span class="text-slate-400 text-xs">Real Estate</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white">Dwell East — Kenyan Real Estate</h3>
+                        <p class="text-slate-300 mb-4 text-sm">
+                            Kenyan real estate MVP featuring property listings, search/filtering, buyer &amp; tenant enquiries, landlord workflows, Daraja M-Pesa STK Push integration, and Twilio WhatsApp alerts.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="project-badge">Next.js &amp; React</span>
+                            <span class="project-badge">Firebase</span>
+                            <span class="project-badge">Daraja M-Pesa</span>
+                            <span class="project-badge">Twilio WhatsApp</span>
+                        </div>
+                        <a href="walkthrough.html?slug=dwell-east"
+                           class="block text-center bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition font-semibold">
+                            <i class="fas fa-eye mr-2"></i>View Walkthrough
                         </a>
                     </div>
                 </div>
@@ -629,6 +821,7 @@
         </div>
     </footer>
 
+    <script src="js/config.js"></script>
     <script src="js/main.js"></script>
     <script src="js/chatbot.js"></script>
     <script>

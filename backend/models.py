@@ -47,8 +47,17 @@ class Contact(db.Model):
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), nullable=False)
     message = db.Column(db.Text, nullable=False)
+    channel = db.Column(db.String(40), default='web_form')
+    delivery_status = db.Column(db.String(20), default='PENDING')  # PENDING, ACCEPTED, DELIVERED, FAILED
+    provider_reference = db.Column(db.String(160))
+    error_reason = db.Column(db.Text)
+    retry_count = db.Column(db.Integer, default=0)
+    retry_history = db.Column(db.Text, default='[]')
+    ip_address = db.Column(db.String(64))
+    user_agent = db.Column(db.String(255))
     is_read = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     def to_dict(self):
         return {
@@ -56,8 +65,17 @@ class Contact(db.Model):
             'name': self.name,
             'email': self.email,
             'message': self.message,
+            'channel': self.channel or 'web_form',
+            'delivery_status': self.delivery_status or 'PENDING',
+            'provider_reference': self.provider_reference or '',
+            'error_reason': self.error_reason or '',
+            'retry_count': int(self.retry_count or 0),
+            'retry_history': self.retry_history or '[]',
+            'ip_address': self.ip_address or '',
+            'user_agent': self.user_agent or '',
             'is_read': bool(self.is_read),
-            'created_at': format_datetime(self.created_at)
+            'created_at': format_datetime(self.created_at),
+            'updated_at': format_datetime(self.updated_at or self.created_at)
         }
 
 class Analytics(db.Model):

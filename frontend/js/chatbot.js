@@ -227,9 +227,13 @@ class YnotChatbot {
 • <strong>Grow AI</strong> - AI-powered growth intelligence and workflow automation platform
 • <strong>Arunga Bar & Cheers Hotel Sales Records (POS)</strong> - Flutter & Firebase POS solutions
 • <strong>Global Education Platform</strong> - Connecting students with internship opportunities
-• <strong>Modern Cafe Commerce Platform</strong> - Full-stack e-commerce system
-• <strong>Personal Portfolio Website</strong> - Dynamic space-themed portfolio & AI chatbot
-• <strong>Safari Tour Company Platform</strong> - Booking system for safari tours
+• <strong>Lmonde Cafe</strong> - Brand website, online ordering, CRM &amp; restaurant admin dashboard
+• <strong>Wild Safari Tours</strong> - Booking system for safari tours
+• <strong>Ubbaga Foundation</strong> - Non-profit foundation platform with M-Pesa donations
+• <strong>Swipe Next Door (SND)</strong> - Key-card gated student housing matching app
+• <strong>ArungaStudio Dev Studio IDE</strong> - Commercial developer product on ArungaStudio
+• <strong>ArungaStudio Home Link</strong> - Remote home Wi-Fi connectivity &amp; gateway management
+• <strong>Dwell East</strong> - Kenyan real estate MVP with Daraja M-Pesa &amp; WhatsApp alerts
 
 You can view all projects in detail on the <a href="projects.html" class="text-blue-500 hover:underline">Projects page</a>. Would you like to know more about any specific project?`;
         }
@@ -265,32 +269,31 @@ Check out the <a href="about.html" class="text-blue-500 hover:underline">About p
         if (lowerMessage.includes('experience') || lowerMessage.includes('work') || lowerMessage.includes('job') || lowerMessage.includes('career')) {
             return `Antony has a diverse professional background across AI/ML engineering, data operations, and full-stack software development:
 
-• 🏢 <strong>Founder & Lead Software Engineer @ arungastudio</strong>
+• 🏢 <strong>Founder &amp; Lead Software Engineer @ arungastudio</strong> (Active Studio)
   Leading end-to-end custom web, mobile, and AI software engineering projects for clients.
 
-• 📊 <strong>Data Specialist @ CloudFactory</strong> (Sep 2026 - Present)
-  Contractor supporting high-precision AI/ML data annotation, labeling, and quality pipelines.
+• 🌐 <strong>AI Engineer &amp; Full Stack Web App Developer @ Freelancer.com</strong> (December 2025 – Present, Freelance)
+  Custom web apps (Python, PHP, JS, SQL), AI quality evaluation, API integrations &amp; 100% project accept rate.
 
-• 🤖 <strong>Machine Learning Engineering Intern @ FlyRank AI</strong> (Jun 2026 - Present)
-  Focusing on applied ML, AI search optimization, and practical AI capstone implementations.
-
-• 🎓 <strong>Student Recruiter @ Open University of Kenya</strong> (Apr 2026 - Present)
+• 🎓 <strong>Student Recruiter @ The Open University of Kenya (OUK)</strong> (April 2026 – Present, Contract)
   Appointed by the DVC Academic Affairs to guide prospective students into OUK programs.
 
-• 🧠 <strong>AI Software Engineer @ iMerit Scholars</strong> (Mar 2026 - Present, Freelance)
+• 🤖 <strong>Machine Learning Engineering Intern @ FlyRank AI</strong> (June 2026 – August 2026 · 3 months)
+  Chatbot advancement, applied ML, AI search optimization, and practical ML engineering contributions.
+
+• 🧠 <strong>AI Software Engineer @ iMerit Scholars</strong> (March 2026 – June 2026 · 4 months, Freelance)
   Evaluating AI image and video models for prompt adherence, visual quality, and benchmark datasets.
 
-• 🎙️ <strong>Artificial Intelligence Engineer @ CrowdGen</strong> (Jan 2026 - Present, Freelance)
+• 🎙️ <strong>Artificial Intelligence Engineer @ CrowdGen</strong> (January 2026 – April 2026 · 4 months, Freelance)
   Speech data annotation, audio transcription, and multilingual NLP validation.
 
-• 🌐 <strong>AI Engineer & Full Stack Web App Developer @ Freelancer.com</strong> (Dec 2025 - Present, Freelance)
-  Custom web apps (Python, PHP, JS, SQL), AI quality evaluation, API integrations & 100% project accept rate.
+• ⭐ <strong>Digital Strategy Associate — Star Performer @ Excelerate · Saint Louis University</strong> (December 2025 – June 2026 · 7 months, 92% score)
+  Cross-functional digital strategy, presentations, and Flutter UI development.
 
-• ⭐ <strong>Digital Strategy Associate (Star Performer) @ Excelerate</strong> (Dec 2025 - June 2026)
-  Cross-functional digital strategy, presentations, and Flutter UI development for Saint Louis University.
-
-• 💻 <strong>Web Developer Intern @ Nobel Learning PBC</strong> (Dec 2025 - June 2026)
+• 💻 <strong>Web Developer Intern @ Nobel Learning PBC</strong> (December 2025 – June 2026 · 7 months)
   Frontend/backend web development with JavaScript, React, PHP, and Python.
+
+Note: CloudFactory (completed September 4, 2026) is listed under Technical Training &amp; Readiness, not employment.
 
 Visit the <a href="about.html" class="text-blue-500 hover:underline">About page</a> to explore his complete professional timeline!`;
         }
