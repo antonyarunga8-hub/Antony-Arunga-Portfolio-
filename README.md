@@ -1,12 +1,15 @@
 # Antony Arunga's Portfolio 2026
 
+**Full-Stack Software Engineer | AI Software Engineer — 3+ Years of Professional Experience**
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub Profile](https://img.shields.io/badge/GitHub-antonyarunga8--hub-181717?style=flat&logo=github)](https://github.com/antonyarunga8-hub)
 [![Live Portfolio](https://img.shields.io/badge/Live--Demo-myportfolio--202--6.netlify.app-blue?style=flat&logo=netlify)](https://myportfolio-202-6.netlify.app/)
+[![ArungaStudio](https://img.shields.io/badge/Ecosystem-ArungaStudio-4F46E5?style=flat)](https://arunga-studio.web.app/)
 [![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.0-000000?style=flat&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 
-A modern, full-stack portfolio website showcasing projects, skills, certificates, and contact information. Built with Flask backend and vanilla JavaScript frontend.
+Recruiter-ready full-stack engineering portfolio connecting **Antony Arunga's** personal engineering profile (**3+ Years of Professional Experience**), software & AI project walkthroughs, and the **ArungaStudio** commercial product ecosystem. Built with a Flask 3.0 REST API backend and a static HTML/CSS/JS frontend deployed on Netlify.
 
 ---
 
@@ -86,37 +89,52 @@ A modern, full-stack portfolio website showcasing projects, skills, certificates
 
 ## 🚀 Features
 
-- **Responsive Design**: Mobile-first design using Tailwind CSS
-- **Dynamic Project Loading**: Projects loaded from database via REST API
-- **Contact Form**: Functional contact form with backend validation
-- **Modern UI**: Clean, professional interface with smooth animations
-- **RESTful API**: Well-structured backend API for data management
-- **Database Integration**: SQLAlchemy ORM with support for SQLite, PostgreSQL, and MySQL
+- **Recruiter-Ready Hero & Positioning**: Prominently highlights `Full-Stack Software Engineer | AI Software Engineer` and `3+ Years of Professional Experience` above the fold on desktop and mobile.
+- **Centralized Experience, Education & Training**: Single source of truth in `frontend/js/experience-data.js` powering both the homepage and About timeline, keeping completed internships, current engagements, education (including University of the People — in progress), and training (CloudFactory) clearly separated.
+- **Prioritized Featured Projects & Expanded Catalog**: Showcases **ArungaStudio**, **ArungaStudio Dev Studio IDE**, **ArungaStudio Home Link**, **Dwell East**, **AI4SMEs Automation Platform**, **Ubbaga Foundation** (neutral placeholder — no photograph), **Swipe Next Door (SND)**, **Marketplace Platform**, **Community Forum Platform**, **Lmonde Cafe**, and **Wild Safari Tours**.
+- **Private Project Walkthroughs Hub (`/walkthroughs` & `/walkthroughs/*`)**: Documents restricted and commercial architectures without exposing private repository URLs, credentials, or fabricated media.
+- **Verified Contact Delivery & Admin Audit Logs (`/admin/audit-logs`)**: Rate limiting, duplicate prevention, SMTP provider delivery verification (`PENDING`, `ACCEPTED`, `DELIVERED`, `FAILED`), retry history, protected admin filtering, and authorized CSV exports.
+- **WhatsApp Direct Contact**: Floating WhatsApp button and Contact page CTA using direct `wa.me` links.
+- **Reversible Resume Visibility Gate**: Controlled via `SHOW_RESUME_SECTION` in `frontend/js/config.js` (currently `false`).
+- **Dark / Light Theme, SEO & Accessibility**: Canonical URLs, `sitemap.xml`, `robots.txt`, `prefers-reduced-motion`, `:focus-visible` keyboard outlines, and lazy-loaded images.
+- **Interactive AI Assistant (Ynot AI)**: Built-in chatbot synced with current experience, projects, and certifications.
 
 ## 📁 Project Structure
 
 ```
 Antony arunga's portfolio 2026/
 ├── frontend/
-│   ├── index.html          # Home page
-│   ├── about.html          # About page with skills
-│   ├── projects.html       # Projects showcase
-│   ├── contact.html        # Contact form
+│   ├── index.html              # Recruiter-ready home page
+│   ├── about.html              # Experience timeline, education, training & certs
+│   ├── projects.html           # Full filterable project catalog
+│   ├── walkthroughs.html       # Private & commercial walkthrough hub (/walkthroughs)
+│   ├── walkthrough.html        # Individual walkthrough detail view (/walkthroughs/*)
+│   ├── contact.html            # Contact form + WhatsApp direct chat
+│   ├── admin.html              # Protected admin dashboard
+│   ├── admin-audit-logs.html   # Protected contact delivery audit logs (/admin/audit-logs)
+│   ├── robots.txt              # Search crawler directives
+│   ├── sitemap.xml             # Public route sitemap
 │   ├── css/
-│   │   └── style.css       # Custom styles
+│   │   ├── style.css           # Custom styles, dark/light mode & a11y
+│   │   └── chatbot.css         # Ynot AI widget styles
 │   ├── js/
-│   │   └── main.js         # Frontend logic and API calls
+│   │   ├── config.js           # Feature flags (SHOW_RESUME_SECTION), API & ecosystem URLs
+│   │   ├── experience-data.js  # Centralized experience, education & training data
+│   │   ├── walkthroughs-data.js# Private/commercial walkthrough definitions
+│   │   ├── main.js             # Frontend logic, contact delivery handling & WhatsApp button
+│   │   └── chatbot.js          # Ynot AI assistant logic
 │   └── assets/
-│       └── images/         # Image assets
+│       ├── css/space-theme.css # Cosmic space theme styling
+│       └── images/             # Verified public image assets
 ├── backend/
-│   ├── app.py              # Flask application entry point
-│   ├── config.py           # Configuration settings
-│   ├── models.py           # Database models
-│   ├── routes.py           # API routes
-│   ├── seed.py             # Database seeding script
-│   └── requirements.txt    # Python dependencies
-├── README.md
-└── TECH_STACK.md
+│   ├── app.py                  # Flask application factory & safe DB migrations
+│   ├── config.py               # Environment & security configuration
+│   ├── models.py               # SQLAlchemy models (Project, Contact w/ audit fields, Analytics)
+│   ├── routes.py               # REST API, SMTP delivery verification & admin audit endpoints
+│   ├── seed_projects.py        # Project seed script
+│   └── requirements.txt        # Python dependencies
+├── netlify.toml                # Static publish dir & clean URL redirects
+└── README.md
 ```
 
 ## 🛠️ Tech Stack
@@ -230,12 +248,17 @@ python -m http.server 8000
 
 ### API Endpoints
 
+- `GET /api/health` - Health check endpoint
 - `GET /api/projects` - Get all projects
 - `GET /api/projects/<id>` - Get specific project
-- `POST /api/projects` - Create new project
-- `POST /api/contact` - Submit contact form
-- `GET /api/contacts` - Get all contact submissions
-- `GET /api/health` - Health check endpoint
+- `POST /api/projects` - Create new project (Admin)
+- `POST /api/contact` - Submit contact form with validation, rate limiting, duplicate prevention & SMTP delivery verification
+- `GET /api/contacts` - Get all contact submissions (Admin)
+- `GET /api/admin/audit-logs` - Paginated contact delivery audit logs, filters & KPIs (Admin)
+- `POST /api/admin/audit-logs/<id>/retry` - Retry contact delivery (Admin)
+- `GET /api/admin/audit-logs/export` - Export delivery audit logs CSV (Admin)
+- `POST /api/analytics/track` - Track page visit
+- `GET /api/analytics/stats` - Aggregated analytics summary
 
 ## 🔐 Environment Variables
 
@@ -244,7 +267,18 @@ Create a `.env` file in the `backend` directory:
 ```env
 SECRET_KEY=your-secret-key-here
 FLASK_ENV=development
-DATABASE_URL=sqlite:///database.db
+DATABASE_URL=sqlite:///portfolio.db
+CORS_ORIGINS=https://myportfolio-202-6.netlify.app
+ADMIN_USERNAME=your-admin-username
+ADMIN_PASSWORD=your-strong-password
+ADMIN_SESSION_SECRET=your-long-random-secret
+
+# Optional: SMTP provider for confirmed contact email delivery (DELIVERED status)
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=your-smtp-user
+SMTP_PASS=your-smtp-password
+CONTACT_RECIPIENT_EMAIL=antonyarunga8@gmail.com
 ```
 
 ## 📊 Database Schema
