@@ -8,10 +8,25 @@
     const COMMUNICATIONS_DATA = {
         positioning: {
             headline: 'Communications & Digital Strategy',
-            tagline: 'Digital Communications | Content Strategy | Social Media & Audience Insights',
+            tagline: 'Corporate Communications | Brand Storytelling | Digital Strategy',
             summary: 'Bridging technical execution, brand storytelling, and audience-informed digital communications across Kenya and global remote teams.',
+            professionalPositioning: 'Across my work as Founder & Lead Software Engineer at Arunga Studio, Student Recruiter at the Open University of Kenya (appointed by the Office of the Deputy Vice Chancellor, Academic Affairs), and Digital Strategy Associate (Star Performer, 92%) with Excelerate · Saint Louis University, I pair human-centred storytelling with structured reporting, stakeholder outreach, and digital execution.',
             brandIntroQuote: 'Some people wait for opportunity. We build it.',
             brandIntroAttribution: 'Arunga Studio — Brand Storytelling Principle'
+        },
+
+        fieldObservation: {
+            badge: 'Firsthand field observation',
+            title: 'A Moment at Dusk: A Firsthand Field Observation',
+            timeContext: 'Around 7:00 PM · Remote area',
+            disclosure: 'Personal field observation — not a formal customer interview, verified customer testimonial, or company case study.',
+            account: 'Around 7:00 PM in a remote area—right as evening darkness set in—someone approached with a portable solar light and speaker on a stand, playing audio as the light switched on. That real-world moment reinforced a core belief behind my work: clean energy and practical technology communicate best when people see how they fit into everyday life at dusk—providing dependable light, sound, and easy placement without abstract jargon or overclaiming.',
+            reflection: 'Effective clean-energy communication should connect technology to practical everyday experiences and use clear, grounded language that respects how people actually live and work.',
+            mediaSlot: {
+                title: 'Original Field Observation Photographs (Pending Upload)',
+                description: 'Original photographs associated with this observation are not yet attached. Any identifiable imagery will only be published after explicit consent and authorization are confirmed.',
+                expectedFile: 'Pending original photograph upload & consent confirmation'
+            }
         },
 
         campaignEvidence: [
@@ -115,8 +130,8 @@
                 { label: 'Kenya Audience', value: '87%', detail: 'Primary geographic concentration' },
                 { label: 'Age 18–24', value: '56.3%', detail: 'Core youth demographic' },
                 { label: 'Age 25–34', value: '32.7%', detail: 'Young professional demographic' },
-                { label: 'Combined 18–34', value: '89%', detail: 'Primary digital-native segment' },
-                { label: 'English Language', value: '97.6%', detail: 'Primary audience language' }
+                { label: 'Combined 18–34', value: '89%', detail: 'Calculated sum of 18–24 (56.3%) and 25–34 (32.7%)' },
+                { label: 'English Language', value: '97.6%', detail: 'Displayed language distribution in supplied screenshot' }
             ],
             evidenceSlots: [
                 {
@@ -225,84 +240,177 @@
             },
             {
                 id: 'weekly-media-monitoring',
-                badge: 'DEMONSTRATION SAMPLE · NOT REAL MEDIA COVERAGE',
+                badge: 'ILLUSTRATIVE TEMPLATE · NOT ACTUAL MEDIA COVERAGE',
                 category: 'Media Intelligence',
                 title: 'Weekly Media Monitoring Report (Sample Template)',
-                subtitle: 'Illustrative communications briefing format for East Africa technology, clean-energy, and corporate reputation tracking',
-                disclaimer: 'DEMONSTRATION ONLY: Illustrative sample structure. Entries below are generic examples and do NOT represent real company media coverage or actual press metrics.',
-                summary: 'Structured weekly brief organizing sector news, stakeholder sentiment, policy watch, and recommended PR actions for leadership.',
-                tableHeaders: ['Topic / Theme (Illustrative)', 'Channel Tier', 'Sentiment', 'Comms Relevance & Suggested Action'],
+                subtitle: 'Illustrative media monitoring template — not actual media coverage.',
+                disclaimer: 'Illustrative media monitoring template — not actual media coverage. Placeholders below demonstrate structure only and do not represent real outlet mentions, sentiment findings, or reach figures.',
+                summary: 'Structured weekly brief organizing monitoring date, outlet tier, sentiment, communications relevance, and follow-up actions.',
+                tableHeaders: [
+                    'Date Monitored',
+                    'Topic / Theme',
+                    'Source / Outlet',
+                    'Channel Tier',
+                    'Sentiment',
+                    'Communications Relevance',
+                    'Suggested Action',
+                    'Source URL',
+                    'Publication Date'
+                ],
                 tableRows: [
-                    ['Off-grid solar affordability & PAYG access in rural counties', 'National Print & Digital', 'Positive (Sample)', 'Archive quote for impact storytelling; align regional spokespeople notes.'],
-                    ['Kenya county renewable energy & clean lighting initiatives', 'Regional Broadcast / Radio', 'Neutral / Informational (Sample)', 'Track county partnership opportunities for community comms calendar.'],
-                    ['Consumer electronics warranty & after-sales service discussions', 'Social & Community Forums', 'Watchlist (Sample)', 'Share FAQ and verified service-center locator messaging with customer care.']
+                    [
+                        '[Insert date monitored]',
+                        'Off-grid solar access & everyday household utility (Illustrative)',
+                        '[Insert verified outlet]',
+                        'National Print & Digital (Template)',
+                        '[Pending verified review]',
+                        'Supports grounded messaging around practical evening lighting and household utility.',
+                        'Archive verified clip and note key phrasing for communications team review.',
+                        '[Insert source URL]',
+                        '[Insert publication date]'
+                    ],
+                    [
+                        '[Insert date monitored]',
+                        'County clean-energy & community lighting initiatives (Illustrative)',
+                        '[Insert verified outlet]',
+                        'Regional Broadcast / Radio (Template)',
+                        '[Pending verified review]',
+                        'Highlights local stakeholder context and regional outreach opportunities.',
+                        'Flag for stakeholder comms calendar if verified by regional team.',
+                        '[Insert source URL]',
+                        '[Insert publication date]'
+                    ],
+                    [
+                        '[Insert date monitored]',
+                        'Product warranty & after-sales service discussions (Illustrative)',
+                        '[Insert verified outlet]',
+                        'Social & Community Channels (Template)',
+                        '[Pending verified review]',
+                        'Surfaces customer questions that require clear, accurate support messaging.',
+                        'Share verified FAQ & service-center guidance with customer care.',
+                        '[Insert source URL]',
+                        '[Insert publication date]'
+                    ]
                 ],
                 sections: [
                     {
                         heading: 'Standard Reporting Cadence (Template Workflow)',
-                        body: '1. Daily keyword & outlet scan across national press, broadcast summaries, and digital channels. 2. Categorization by theme (Product/PAYG, Policy, Community Impact, Customer Care). 3. Weekly executive summary delivered with key takeaways and flagged follow-ups.'
+                        body: '1. Daily keyword and outlet scan across national press, broadcast summaries, and digital channels.\n2. Categorization by theme, channel tier, and verified sentiment.\n3. Weekly summary delivered with source URLs, publication dates, and suggested communications actions.'
                     }
                 ]
             },
             {
                 id: 'internal-newsletter',
-                badge: 'DEMONSTRATION SAMPLE · NOT AN OFFICIAL INTERNAL DOCUMENT',
+                badge: 'ILLUSTRATIVE SAMPLE · NOT AN ACTUAL COMPANY ANNOUNCEMENT',
                 category: 'Internal Communications',
                 title: 'Internal Staff Newsletter / Announcement (Sample)',
-                subtitle: 'Illustrative monthly internal update connecting headquarters teams and regional field operations',
-                disclaimer: 'DEMONSTRATION ONLY: Fictionalized sample template created to demonstrate internal communications tone, structure, and clarity. Not an official company document.',
-                summary: 'Clear, scannable internal announcement format built for distributed Nairobi and field teams.',
+                subtitle: 'Illustrative internal communications sample — not an actual company announcement.',
+                disclaimer: 'Illustrative internal communications sample — not an actual company announcement. No real staff names, company policies, internal contacts, or live deadlines are represented.',
+                summary: 'Clear, scannable internal announcement format built for distributed corporate and regional teams.',
                 sections: [
                     {
-                        heading: 'Sample Subject: Field Spotlight & Q2 Customer Storytelling Guidelines',
-                        body: 'Hello Team — Thank you to everyone across Nairobi operations, regional hubs, and customer support for keeping service standards high this month. Below are three quick updates to keep our shared messaging aligned.'
+                        heading: 'Header Metadata (Illustrative)',
+                        body: 'Sender: Corporate Communications Team (Illustrative)\nPublication date: Not specified — illustrative sample\nSubject: [Illustrative] Monthly Operations & Storytelling Guidelines Update'
                     },
                     {
-                        heading: '1. Spotlight: Community Stories from the Field',
-                        body: 'Communications is collecting short customer and agent stories showing how clean lighting supports evening study and small shops. If you meet a customer willing to share their story, please log consent via the standard internal intake form.'
+                        heading: 'Opening Message',
+                        body: 'Hello Team — Thank you to everyone across head-office and regional operations for keeping service quality and clear customer communication consistent. Below are key illustrative updates to keep shared messaging aligned.'
                     },
                     {
-                        heading: '2. Key Reminders & Upcoming Dates',
-                        body: '• Town Hall Q&A submissions close Wednesday at 3:00 PM EAT.\n• Updated brand visual checklist is pinned in the shared comms folder.\n• Contact the Corporate Communications desk for press or event speaking requests.'
+                        heading: 'Main Updates',
+                        body: '• Everyday Utility Storytelling: Prioritize clear, grounded language showing how products fit into daily life without overclaiming.\n• Visual & Consent Standards: Ensure written consent is logged before submitting or publishing any identifiable field photographs.'
+                    },
+                    {
+                        heading: 'Staff Action / Reminder',
+                        body: '• Please submit team updates or story leads by [Insert approved deadline].\n• Route external media or speaking requests through the designated Corporate Communications contact.'
+                    },
+                    {
+                        heading: 'Closing',
+                        body: 'Thank you for your continued support and collaboration.\n— Corporate Communications Team (Illustrative)'
                     }
                 ]
             },
             {
                 id: 'event-summary',
-                badge: 'DEMONSTRATION SAMPLE · ILLUSTRATIVE FORMAT',
+                badge: 'ILLUSTRATIVE TEMPLATE · NOT A REPORT OF AN ACTUAL EVENT',
                 category: 'Event Communications',
                 title: 'Post-Event Communications Summary (Sample Brief)',
-                subtitle: 'Illustrative wrap-up report for a Nairobi stakeholder & community energy forum',
-                disclaimer: 'DEMONSTRATION ONLY: Template demonstrating post-event reporting structure. Does not describe an actual company event.',
-                summary: 'Executive one-pager capturing attendance framing, core messages, stakeholder takeaways, and post-event amplification steps.',
+                subtitle: 'Illustrative post-event communications template — not a report of an actual event.',
+                disclaimer: 'Illustrative post-event communications template — not a report of an actual event. All items below represent proposed planning structure, not completed work or actual attendance.',
+                summary: 'Reusable post-event brief distinguishing proposed deliverables and follow-up actions from completed work.',
                 sections: [
                     {
-                        heading: 'Event Overview (Illustrative)',
-                        body: 'Format: Regional Clean Energy & Community Access Roundtable (Nairobi). Audience: Policy observers, community partners, media contacts, and internal leads.'
+                        heading: 'Event Overview (Clearly Illustrative)',
+                        body: 'Event title: [Illustrative] Regional Clean Energy & Community Access Roundtable\nEvent date: Not provided\nEvent purpose: Outline a structured post-event communications wrap-up linking stakeholder engagement with clear public messaging.'
                     },
                     {
-                        heading: 'Key Narrative Takeaways',
-                        body: '• Emphasized practical affordability and after-sales reliability as drivers of long-term solar adoption.\n• Highlighted collaboration between local distribution networks and community education.'
+                        heading: 'Intended Stakeholder Categories & Key Messages',
+                        body: '• Intended stakeholders: Community partners, regional operations leads, policy observers, and local media contacts.\n• Key messages: Grounded everyday utility, dependable service, and transparent community communication.'
                     },
                     {
-                        heading: 'Post-Event Comms Checklist',
-                        body: '• Distribute approved photo recap and thank-you note to speakers within 24 hours.\n• Publish short LinkedIn recap post with verified quotes.\n• Log stakeholder follow-up requests for Partnerships and Public Affairs.'
+                        heading: 'Proposed Communication Deliverables (Planned — Not Completed)',
+                        body: '• Proposed: Draft internal recap note summarizing approved talking points.\n• Proposed: Prepare short social media summary post pending leadership sign-off and verified media.'
+                    },
+                    {
+                        heading: 'Proposed Follow-Up Actions & Suggested Responsible Role',
+                        body: '• Proposed follow-up: Circulate thank-you notes and log stakeholder questions for follow-up.\n• Suggested responsible role: Corporate Communications Intern / Communications Coordinator (supporting Communications Lead).'
                     }
                 ]
             },
             {
                 id: 'media-coverage-tracker',
-                badge: 'DEMONSTRATION SAMPLE · ILLUSTRATIVE TRACKER',
+                badge: 'ILLUSTRATIVE TRACKER · NO ACTUAL PLACEMENTS REPRESENTED',
                 category: 'PR Operations',
                 title: 'Media Coverage Tracker (Sample Log)',
-                subtitle: 'Structured PR tracking matrix for press releases, journalist inquiries, and coverage follow-up',
-                disclaimer: 'DEMONSTRATION ONLY: Placeholder rows illustrate tracker columns and workflow; no real outlet placements or reach numbers are claimed.',
-                summary: 'Audit-ready spreadsheet/table schema separating pitched, published, and follow-up coverage states.',
-                tableHeaders: ['Date (Sample)', 'Outlet Category', 'Story Angle (Illustrative)', 'Status', 'Owner Action'],
+                subtitle: 'Illustrative media tracking template — no actual placements represented.',
+                disclaimer: 'Illustrative media tracking template — no actual placements represented. Status lifecycle: Draft → Approved → Pitched → Published → Follow-up.',
+                summary: 'Audit-ready PR tracking schema using the Draft → Approved → Pitched → Published → Follow-up lifecycle.',
+                tableHeaders: [
+                    'Date Logged',
+                    'Outlet / Source',
+                    'Story Angle',
+                    'Status',
+                    'Publication Date',
+                    'Source URL / Published Clip',
+                    'Owner Action'
+                ],
                 tableRows: [
-                    ['Week 1', 'Business Daily / Tier-1 Print (Sample)', 'Clean energy financing access for households', 'Template Logged', 'Attach verified clip link once published'],
-                    ['Week 2', 'Tech & Innovation Blog (Sample)', 'Digital tools supporting field service reliability', 'Pitch Drafted', 'Review spokesperson quote before outreach'],
-                    ['Week 3', 'Community Radio Network (Sample)', 'Customer safety & authentic product awareness', 'Scheduled', 'Prepare Kiswahili & English talking points']
+                    [
+                        '[Insert date logged]',
+                        '[Insert verified outlet]',
+                        'Everyday utility of portable clean-energy lighting (Illustrative)',
+                        'Draft',
+                        '[Add publication date]',
+                        '[Add source URL]',
+                        '[Record next action]'
+                    ],
+                    [
+                        '[Insert date logged]',
+                        '[Insert verified outlet]',
+                        'Community access & service reliability messaging (Illustrative)',
+                        'Approved',
+                        '[Add publication date]',
+                        '[Add source URL]',
+                        '[Record next action]'
+                    ],
+                    [
+                        '[Insert date logged]',
+                        '[Insert verified outlet]',
+                        'Regional stakeholder outreach & education brief (Illustrative)',
+                        'Pitched',
+                        '[Add publication date]',
+                        '[Add source URL]',
+                        '[Record next action]'
+                    ],
+                    [
+                        '[Insert date logged]',
+                        '[Insert verified outlet]',
+                        'Verified feature follow-up & clip archiving (Illustrative)',
+                        'Published → Follow-up',
+                        '[Add publication date]',
+                        '[Add source URL]',
+                        '[Record next action]'
+                    ]
                 ]
             }
         ]
