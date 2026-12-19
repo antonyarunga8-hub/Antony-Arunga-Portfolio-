@@ -174,29 +174,36 @@ function displaySampleProjects(container) {
             description: 'Dual-platform POS sales recording system replacing manual receipt books with synchronized till and mobile ordering writing to Firestore with ESC/POS thermal printing.',
             technologies: ['Flutter', 'Dart', 'Firebase Firestore', 'ESC/POS Driver'],
             link: 'https://github.com/antonyarunga8-hub/Cheers-hotel-Sales-Records-app',
-            icon: 'fa-cash-register'
+            icon: 'fa-cash-register',
+            image: 'assets/images/cheers-pos-new-order.webp', imageFit: 'object-cover object-top'
         },
         {
             title: 'AI4SMES Africa Platform',
             description: 'Pan-African AI business operating system empowering African SMEs with digital automation tools, customer service bots, and WhatsApp OS simulator.',
             technologies: ['React 18', 'Vite', 'Tailwind CSS', 'Python', 'Recharts'],
             link: 'https://github.com/antonyarunga8-hub/AI4SMES',
-            icon: 'fa-robot'
+            icon: 'fa-robot',
+            image: 'assets/images/ai4smes-africa-logo.webp', imageBg: '#0d1520'
         },
         {
             title: 'Wild Safari Tours Platform',
             description: 'Premium safari tour booking web platform with package management, customer reviews, and serverless Firebase booking management.',
             technologies: ['JavaScript', 'HTML5', 'CSS3', 'Firebase Cloud Functions'],
             link: 'https://github.com/antonyarunga8-hub/Safari-tour-company-',
-            icon: 'fa-compass'
+            icon: 'fa-compass',
+            image: 'assets/images/wild-safari-tours-logo.webp', imageBg: '#ffffff'
         }
     ];
     
     container.innerHTML = sampleProjects.map((project, index) => `
         <div class="project-card bg-white rounded-xl shadow-lg p-6 fade-in" style="animation-delay: ${index * 0.1}s">
+            ${project.image ? `
+            <div class="mb-4 h-48 rounded-lg overflow-hidden" style="background:${project.imageBg || '#ffffff'}">
+                <img src="${project.image}" alt="${project.title}" class="w-full h-full ${project.imageFit || 'object-contain'}" loading="lazy">
+            </div>` : `
             <div class="mb-4 h-48 bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 rounded-lg flex items-center justify-center">
                 <i class="fas ${project.icon} text-white text-6xl"></i>
-            </div>
+            </div>`}
             <h3 class="text-2xl font-bold mb-3 text-gray-800">${project.title}</h3>
             <p class="text-gray-600 mb-4 line-clamp-3">${project.description}</p>
             <div class="flex flex-wrap gap-2 mb-6">
