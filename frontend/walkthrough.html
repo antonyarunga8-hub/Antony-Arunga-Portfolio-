@@ -26,6 +26,7 @@
                     <li><a href="projects.html" class="hover:text-blue-400 transition">Projects</a></li>
                     <li><a href="walkthroughs.html" class="hover:text-blue-400 transition active-link">Walkthroughs</a></li>
                     <li><a href="communications.html" class="hover:text-blue-400 transition">Communications</a></li>
+                    <li><a href="support.html" class="hover:text-blue-400 transition">Support</a></li>
                     <li><a href="contact.html" class="hover:text-blue-400 transition">Contact</a></li>
                 </ul>
                 <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-800 transition" aria-label="Toggle theme">
@@ -79,6 +80,17 @@
                         <p class="text-slate-400 text-sm">No verified walkthrough video URL is published yet. Source code remains private to protect architecture and client security.</p>
                    </div>`;
 
+            const shots = Array.isArray(w.screenshots) ? w.screenshots : [];
+            const galleryBlock = shots.length
+                ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${shots.map((sh) => `
+                        <figure class="rounded-xl overflow-hidden border border-slate-700 bg-slate-950/60">
+                            <a href="${sh.src}" target="_blank" rel="noopener noreferrer"><img src="${sh.src}" alt="${sh.caption}" loading="lazy" class="w-full h-auto"></a>
+                            <figcaption class="text-xs text-slate-300 p-3">${sh.caption}</figcaption>
+                        </figure>`).join('')}</div>
+                   <p class="text-xs text-slate-400 mt-3"><i class="fas fa-eye-slash mr-1"></i>Sensitive details are blurred; the source is not published.</p>`
+                : '';
+            const mediaFinal = (!w.videoUrl && shots.length) ? '' : mediaBlock;
+
             const related = items.filter((i) => (w.relatedSlugs || []).includes(i.slug));
 
             target.innerHTML = `
@@ -107,7 +119,7 @@
 
                     <section class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
                         <h2 class="text-2xl font-bold text-white mb-4">Demonstration Media</h2>
-                        ${mediaBlock}
+                        ${mediaFinal}${galleryBlock}
                     </section>
 
                     <section class="cosmic-card rounded-2xl p-8 border border-slate-700/60">
