@@ -124,5 +124,81 @@
         }
     ];
 
+    // ---- Additions (Dec 2026): private POS systems with blurred screenshots. Appended only. ----
+    WALKTHROUGHS.push(
+        {
+            slug: 'cheers-hotel-pos',
+            title: 'Cheers Hotel Sales & Records POS',
+            subtitle: 'Windows & Android POS with LAN Receipt Printing for a Live Hotel',
+            category: 'POS & Operations',
+            ctaType: 'PRIVATE_WALKTHROUGH',
+            status: 'In Daily Use · Private Walkthrough',
+            statusNote: 'Built for and used in live hotel operations. Staff names, menu prices, sales figures and location details are blurred or withheld in every screenshot to protect the client.',
+            videoUrl: null,
+            screenshots: [
+                { src: 'assets/images/cheers-pos-login.webp', caption: 'Staff and admin sign-in with shift PIN' },
+                { src: 'assets/images/cheers-pos-dashboard.webp', caption: 'Dashboard: daily summary, quick actions, live orders stream, system status' },
+                { src: 'assets/images/cheers-pos-new-order.webp', caption: 'New order: category filters, favorites, payment status (Paid / Cash / M-Pesa)' },
+                { src: 'assets/images/cheers-pos-menu-management.webp', caption: 'Menu management with stock status (admin-gated)' },
+                { src: 'assets/images/cheers-pos-analytics.webp', caption: 'Sales analytics: trend, top items, sales by staff, category revenue (admin-gated)' }
+            ],
+            introduction: 'A custom Sales & Records POS that replaced manual receipt-taking at Cheers Hotel. Orders are recorded at the till or on staff phones, synchronised in real time, and printed to a LAN receipt printer. I built it, and I also supported it in live service: diagnosing faults, fixing them at the source and documenting the fix.',
+            architecture: [
+                'Flutter client for Windows (till) and Android (staff phones) on a Firebase backend, with an always-visible online-sync indicator.',
+                'Staff and admin sign-in with shift PIN; Menu Management and Analytics sit behind an admin gate.',
+                'Modules: dashboard, new order, kitchen display, transactions, menu management, analytics, expenses and settings.',
+                'Per-order payment status and method (paid / pending; cash or M-Pesa) recorded with each sale.',
+                'LAN receipt printing over a raw-socket ESC/POS connection to a network thermal printer.'
+            ],
+            techStack: ['Flutter', 'Dart', 'Firebase / Firestore', 'ESC/POS (raw socket)', 'LAN Printing', 'Windows & Android'],
+            features: [
+                { name: 'Till and phone ordering with real-time sync', state: 'In Daily Use' },
+                { name: 'Staff / admin PIN sign-in with gated admin areas', state: 'In Daily Use' },
+                { name: 'LAN thermal receipt printing (ESC/POS)', state: 'In Daily Use' },
+                { name: 'Menu management and stock status', state: 'In Daily Use' },
+                { name: 'Sales analytics and expense tracking', state: 'In Daily Use' }
+            ],
+            challenges: 'Receipts began printing with a delay, causing checkout queues. Support steps: check whether every transaction was affected, test the printer connection and software response, trace the cause to a backlog of stuck jobs in the print queue, clear it, restart the print service, and verify with test sales.',
+            decisions: 'Scoped the fault before touching anything (all transactions or some?), fixed the cause rather than the symptom, and wrote up the symptoms, the fix and a routine check so the next person on shift can resolve it without a developer.',
+            lessons: 'A fix only counts once it is verified and documented. The written routine check turns a one-off repair into a repeatable support procedure.',
+            relatedSlugs: ['arunga-bar-pos', 'dwell-east']
+        },
+        {
+            slug: 'arunga-bar-pos',
+            title: 'Arunga Bar POS & Inventory System',
+            subtitle: 'Cross-Platform Flutter / Firebase POS for Hospitality Operations',
+            category: 'POS & Operations',
+            ctaType: 'PRIVATE_WALKTHROUGH',
+            status: 'Client System · Private Walkthrough',
+            statusNote: 'Built and maintained remotely for a hospitality client. Item names, prices, revenue figures, staff names and location details are blurred or withheld in every screenshot.',
+            videoUrl: null,
+            screenshots: [
+                { src: 'assets/images/arunga-bar-pos-terminal-lock.webp', caption: 'PIN-locked terminal with role shown (owner / admin)' },
+                { src: 'assets/images/arunga-bar-pos-register.webp', caption: 'POS register: categories, low-stock flags, dine-in / delivery, cash / M-Pesa / card' },
+                { src: 'assets/images/arunga-bar-pos-analytics.webp', caption: 'Monthly analytics with a sealed daily ledger and CSV export' }
+            ],
+            introduction: 'A cross-platform POS that I designed, built and maintained remotely, covering point-of-sale billing, inventory tracking and order / reservation workflows. It is built to keep physical stock and live records in step and to remove manual reconciliation errors at shift close.',
+            architecture: [
+                'Flutter and Firebase for real-time sales, stock updates and state synchronisation across devices.',
+                'PIN-locked terminal with role-based access: staff and roles management plus an audit trail.',
+                'Modules: POS register, inventory, reservations, delivery queue, expenses, monthly analytics and menu editor.',
+                'Automated shift closeouts: each day is sealed into an audited end-of-day ledger, with CSV export for accounting.',
+                'Low-stock flags on the register, with dine-in and delivery order types and cash / M-Pesa / card payment methods.'
+            ],
+            techStack: ['Flutter', 'Dart', 'Firebase / Firestore', 'Role-Based Access', 'Audit Trail', 'CSV Export'],
+            features: [
+                { name: 'Register billing with dine-in and delivery orders', state: 'Delivered' },
+                { name: 'Inventory tracking with low-stock flags', state: 'Delivered' },
+                { name: 'Reservations and delivery queue', state: 'Delivered' },
+                { name: 'Automated shift closeout and sealed daily ledger', state: 'Delivered' },
+                { name: 'Staff roles, PIN lock and audit trail', state: 'Delivered' }
+            ],
+            challenges: 'Reducing manual reconciliation errors at shift close while keeping stock counts and sales records consistent in real time across devices.',
+            decisions: 'Automated closeouts, item cataloguing and receipt / record tracking, and sealed each day into an audited ledger so figures cannot drift after the fact.',
+            lessons: 'Iterating on UI reliability and edge cases from on-site staff feedback mattered more than adding features. Most support issues were edge cases, not missing functionality.',
+            relatedSlugs: ['cheers-hotel-pos', 'dwell-east']
+        }
+    );
+
     global.PORTFOLIO_WALKTHROUGHS = WALKTHROUGHS;
 })(window);

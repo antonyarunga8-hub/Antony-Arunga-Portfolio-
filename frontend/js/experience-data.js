@@ -192,6 +192,78 @@
         }
     ];
 
+    // ---- Additions (Dec 2026): roles aligned with LinkedIn. Appended only; no existing entry is modified. ----
+    // featured:false keeps the homepage "featured" set exactly as it was; displayOrder is fractional/appended so existing order is unchanged.
+    PROFESSIONAL_EXPERIENCE.push(
+        {
+            id: 'mastercard-foundation-associates',
+            organization: 'Mastercard Foundation',
+            role: 'Software Engineer',
+            employmentType: 'Internship',
+            location: 'Nairobi County, Kenya · Remote',
+            startDate: 'June 2026',
+            endDate: null,
+            current: true,
+            duration: 'Ongoing',
+            periodLabel: 'June 2026 – Present',
+            description: 'Selected for the competitive 12-month Mastercard Foundation Associates Program, which places high-potential young African professionals in growth-stage organizations.',
+            achievements: [
+                'Selected through the competitive Mastercard Foundation Associates Program (12 months).',
+                'Working remotely as a Software Engineer in a growth-stage organization placement, focused on engineering and web engineering.'
+            ],
+            technologies: ['Software Engineering', 'Web Engineering'],
+            verificationStatus: 'linkedin_matched',
+            displayOrder: 2.5,
+            featured: false
+        },
+        {
+            id: 'arunga-bar-pos',
+            organization: 'Arunga Bar',
+            role: 'Software Engineer — POS Systems',
+            employmentType: 'Freelance',
+            location: 'Nairobi County, Kenya · Remote',
+            startDate: 'January 2020',
+            endDate: 'January 2026',
+            current: false,
+            duration: '6 yrs 1 mo',
+            periodLabel: 'January 2020 – January 2026',
+            description: 'Designed, built, and maintained the cross-platform Arunga Bar POS System remotely, supporting point-of-sale billing, inventory tracking, and order/reservation workflows for hospitality operations.',
+            achievements: [
+                'Engineered multi-platform client workflows using Flutter and Firebase for real-time sales, stock updates, and state synchronization.',
+                'Automated shift closeouts, item cataloging, and receipt/record tracking to reduce manual reconciliation errors.',
+                'Iterated on UI reliability, edge-case handling, and operational flows based on on-site staff feedback.'
+            ],
+            technologies: ['Point of Sale (POS) Systems', 'Flutter', 'Firebase'],
+            verificationStatus: 'linkedin_matched',
+            displayOrder: 9,
+            featured: false
+        },
+        {
+            id: 'cheers-hotel',
+            organization: 'Cheers Hotel',
+            role: 'Customer Service & Sales / POS Developer',
+            employmentType: 'Part-time',
+            location: 'Nairobi County, Kenya · On-site',
+            startDate: 'January 2020',
+            endDate: 'January 2026',
+            current: false,
+            duration: '6 yrs 1 mo',
+            periodLabel: 'January 2020 – January 2026',
+            description: 'Delivered high-touch customer service and daily front-line operations (about 200 customers a day), building strong guest relationships and ensuring smooth service delivery.',
+            achievements: [
+                'Managed guest inquiries, bookings, and issue resolution promptly to maintain high customer satisfaction and repeat visits.',
+                'Supported daily sales, order tracking, and accurate record-keeping during peak operating hours.',
+                'Collaborated closely with team members across departments to streamline workflows and keep service running reliably.',
+                'Designed and built a custom Cheers Hotel Sales & Records POS system (Windows & Android) with LAN receipt printing to modernize daily sales tracking and operations.',
+                'Diagnosed and fixed a receipt-printing delay in live operation (stuck print-queue backlog), then documented the symptoms, fix, and a routine check.'
+            ],
+            technologies: ['Problem Solving', 'Point of Sale (POS) Systems', 'Customer Support', 'Flutter'],
+            verificationStatus: 'linkedin_matched',
+            displayOrder: 10,
+            featured: false
+        }
+    );
+
     const EDUCATION_RECORDS = [
         {
             id: 'uopeople',
