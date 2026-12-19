@@ -70,7 +70,7 @@ Recruiter-ready full-stack engineering portfolio connecting **Antony Arunga's** 
   <tr>
     <td width="50%" align="center">
       <b>🦁 Wild Safari Tours</b><br><br>
-      <img src="frontend/assets/images/Safari%20Tour%20Company%20Platform.jpg" alt="Wild Safari Tours" width="100%">
+      <img src="frontend/assets/images/wild-safari-tours-logo.webp" alt="Wild Safari Tours" width="50%">
     </td>
     <td width="50%" align="center">
       <b>☕ Lmonde Cafe</b><br><br>

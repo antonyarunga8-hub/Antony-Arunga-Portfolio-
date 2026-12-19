@@ -60,7 +60,7 @@ projects_data = [
         "Pan-African AI business operating system empowering African SMEs with digital automation tools, multilingual assistant, and WhatsApp Business OS simulator.",
         "React 18,Vite,Tailwind CSS,Python,PyTorch",
         "https://github.com/antonyarunga8-hub/AI4SMES",
-        "",
+        "assets/images/ai4smes-africa-logo.webp",
         "completed"
     ),
     (
@@ -68,7 +68,7 @@ projects_data = [
         "Dual-platform POS sales records app built for Cheers Hotel replacing manual receipt books with synchronized desktop till and mobile phone ordering with ESC/POS thermal printing.",
         "Flutter,Dart,Firebase Firestore,ESC/POS Driver",
         "https://github.com/antonyarunga8-hub/Cheers-hotel-Sales-Records-app",
-        "",
+        "assets/images/cheers-pos-new-order.webp",
         "completed"
     ),
     (
@@ -92,7 +92,7 @@ projects_data = [
         "Modern safari tour booking and reservation platform with tour package management, customer reviews, photo gallery, and serverless Firebase booking management.",
         "HTML5,CSS3,JavaScript,Firebase Cloud Functions",
         "https://github.com/antonyarunga8-hub/Safari-tour-company-",
-        "assets/images/Safari Tour Company Platform.jpg",
+        "assets/images/wild-safari-tours-logo.webp",
         "completed"
     ),
     (
