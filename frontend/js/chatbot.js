@@ -275,6 +275,9 @@ Check out the <a href="about.html" class="text-blue-500 hover:underline">About p
 • 🌐 <strong>AI Engineer &amp; Full Stack Web App Developer @ Freelancer.com</strong> (December 2025 – Present, Freelance)
   Custom web apps (Python, PHP, JS, SQL), AI quality evaluation, API integrations &amp; 100% project accept rate.
 
+• 🗂️ <strong>Data Specialist @ CloudFactory</strong> (September 2026 – Present, Contract)
+  Independent contractor on data annotation and labeling programs supporting AI/ML training pipelines for global clients, working to SLA speed and accuracy benchmarks.
+
 • 🎓 <strong>Student Recruiter @ The Open University of Kenya (OUK)</strong> (April 2026 – Present, Contract)
   Appointed by the DVC Academic Affairs to guide prospective students into OUK programs.
 
@@ -292,8 +295,6 @@ Check out the <a href="about.html" class="text-blue-500 hover:underline">About p
 
 • 💻 <strong>Web Developer Intern @ Nobel Learning PBC</strong> (December 2025 – June 2026 · 7 months)
   Frontend/backend web development with JavaScript, React, PHP, and Python.
-
-Note: CloudFactory (completed September 4, 2026) is listed under Technical Training &amp; Readiness, not employment.
 
 Visit the <a href="about.html" class="text-blue-500 hover:underline">About page</a> to explore his complete professional timeline!`;
         }

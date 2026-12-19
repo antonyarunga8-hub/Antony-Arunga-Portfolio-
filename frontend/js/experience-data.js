@@ -264,6 +264,32 @@
         }
     );
 
+    // ---- Addition (Dec 2026): CloudFactory contract role, text matched to LinkedIn. ----
+    PROFESSIONAL_EXPERIENCE.push({
+        id: 'cloudfactory-data-specialist',
+        organization: 'CloudFactory',
+        role: 'Data Specialist',
+        employmentType: 'Contract',
+        location: 'Nairobi County, Kenya · Remote',
+        startDate: 'September 2026',
+        endDate: null,
+        current: true,
+        duration: 'Ongoing',
+        periodLabel: 'September 2026 – Present',
+        description: "Working as an Independent Contractor Data Specialist on CloudFactory's data annotation and labeling programs, supporting AI/ML training pipelines for global clients.",
+        achievements: [
+            "Maintain strict speed and accuracy benchmarks against CloudFactory's SLA and Fulfillment/Throughput/Accuracy standards across assigned workstreams",
+            'Deliver consistent, high-quality output under reserved shift schedules while accurately tracking time and task activity',
+            "Uphold data confidentiality and handling standards for client information as outlined in CloudFactory's Policy Documents",
+            'Collaborate with the Talent Operations team and attend project engagement sessions to stay aligned on evolving project requirements',
+            'Apply an engineering mindset — pattern recognition, attention to edge cases, and process discipline — to improve annotation accuracy and throughput'
+        ],
+        technologies: ['Data Annotation', 'Data Labeling', 'Data Quality Assurance', 'Attention to Detail', 'Machine Learning', 'Teamwork'],
+        verificationStatus: 'linkedin_matched',
+        displayOrder: 2.4,
+        featured: false
+    });
+
     const EDUCATION_RECORDS = [
         {
             id: 'uopeople',
@@ -307,7 +333,7 @@
             organization: 'CloudFactory',
             program: 'Data Annotation & AI Quality Training Program',
             completedDate: 'September 4, 2026',
-            classification: 'Completed Training (Not Claimed as Employment)',
+            classification: 'Completed Training',
             description: 'Completed CloudFactory technical readiness and data annotation quality training covering multimodal dataset accuracy and quality assurance benchmarks.',
             skills: ['Data Annotation', 'Data Labeling', 'Quality Assurance']
         }
