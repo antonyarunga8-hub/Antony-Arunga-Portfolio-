@@ -1,824 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- head -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn more about Antony Arunga - Data Specialist, Full Stack Developer, AI/ML Engineer, and Founder at arungastudio.">
-    <title>About - Antony Arunga</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Antony Arunga | Experience, Education &amp; Skills</title>
+    <meta name="description" content="Professional experience, education, continuous learning and technical skills of Antony Arunga, full-stack and AI software engineer.">
+    <meta name="author" content="Antony Arunga">
+    <meta name="theme-color" content="#060c1d">
     <link rel="canonical" href="https://myportfolio-202-6.netlify.app/about">
-    <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
-    <link rel="apple-touch-icon" href="assets/images/favicon.jpg">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Antony Arunga">
+    <meta property="og:title" content="About Antony Arunga | Experience, Education &amp; Skills">
+    <meta property="og:description" content="Professional experience, education, continuous learning and technical skills of Antony Arunga, full-stack and AI software engineer.">
+    <meta property="og:url" content="https://myportfolio-202-6.netlify.app/about">
+    <meta property="og:image" content="https://myportfolio-202-6.netlify.app/assets/images/opt/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Antony Arunga | Experience, Education &amp; Skills">
+    <meta name="twitter:description" content="Professional experience, education, continuous learning and technical skills of Antony Arunga, full-stack and AI software engineer.">
+    <meta name="twitter:image" content="https://myportfolio-202-6.netlify.app/assets/images/opt/og.jpg">
+    <link rel="icon" href="assets/images/opt/logo-96.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="assets/images/opt/icon-192.png">
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="assets/css/space-theme.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","url":"https://myportfolio-202-6.netlify.app/about","name":"About Antony Arunga | Experience, Education & Skills","about":{"@id":"https://myportfolio-202-6.netlify.app/#antony"}},{"@type":"Person","@id":"https://myportfolio-202-6.netlify.app/#antony","name":"Antony Arunga","url":"https://myportfolio-202-6.netlify.app/","image":"https://myportfolio-202-6.netlify.app/assets/images/opt/profile.webp","jobTitle":["Full-Stack Software Engineer","AI Software Engineer"],"email":"mailto:antonyarunga8@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"sameAs":["https://github.com/antonyarunga8-hub","https://www.linkedin.com/in/antony-arunga-b1935138a/","https://x.com/ArungaAnto79652"],"knowsAbout":["Frontend","Backend","Databases","Full-stack & mobile","API development","POS & enterprise systems","AI & machine learning","Automation","System architecture","Cloud","DevOps","Cybersecurity practice","Technical support","Project management","Communication & marketing"],"worksFor":{"@type":"Organization","name":"ArungaStudio","url":"https://arunga-studio.web.app/"}}]}</script>
+<!-- /head -->
 </head>
-<body class="bg-gray-950 text-slate-100">
-    <!-- Navigation -->
-    <nav class="bg-gray-900/95 text-white p-4 sticky top-0 z-50 shadow-lg backdrop-blur-md border-b border-gray-800">
-        <div class="container mx-auto flex justify-between items-center flex-wrap gap-3">
-            <div class="flex items-center gap-3">
-                <img src="assets/images/favicon.jpg" alt="Antony Arunga Logo" class="w-9 h-9 md:w-10 md:h-10 rounded-lg object-cover shadow-sm ring-1 ring-white/10">
-                <h1 class="text-xl md:text-2xl font-bold gradient-text">Antony Arunga</h1>
-            </div>
-            <div class="flex items-center gap-3 md:gap-6">
-                <ul class="flex space-x-3 md:space-x-6 text-sm md:text-base font-medium">
-                    <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
-                    <li><a href="about.html" class="hover:text-blue-400 transition active-link">About</a></li>
-                    <li><a href="projects.html" class="hover:text-blue-400 transition">Projects</a></li>
-                    <li><a href="walkthroughs.html" class="hover:text-blue-400 transition">Walkthroughs</a></li>
-                    <li><a href="communications.html" class="hover:text-blue-400 transition">Communications</a></li>
-                    <li><a href="support.html" class="hover:text-blue-400 transition">Support</a></li>
-                    <li><a href="contact.html" class="hover:text-blue-400 transition">Contact</a></li>
-                </ul>
-                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-800 transition" aria-label="Toggle theme">
-                    <i class="fas fa-sun text-lg md:text-xl" id="theme-icon"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- About Hero Banner -->
-    <section class="relative text-white py-16 overflow-hidden">
-        <div class="hero-background absolute inset-0">
-            <img src="assets/images/about-banner.jpg" alt="About Banner" class="w-full h-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-br from-gray-900/85 via-blue-900/80 to-gray-900/85"></div>
-        </div>
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h2 class="text-5xl font-bold mb-4 fade-in-up">About Me</h2>
-            <p class="text-xl text-gray-300 fade-in-up delay-1">Data Specialist | AI/ML Engineer | Full Stack Developer | Founder @ arungastudio</p>
-        </div>
-    </section>
-
-    <!-- Cosmic Tech Space Theme Container -->
-    <div class="cosmic-bg relative overflow-hidden py-12">
-        <!-- Floating Ambient Tech Icons -->
-        <i class="fas fa-code ambient-tech-icon text-5xl" style="top: 5%; left: 5%;"></i>
-        <i class="fas fa-rocket ambient-tech-icon text-6xl" style="top: 20%; right: 7%;"></i>
-        <i class="fas fa-microchip ambient-tech-icon text-5xl" style="top: 40%; left: 3%;"></i>
-        <i class="fas fa-layer-group ambient-tech-icon text-5xl" style="top: 60%; right: 5%;"></i>
-        <i class="fas fa-robot ambient-tech-icon text-6xl" style="top: 80%; left: 6%;"></i>
-
-        <main class="container mx-auto px-4 mb-10">
-
-        <!-- About Introduction -->
-        <section class="max-w-4xl mx-auto mb-16 fade-in">
-            <div class="cosmic-card rounded-2xl shadow-xl p-8 border border-slate-700/60">
-                <div class="flex flex-col md:flex-row gap-8 items-center">
-                    <div class="profile-image-container">
-                        <div class="profile-image w-48 h-48">
-                            <img src="assets/images/profile-professional.png" alt="Antony Arunga" class="w-full h-full object-cover rounded-full">
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-3xl font-bold mb-4 gradient-text">Antony Arunga</h3>
-                        <p class="text-slate-300 leading-relaxed mb-4">
-                            Passionate Full-Stack Software Engineer and AI Software Engineer with <strong>3+ Years of Professional Experience</strong> building scalable applications, AI agent systems, and automated enterprise workflows.
-                        </p>
-                        <p class="text-slate-300 leading-relaxed mb-4">
-                            As the Founder of <strong>arungastudio</strong>, I specialize in leading end-to-end custom web, mobile, and AI software engineering projects for clients.
-                        </p>
-                        <p class="text-slate-400 text-sm">
-                            📍 Nairobi, Kenya &nbsp;|&nbsp; Open to: Software Engineer & AI/ML Opportunities
-                        </p>
+<body data-page="about">
+<!-- header -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap site-nav" aria-label="Main">
+            <a class="brand" href="index.html"><img src="assets/images/opt/logo-96.webp" alt="" width="38" height="38">Antony Arunga</a>
+            <ul class="site-menu" id="site-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><div class="top"><a href="about.html" aria-current="page">About</a><button type="button" aria-expanded="false" aria-controls="menu-about" aria-label="About menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+                <ul class="sub-menu" id="menu-about"><li><a href="about.html#experience">Experience</a></li><li><a href="about.html#education">Education &amp; learning</a></li><li><a href="about.html#skills">Skills</a></li><li><a href="certifications.html">Certifications</a></li></ul></li>
+            <li><div class="top"><a href="projects.html">Projects</a><button type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+                <ul class="sub-menu" id="menu-projects"><li><a href="projects.html">All projects</a></li><li><a href="walkthroughs.html">Walkthroughs</a></li><li><a href="guides.html">User guides</a></li></ul></li>
+            <li><div class="top"><a href="support.html">Expertise</a><button type="button" aria-expanded="false" aria-controls="menu-support" aria-label="Expertise menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+                <ul class="sub-menu" id="menu-support"><li><a href="support.html">Software support &amp; systems</a></li><li><a href="communications.html">Communications &amp; strategy</a></li></ul></li>
+            <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Change theme"><i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn" id="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        </nav>
+    </header>
+<!-- /header -->
+    <main id="main" tabindex="-1">
+        <section class="page-head wrap">
+            <div class="hero-grid">
+                <div>
+                    <h1>About me</h1>
+                    <p class="hero-role">Full-Stack Software Engineer | AI Software Engineer</p>
+                    <div class="stack" style="margin-top:1rem">
+                        <p class="lead">I build scalable applications, AI-assisted tools and automated workflows, with 3+ years of professional experience.</p>
+                        <p>As the founder of ArungaStudio, I lead custom web, mobile and AI software projects from planning to handover. I also work as a data specialist on AI training data, and I have supported live hospitality systems for six years.</p>
+                        <p><i class="fas fa-location-dot" aria-hidden="true"></i> Nairobi, Kenya. Open to software engineering and AI/ML opportunities.</p>
+                        <div class="actions"><a class="btn btn-primary" href="contact.html?topic=hiring">Contact me about a role</a><a class="btn" href="projects.html">View projects</a></div>
                     </div>
                 </div>
+                <figure class="portrait"><img src="assets/images/opt/profile.webp" srcset="assets/images/opt/profile-320.webp 320w, assets/images/opt/profile.webp 640w" sizes="340px" alt="Portrait of Antony Arunga" width="640" height="800"></figure>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section class="max-w-6xl mx-auto mb-16">
-            <h3 class="text-4xl font-bold mb-8 text-center text-white">Technical & Professional Skills</h3>
+        <section class="section wrap" id="experience">
+            <div class="section-head"><h2>Professional experience</h2></div>
+            <div class="timeline" data-list="experience">
+<!-- list:experience -->
+<article class="card stack" id="role-arungastudio"><div class="role-head">
+<div class="role-with-logo"><img src="assets/images/opt/logo-96.webp" alt="" width="58" height="58" loading="lazy"><div><h3>Founder &amp; Lead Software Engineer</h3><p class="role-org">arungastudio</p></div></div>
+<span class="status good">Active Studio</span></div>
+<p class="small">Studio / Self-Employed · Nairobi, Kenya · Remote</p>
+<p>Transforming complex problems into clean, digital experiences | Kenya</p><ul class="bullets"><li>Leading end-to-end custom web, mobile, and AI software engineering projects for clients.</li><li>Specializing in full-stack architecture, automated AI workflows, CRM integrations, and interactive digital solutions.</li><li>Creator and maintainer of the Ynot AI assistant engine and ArungaStudio commercial web products.</li></ul><ul class="tags"><li class="tag">Full-Stack Architecture</li><li class="tag">AI Workflows</li><li class="tag">MERN &amp; Python</li><li class="tag">Flutter</li></ul>
 
-            <!-- Programming & Frameworks -->
-            <div class="mb-12">
-                <h4 class="text-2xl font-bold mb-6 flex items-center text-white"><i class="fas fa-code mr-3 text-blue-400"></i>Programming & Frameworks</h4>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Python (FastAPI & Django)</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 90%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">JavaScript & TypeScript</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 90%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">React & Vue.js</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Node.js & Express</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Flutter & Dart</span><span class="text-blue-400">Intermediate</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 75%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">HTML5 & CSS3 / Tailwind</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 95%"></div></div>
-                    </div>
-                </div>
-            </div>
+<div class="actions"><a class="btn btn-small" href="https://arunga-studio.web.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i>Visit website<span class="visually-hidden">: arungastudio</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="mailto:arungacreative@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>arungacreative@gmail.com</a></div></article>
+<article class="card stack" id="role-freelancer-com"><div class="role-head">
+<div class="role-with-logo"><div><h3>AI Engineer | Full Stack Web App Developer</h3><p class="role-org">Freelancer.com</p></div></div>
+<span class="status good">December 2025 – Present</span></div>
+<p class="small">Freelance · Nairobi County, Kenya · Remote (Global Clients)</p>
+<p>Delivering end-to-end full-stack web applications, AI quality benchmarking, and specialized dataset collections for international clients with a 100% project acceptance rate.</p><ul class="bullets"><li>Architecting fast, responsive, and secure custom web apps using PHP, Python (Flask/Django), JavaScript, HTML5/CSS3, and SQL/NoSQL databases.</li><li>Executing high-quality image &amp; multimodal data collection, prompt adherence evaluations, and AI model quality benchmarks.</li><li>Integrating third-party REST APIs, payment gateways, automated workflows, and high-performance SEO architectures.</li><li>Awarded platform milestones including Verified Identity and the Nine-to-Fiver badge for successful bidding and timely client delivery.</li></ul><ul class="tags"><li class="tag">Full Stack Development</li><li class="tag">Python (Flask / Django)</li><li class="tag">PHP &amp; MySQL</li><li class="tag">AI Quality Assessment</li><li class="tag">SEO &amp; API Integration</li></ul>
+<p class="small"><i class="fas fa-award" aria-hidden="true"></i> Verified Identity · Nine-to-Fiver Award · $15.00 USD/hr · 100% Accept Rate</p>
+</article>
+<article class="card stack" id="role-cloudfactory-data-specialist"><div class="role-head">
+<div class="role-with-logo"><div><h3>Data Specialist</h3><p class="role-org">CloudFactory</p></div></div>
+<span class="status good">September 2026 – Present</span></div>
+<p class="small">Contract · Nairobi County, Kenya · Remote</p>
+<p>Working as an Independent Contractor Data Specialist on CloudFactory&#39;s data annotation and labeling programs, supporting AI/ML training pipelines for global clients.</p><ul class="bullets"><li>Maintain strict speed and accuracy benchmarks against CloudFactory&#39;s SLA and Fulfillment/Throughput/Accuracy standards across assigned workstreams</li><li>Deliver consistent, high-quality output under reserved shift schedules while accurately tracking time and task activity</li><li>Uphold data confidentiality and handling standards for client information as outlined in CloudFactory&#39;s Policy Documents</li><li>Collaborate with the Talent Operations team and attend project engagement sessions to stay aligned on evolving project requirements</li><li>Apply an engineering mindset — pattern recognition, attention to edge cases, and process discipline — to improve annotation accuracy and throughput</li></ul><ul class="tags"><li class="tag">Data Annotation</li><li class="tag">Data Labeling</li><li class="tag">Data Quality Assurance</li><li class="tag">Attention to Detail</li><li class="tag">Machine Learning</li><li class="tag">Teamwork</li></ul>
 
-            <!-- Backend, Databases & ORMs -->
-            <div class="mb-12">
-                <h4 class="text-2xl font-bold mb-6 flex items-center text-white"><i class="fas fa-server mr-3 text-blue-400"></i>Backend, Databases & ORMs</h4>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">PostgreSQL & MySQL (SQL)</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">NoSQL (Firebase & MongoDB)</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Drizzle & Prisma ORM</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Zod Schema Validation</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">REST APIs & Microservices</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 90%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Docker, CI/CD & Deployment</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 80%"></div></div>
-                    </div>
-                </div>
-            </div>
+</article>
+<article class="card stack" id="role-mastercard-foundation-associates"><div class="role-head">
+<div class="role-with-logo"><div><h3>Software Engineer</h3><p class="role-org">Mastercard Foundation</p></div></div>
+<span class="status good">June 2026 – Present</span></div>
+<p class="small">Internship · Nairobi County, Kenya · Remote</p>
+<p>Selected for the competitive 12-month Mastercard Foundation Associates Program, which places high-potential young African professionals in growth-stage organizations.</p><ul class="bullets"><li>Selected through the competitive Mastercard Foundation Associates Program (12 months).</li><li>Working remotely as a Software Engineer in a growth-stage organization placement, focused on engineering and web engineering.</li></ul><ul class="tags"><li class="tag">Software Engineering</li><li class="tag">Web Engineering</li></ul>
 
-            <!-- AI Agents & Automation Tools -->
-            <div class="mb-12">
-                <h4 class="text-2xl font-bold mb-6 flex items-center text-white"><i class="fas fa-robot mr-3 text-blue-400"></i>AI Agents & Workflow Automation</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Claude Code & AI Development</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 90%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Openclaw Agents & Multi-Agent Systems</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">n8n Workflow Automation</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">GoHighLevel (CRM & Marketing Automation)</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 80%"></div></div>
-                    </div>
-                </div>
-            </div>
+</article>
+<article class="card stack" id="role-open-university-kenya"><div class="role-head">
+<div class="role-with-logo"><div><h3>Student Recruiter</h3><p class="role-org">The Open University of Kenya (OUK)</p></div></div>
+<span class="status good">April 2026 – Present</span></div>
+<p class="small">Contract · Nairobi County, Kenya · Remote</p>
+<p>Appointed by the Office of the Deputy Vice Chancellor, Academic Affairs to recruit and guide prospective students into OUK programs.</p><ul class="bullets"><li>Officially appointed by the Office of the Deputy Vice Chancellor, Academic Affairs.</li><li>Helping Kenyans access quality higher education regardless of location.</li><li>Recruiting and guiding prospective students into OUK programs and degree pathways.</li></ul><ul class="tags"><li class="tag">Communication</li><li class="tag">Higher Education</li><li class="tag">Student Advisory</li></ul>
 
-            <!-- Digital Marketing, Analytics & Design -->
-            <div class="mb-12">
-                <h4 class="text-2xl font-bold mb-6 flex items-center text-white"><i class="fas fa-bullhorn mr-3 text-blue-400"></i>Digital Marketing, Analytics & Design</h4>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Google Analytics & Google Ads</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">SEO / SEM Best Practices</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 90%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Digital Marketing Principles & Ad Tools</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Social Media Platforms & Account Management</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 90%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Graphic Design (Canva & Adobe Suite)</span><span class="text-blue-400">Intermediate</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 80%"></div></div>
-                    </div>
-                    <div class="cosmic-card p-6 rounded-xl shadow-lg border border-slate-700/60">
-                        <div class="flex justify-between mb-2"><span class="font-semibold text-white">Analytical & Market Research Skills</span><span class="text-blue-400">Advanced</span></div>
-                        <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width: 85%"></div></div>
-                    </div>
-                </div>
-            </div>
+</article>
+<article class="card stack" id="role-flyrank-ai"><div class="role-head">
+<div class="role-with-logo"><div><h3>Machine Learning Engineering Intern</h3><p class="role-org">FlyRank AI</p></div></div>
+<span class="status ">June 2026 – August 2026 · 3 months</span></div>
+<p class="small">Internship · Nairobi County, Kenya · Remote</p>
+<p>Completed a 3-month Machine Learning Engineering Internship at FlyRank AI focused on applied ML, AI chatbot advancement, and AI search optimization.</p><ul class="bullets"><li>Contributed to AI chatbot advancement, conversational response pipelines, and applied machine learning workflows.</li><li>Developed and benchmarked applied machine learning models and intelligent ranking algorithms.</li><li>Implemented AI-driven search optimization pipelines for improved relevance and indexing speed.</li></ul><ul class="tags"><li class="tag">Machine Learning</li><li class="tag">Python</li><li class="tag">Chatbot Advancement</li><li class="tag">AI Search Optimization</li><li class="tag">Applied ML</li></ul>
 
-            <!-- Professional & Project Management Skills -->
-            <div>
-                <h4 class="text-2xl font-bold mb-6 flex items-center text-white"><i class="fas fa-lightbulb mr-3 text-blue-400"></i>Professional & Leadership Skills</h4>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-tasks text-4xl mb-3 text-blue-400"></i><p class="font-semibold text-white">Digital Project Management</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-sitemap text-4xl mb-3 text-purple-400"></i><p class="font-semibold text-white">Organizational Skills</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-puzzle-piece text-4xl mb-3 text-emerald-400"></i><p class="font-semibold text-white">Problem Solving</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-users text-4xl mb-3 text-indigo-400"></i><p class="font-semibold text-white">Teamwork & Collaboration</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-comments text-4xl mb-3 text-teal-400"></i><p class="font-semibold text-white">Verbal & Written Communication</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fab fa-git-alt text-4xl mb-3 text-red-400"></i><p class="font-semibold text-white">Version Control (Git)</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-file-alt text-4xl mb-3 text-amber-400"></i><p class="font-semibold text-white">Documentation & Reporting</p></div>
-                    <div class="skill-item cosmic-card p-6 rounded-xl text-center"><i class="fas fa-chart-line text-4xl mb-3 text-pink-400"></i><p class="font-semibold text-white">Digital Strategy & Growth</p></div>
-                </div>
+</article>
+<article class="card stack" id="role-imerit-scholars"><div class="role-head">
+<div class="role-with-logo"><div><h3>AI Software Engineer</h3><p class="role-org">iMerit Scholars</p></div></div>
+<span class="status ">March 2026 – June 2026 · 4 months</span></div>
+<p class="small">Freelance · Nairobi County, Kenya · Remote</p>
+<p>Served as an AI Image &amp; Video Quality Evaluator, reviewing generative model outputs based on prompt adherence, visual quality, and overall output fidelity.</p><ul class="bullets"><li>Evaluated AI-generated image and video pairs for prompt adherence and visual fidelity.</li><li>Conducted prompt engineering, model alignment evaluations, and systematic data analysis.</li><li>Performed structured benchmark reviews to assist frontier AI lab training pipelines.</li></ul><ul class="tags"><li class="tag">Artificial Intelligence (AI)</li><li class="tag">Prompt Engineering</li><li class="tag">Quality Evaluation</li></ul>
+
+</article>
+<article class="card stack" id="role-crowdgen"><div class="role-head">
+<div class="role-with-logo"><div><h3>Artificial Intelligence Engineer</h3><p class="role-org">CrowdGen</p></div></div>
+<span class="status ">January 2026 – April 2026 · 4 months</span></div>
+<p class="small">Freelance · Nairobi County, Kenya · Remote</p>
+<p>Contributed to AI dataset preparation, audio transcription, multilingual NLP data validation, and model fine-tuning tasks.</p><ul class="bullets"><li>Performed high-accuracy audio transcription and speech data annotation for speech recognition models.</li><li>Validated multilingual NLP datasets and training samples for natural language understanding.</li><li>Conducted linguistic analysis and data quality verification for AI localization projects.</li></ul><ul class="tags"><li class="tag">Artificial Intelligence (AI)</li><li class="tag">Audio Transcription</li><li class="tag">NLP Data Validation</li></ul>
+
+</article>
+<article class="card stack" id="role-excelerate-slu"><div class="role-head">
+<div class="role-with-logo"><div><h3>Digital Strategy Associate — Star Performer</h3><p class="role-org">Excelerate · Saint Louis University</p></div></div>
+<span class="status ">December 2025 – June 2026 · 7 months</span></div>
+<p class="small">Internship · Nairobi County, Kenya · Remote</p>
+<p>Completed the Digital Strategy Associate Remote Internship with a 92% score and Star Performer recognition.</p><ul class="bullets"><li>Collaborated across cross-functional teams to plan and execute digital initiatives.</li><li>Prepared structured reports, presentations, and data-driven insights (92% overall score).</li><li>Built Badges, Certificates &amp; Edit Profile screens for the team Flutter application.</li><li>Awarded Star Performer recognition for outstanding achievement.</li><li>Delivered live project showcase: excelerate-digital-experience.netlify.app</li></ul><ul class="tags"><li class="tag">Digital Strategy</li><li class="tag">Flutter</li><li class="tag">Star Performer</li><li class="tag">92% Score</li></ul>
+
+<div class="actions"><a class="btn btn-small" href="https://excelerate-digital-experience.netlify.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Project showcase<span class="visually-hidden">: Excelerate · Saint Louis University</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card stack" id="role-nobel-learning-pbc"><div class="role-head">
+<div class="role-with-logo"><div><h3>Web Developer Intern</h3><p class="role-org">Nobel Learning PBC</p></div></div>
+<span class="status ">December 2025 – June 2026 · 7 months</span></div>
+<p class="small">Internship · Nairobi County, Kenya · Remote</p>
+<p>Contributed to frontend and backend web engineering initiatives with cross-device compatibility focus.</p><ul class="bullets"><li>Led frontend development and cross-device compatibility improvements.</li><li>Built and maintained frontend components using JavaScript, React, HTML5, and CSS3.</li><li>Supported backend development using PHP, Python, and MySQL.</li></ul><ul class="tags"><li class="tag">React</li><li class="tag">JavaScript</li><li class="tag">PHP &amp; MySQL</li><li class="tag">Python</li></ul>
+
+</article>
+<article class="card stack" id="role-arunga-bar-pos"><div class="role-head">
+<div class="role-with-logo"><div><h3>Software Engineer — POS Systems</h3><p class="role-org">Arunga Bar</p></div></div>
+<span class="status ">January 2020 – January 2026 · 6 yrs 1 mo</span></div>
+<p class="small">Freelance · Nairobi County, Kenya · Remote</p>
+<p>Designed, built, and maintained the cross-platform Arunga Bar POS System remotely, supporting point-of-sale billing, inventory tracking, and order/reservation workflows for hospitality operations.</p><ul class="bullets"><li>Engineered multi-platform client workflows using Flutter and Firebase for real-time sales, stock updates, and state synchronization.</li><li>Automated shift closeouts, item cataloging, and receipt/record tracking to reduce manual reconciliation errors.</li><li>Iterated on UI reliability, edge-case handling, and operational flows based on on-site staff feedback.</li></ul><ul class="tags"><li class="tag">Point of Sale (POS) Systems</li><li class="tag">Flutter</li><li class="tag">Firebase</li></ul>
+
+</article>
+<article class="card stack" id="role-cheers-hotel"><div class="role-head">
+<div class="role-with-logo"><div><h3>Customer Service &amp; Sales / POS Developer</h3><p class="role-org">Cheers Hotel</p></div></div>
+<span class="status ">January 2020 – January 2026 · 6 yrs 1 mo</span></div>
+<p class="small">Part-time · Nairobi County, Kenya · On-site</p>
+<p>Delivered high-touch customer service and daily front-line operations (about 200 customers a day), building strong guest relationships and ensuring smooth service delivery.</p><ul class="bullets"><li>Managed guest inquiries, bookings, and issue resolution promptly to maintain high customer satisfaction and repeat visits.</li><li>Supported daily sales, order tracking, and accurate record-keeping during peak operating hours.</li><li>Collaborated closely with team members across departments to streamline workflows and keep service running reliably.</li><li>Designed and built a custom Cheers Hotel Sales &amp; Records POS system (Windows &amp; Android) with LAN receipt printing to modernize daily sales tracking and operations.</li><li>Diagnosed and fixed a receipt-printing delay in live operation (stuck print-queue backlog), then documented the symptoms, fix, and a routine check.</li></ul><ul class="tags"><li class="tag">Problem Solving</li><li class="tag">Point of Sale (POS) Systems</li><li class="tag">Customer Support</li><li class="tag">Flutter</li></ul>
+
+</article>
+<!-- /list:experience -->
             </div>
         </section>
 
-        <!-- Experience Timeline (Rendered from Centralized Data) -->
-        <section id="experience" class="max-w-4xl mx-auto mb-16">
-            <h3 class="text-4xl font-bold mb-8 text-center text-white">Professional Experience</h3>
-            <div id="experience-timeline-container" class="space-y-8"></div>
-        </section>
-
-        <!-- Education (Rendered from Centralized Data) -->
-        <section id="education" class="max-w-4xl mx-auto mb-16">
-            <h3 class="text-4xl font-bold mb-8 text-center text-white">Education</h3>
-            <div id="education-container" class="space-y-6"></div>
-        </section>
-
-        <!-- Technical Training & Readiness (Separated from Employment) -->
-        <section id="training" class="max-w-4xl mx-auto mb-16">
-            <h3 class="text-4xl font-bold mb-8 text-center text-white">Technical Training &amp; Readiness</h3>
-            <div id="training-container" class="space-y-6"></div>
-        </section>
-
-        <!-- Certifications -->
-        <section class="max-w-6xl mx-auto mb-16">
-            <h3 class="text-4xl font-bold mb-8 text-center text-white">Certifications & Credentials</h3>
-
-            <!-- AI & Engineering Core Certifications -->
-            <div class="mb-12">
-                <!-- Moringa AI Certificate -->
-                <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden mb-8 border border-slate-700/60">
-                    <div class="grid md:grid-cols-2 gap-0">
-                        <div class="p-8">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-20 h-20 bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                                    <img src="assets/images/favicon.jpg" alt="Moringa Logo" class="w-12 h-12 rounded">
-                                </div>
-                                <div>
-                                    <h4 class="text-2xl font-bold gradient-text">AI Software Engineer</h4>
-                                    <p class="text-blue-400 font-semibold">Moringa School</p>
-                                </div>
-                            </div>
-                            <div class="space-y-4 mb-6">
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-calendar-check text-orange-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Issued</p><p class="text-slate-200">December 18, 2025</p></div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-clock text-orange-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Duration</p><p class="text-slate-200">December 1 - December 18, 2025</p></div>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-orange-500/10 rounded-lg border-l-4 border-orange-500 mb-6">
-                                <p class="text-slate-300 text-sm leading-relaxed">Successfully completed <strong>Artificial Intelligence Part Time course</strong> at Moringa School, gaining hands-on experience with AI and machine learning.</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 font-semibold mb-3">Skills Acquired:</p>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="inline-block bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-xs font-semibold">Artificial Intelligence</span>
-                                    <span class="inline-block bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-xs font-semibold">Machine Learning</span>
-                                    <span class="inline-block bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full text-xs font-semibold">Neural Networks</span>
-                                    <span class="inline-block bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-semibold">PyTorch</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col items-center justify-center bg-slate-900/40">
-                            <div class="w-full max-w-lg mx-auto">
-                                <div class="relative group">
-                                    <div class="absolute -inset-1 bg-gradient-to-r from-orange-400 via-orange-500 to-orange-600 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
-                                    <div class="relative rounded-xl overflow-hidden shadow-2xl border border-slate-700">
-                                        <img src="assets/images/work-photo.jpg" alt="Moringa Certificate" class="w-full rounded-xl object-contain cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/images/work-photo.jpg', '_blank')">
-                                        <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
-                                            <i class="fas fa-check-circle"></i><span>Verified</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-4 text-center">
-                                    <button onclick="window.open('assets/images/work-photo.jpg', '_blank')" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-orange-700 transform hover:scale-105 transition duration-300 shadow-lg">
-                                        <i class="fas fa-external-link-alt"></i><span>View Full Certificate</span>
-                                    </button>
-                                </div>
-                                <div class="mt-4 p-3 bg-slate-800/60 rounded-lg text-center border border-slate-700/40">
-                                    <p class="text-xs text-slate-400 mb-1">Certificate ID: MOA-AI-2025-001</p>
-                                    <p class="text-xs text-slate-300"><i class="fas fa-signature text-orange-400 mr-1"></i>Signed by: Nikki Germany (CEO) & Bernard Musau (Director)</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Excelerate Star Performer Certificate -->
-                <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden mb-8 border border-slate-700/60">
-                    <div class="grid md:grid-cols-2 gap-0">
-                        <div class="p-8">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                                    <i class="fas fa-star text-white text-3xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-2xl font-bold gradient-text">Digital Strategy Associate</h4>
-                                    <p class="text-blue-400 font-semibold">Excelerate · Saint Louis University</p>
-                                </div>
-                            </div>
-                            <div class="space-y-4 mb-6">
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-calendar-check text-blue-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Issued</p><p class="text-slate-200">January 5, 2026</p></div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-trophy text-amber-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Achievement</p><p class="text-slate-200 font-bold">⭐ Star Performer — Outstanding Achievement</p></div>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-blue-500/10 rounded-lg border-l-4 border-blue-500 mb-6">
-                                <p class="text-slate-300 text-sm leading-relaxed">Awarded for outstanding achievement as the <strong>Star Performer</strong> in the Digital Strategy Associate Early Remote Internship, supported by Saint Louis University and powered by Excelerate.</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 font-semibold mb-3">Skills Acquired:</p>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="inline-block bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-xs font-semibold">Digital Strategy</span>
-                                    <span class="inline-block bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-xs font-semibold">Flutter</span>
-                                    <span class="inline-block bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold">Team Coordination</span>
-                                    <span class="inline-block bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full text-xs font-semibold">Leadership</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col items-center justify-center bg-slate-900/40">
-                            <div class="w-full max-w-lg mx-auto">
-                                <div class="relative group">
-                                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
-                                    <div class="relative rounded-xl overflow-hidden shadow-2xl border border-slate-700">
-                                        <img src="assets/images/cert_excelerate.jpg" alt="Excelerate Certificate" class="w-full h-auto object-contain cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Excelerate_Star_Performer.pdf', '_blank')">
-                                        <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
-                                            <i class="fas fa-check-circle"></i><span>Verified</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-4 text-center">
-                                    <button onclick="window.open('assets/Excelerate_Star_Performer.pdf', '_blank')" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-blue-800 transform hover:scale-105 transition duration-300 shadow-lg">
-                                        <i class="fas fa-external-link-alt"></i><span>View Full Certificate</span>
-                                    </button>
-                                </div>
-                                <div class="mt-4 p-3 bg-slate-800/60 rounded-lg text-center border border-slate-700/40">
-                                    <p class="text-xs text-slate-300"><i class="fas fa-signature text-blue-400 mr-1"></i>Signed by: Jean Marie Cox (VP) & Sundar Kumarasamy (CEO, Excelerate)</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Breedj Academy Specializations Grid -->
-            <div class="mb-14">
-                <div class="text-center mb-8">
-                    <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 border border-blue-500/40 text-xs font-bold px-4 py-1.5 rounded-full mb-3">
-                        <i class="fas fa-certificate"></i> BREEDJ ACADEMY ACCREDITED
-                    </div>
-                    <h4 class="text-3xl font-bold text-white mb-2">Remote Work, AI & Global Talent Specializations</h4>
-                    <p class="text-slate-300 text-sm max-w-2xl mx-auto">
-                        Comprehensive professional credential series issued by Breedj Academy (Instructor: Kelvin Kimutai) validating AI workforce readiness, human-first algorithmic optimization, trust portfolio engineering, and autonomous remote execution.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                    <!-- 1. AI Readiness for the Workforce of Tomorrow -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_ai_readiness.png" alt="AI Readiness for the Workforce of Tomorrow" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_AI_Readiness.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-robot mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">5/5 Quizzes (100%)</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">AI Readiness for the Workforce of Tomorrow</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Strategic AI architecture, AI-proof resumes, practical productivity workflows, and superagency blueprints for the modern AI-augmented workforce.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0005-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-purple-500/20 text-purple-300 text-xs px-2 py-0.5 rounded font-medium">AI Architecture</span>
-                                <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-0.5 rounded font-medium">Superagency</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_AI_Readiness.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 2. Remote Work Ready -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_remote_work_ready.png" alt="Remote Work Ready" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_Remote_Work_Ready.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-laptop-house mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">7/7 Quizzes Passed</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">Remote Work Ready</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Comprehensive remote workplace readiness, asynchronous communication, digital autonomy, and cross-border distributed team productivity.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0999-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-0.5 rounded font-medium">Async Comms</span>
-                                <span class="bg-cyan-500/20 text-cyan-300 text-xs px-2 py-0.5 rounded font-medium">Remote Agility</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_Remote_Work_Ready.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 3. Autonomous Talent Playbook -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_autonomous_talent.png" alt="Autonomous Talent Playbook" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_Autonomous_Talent_Playbook.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-bolt mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">100% Score</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">Autonomous Talent Playbook</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Transforming from a traditional job applicant into an autonomous, results-driven problem solver that global employers actively seek out.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0007-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-amber-500/20 text-amber-300 text-xs px-2 py-0.5 rounded font-medium">Autonomous Delivery</span>
-                                <span class="bg-emerald-500/20 text-emerald-300 text-xs px-2 py-0.5 rounded font-medium">Self-Management</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_Autonomous_Talent_Playbook.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 4. From Static Resumes to Trust Portfolios -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_trust_portfolios.png" alt="From Static Resumes to Trust Portfolios" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_Trust_Portfolios.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-id-card-alt mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">5/5 Quizzes (100%)</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">From Static Resumes to Trust Portfolios</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Semantic context, blockchain verification, anti-bot narrative engineering, and proof-of-work digital assets for modern hiring matrices.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0002-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-indigo-500/20 text-indigo-300 text-xs px-2 py-0.5 rounded font-medium">Trust Portfolios</span>
-                                <span class="bg-pink-500/20 text-pink-300 text-xs px-2 py-0.5 rounded font-medium">Proof of Work</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_Trust_Portfolios.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 5. Job-Searching Strategy & Networking -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_job_searching_strategy.png" alt="Job-Searching Strategy & Networking for Career Growth in Remote Work" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_Job_Searching_Strategy.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-network-wired mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">5/5 Quizzes (100%)</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">Job-Searching Strategy & Networking in Remote Work</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Cyborg job hunt strategy, beating ATS bots, discovering hidden remote jobs, and mastering global salary arbitrage with EORs.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0006-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-teal-500/20 text-teal-300 text-xs px-2 py-0.5 rounded font-medium">Cyborg Strategy</span>
-                                <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-0.5 rounded font-medium">Global Salaries</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_Job_Searching_Strategy.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 6. LinkedIn Optimization for 2026 Human-First Algorithm -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_linkedin_optimization.png" alt="LinkedIn Optimization for the 2026 Human-First Algorithm" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_LinkedIn_Optimization.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fab fa-linkedin mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">7/7 Quizzes Passed</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">LinkedIn Optimization for the 2026 Human-First Algorithm</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Semantic SEO profile architecture, zero-click content strategy, vertical video cover stories, and algorithmic dwell time reciprocity.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0001-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-blue-500/20 text-blue-300 text-xs px-2 py-0.5 rounded font-medium">Semantic SEO</span>
-                                <span class="bg-indigo-500/20 text-indigo-300 text-xs px-2 py-0.5 rounded font-medium">Zero-Click Strategy</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_LinkedIn_Optimization.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 7. Mastering Interview Techniques for Remote Work -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_mastering_interview.png" alt="Mastering Interview Techniques for Remote Work" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_Mastering_Interview_Techniques.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-user-check mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">5/5 Quizzes (Mastery)</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">Mastering Interview Techniques for Remote Work</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                Hybrid intelligence recruitment, narrative engineering, bilingual candidate communication, and digital empathy collaborative simulation.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0004-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-purple-500/20 text-purple-300 text-xs px-2 py-0.5 rounded font-medium">Hybrid Intelligence</span>
-                                <span class="bg-cyan-500/20 text-cyan-300 text-xs px-2 py-0.5 rounded font-medium">Digital Empathy</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_Mastering_Interview_Techniques.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                    <!-- 8. Writing a Compelling Motivation Message -->
-                    <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden border border-slate-700/60 p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative group rounded-xl overflow-hidden mb-3 border border-slate-700/60 bg-slate-900/60">
-                                <img src="assets/images/cert_breedj_writing_motivation_message.png" alt="Writing a Compelling Motivation Message" class="w-full h-36 object-contain p-2 cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Breedj_Writing_Motivation_Message.pdf', '_blank')">
-                                <div class="absolute top-2 right-2 bg-emerald-500 text-white px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow">
-                                    <i class="fas fa-check-circle"></i><span>Verified</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
-                                <span><i class="fas fa-envelope-open-text mr-1"></i>Breedj Academy</span>
-                                <span class="text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded font-mono text-xs">5/5 Quizzes (100%)</span>
-                            </div>
-                            <h5 class="text-base font-bold text-white mb-2 leading-snug">Writing a Compelling Motivation Message</h5>
-                            <p class="text-slate-300 text-xs mb-3 leading-relaxed">
-                                The "No-PDF" zero-trust application strategy, 40-character research hooks, 60-second video proof of humanity, and direct DM networking.
-                            </p>
-                            <div class="flex justify-between items-center text-xs text-slate-400 mb-3 pt-2 border-t border-slate-700/60">
-                                <span><i class="fas fa-user-tie mr-1"></i>Kelvin Kimutai</span>
-                                <span class="font-mono text-slate-300">C-0003-4271</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1 mb-3">
-                                <span class="bg-amber-500/20 text-amber-300 text-xs px-2 py-0.5 rounded font-medium">No-PDF Strategy</span>
-                                <span class="bg-emerald-500/20 text-emerald-300 text-xs px-2 py-0.5 rounded font-medium">Video Pitching</span>
-                            </div>
-                        </div>
-                        <a href="assets/Breedj_Writing_Motivation_Message.pdf" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded-lg transition shadow">
-                            <i class="fas fa-external-link-alt mr-1"></i>View Certificate
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Soft Skills & Leadership Certifications -->
-            <div>
-                <!-- Jobberman Soft Skills Certificate -->
-                <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden mb-8 border border-slate-700/60">
-                    <div class="grid md:grid-cols-2 gap-0">
-                        <div class="p-8">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                                    <i class="fas fa-handshake text-white text-3xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-2xl font-bold gradient-text">Jobberman Soft Skills Training</h4>
-                                    <p class="text-blue-400 font-semibold">Jobberman · Mastercard Foundation · Propel</p>
-                                </div>
-                            </div>
-                            <div class="space-y-4 mb-6">
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-calendar-check text-red-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Issued</p><p class="text-slate-200">November 27, 2025</p></div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-building text-red-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Partner</p><p class="text-slate-200">In partnership with Mastercard Foundation</p></div>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-red-500/10 rounded-lg border-l-4 border-red-500 mb-6">
-                                <p class="text-slate-300 text-sm leading-relaxed">Successfully completed and passed the <strong>Jobberman Soft Skills Training</strong> conducted by Propel Training Partner in partnership with the Mastercard Foundation.</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 font-semibold mb-3">Skills Acquired:</p>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="inline-block bg-red-500/20 text-red-300 px-3 py-1 rounded-full text-xs font-semibold">Soft Skills</span>
-                                    <span class="inline-block bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-xs font-semibold">Communication</span>
-                                    <span class="inline-block bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold">Leadership</span>
-                                    <span class="inline-block bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold">Professionalism</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col items-center justify-center bg-slate-900/40">
-                            <div class="w-full max-w-lg mx-auto">
-                                <div class="relative group">
-                                    <div class="absolute -inset-1 bg-gradient-to-r from-red-400 to-red-600 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
-                                    <div class="relative rounded-xl overflow-hidden shadow-2xl border border-slate-700">
-                                        <img src="assets/images/cert_jobberman.jpg" alt="Jobberman Certificate" class="w-full h-auto object-contain cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Jobberman_Soft_Skills.pdf', '_blank')">
-                                        <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
-                                            <i class="fas fa-check-circle"></i><span>Verified</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-4 text-center">
-                                    <button onclick="window.open('assets/Jobberman_Soft_Skills.pdf', '_blank')" class="inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-red-600 hover:to-red-800 transform hover:scale-105 transition duration-300 shadow-lg">
-                                        <i class="fas fa-external-link-alt"></i><span>View Full Certificate</span>
-                                    </button>
-                                </div>
-                                <div class="mt-4 p-3 bg-slate-800/60 rounded-lg text-center border border-slate-700/40">
-                                    <p class="text-xs text-slate-300"><i class="fas fa-signature text-red-400 mr-1"></i>Signed by: Program Manager Partnerships, Jobberman Nigeria</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BrighterMonday Soft Skills Certificate -->
-                <div class="cosmic-card rounded-2xl shadow-xl overflow-hidden mb-8 border border-slate-700/60">
-                    <div class="grid md:grid-cols-2 gap-0">
-                        <div class="p-8">
-                            <div class="flex items-center gap-4 mb-6">
-                                <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
-                                    <i class="fas fa-certificate text-white text-3xl"></i>
-                                </div>
-                                <div>
-                                    <h4 class="text-2xl font-bold gradient-text">Soft Skills for Career Success</h4>
-                                    <p class="text-blue-400 font-semibold">BrighterMonday Kenya · The African Talent Company</p>
-                                </div>
-                            </div>
-                            <div class="space-y-4 mb-6">
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-calendar-check text-green-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Issued</p><p class="text-slate-200">November 10, 2025</p></div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <i class="fas fa-hashtag text-green-400 mt-1"></i>
-                                    <div><p class="text-xs text-slate-400 font-semibold">Certificate No.</p><p class="text-slate-200">CERT-000000000595</p></div>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-green-500/10 rounded-lg border-l-4 border-green-500 mb-6">
-                                <p class="text-slate-300 text-sm leading-relaxed">Successfully completed and passed <strong>Soft Skills for Career Success (video course)</strong> — a professional development program by BrighterMonday Kenya and The African Talent Company.</p>
-                            </div>
-                            <div>
-                                <p class="text-xs text-slate-400 font-semibold mb-3">Skills Acquired:</p>
-                                <div class="flex flex-wrap gap-2">
-                                    <span class="inline-block bg-green-500/20 text-green-300 px-3 py-1 rounded-full text-xs font-semibold">Career Development</span>
-                                    <span class="inline-block bg-teal-500/20 text-teal-300 px-3 py-1 rounded-full text-xs font-semibold">Soft Skills</span>
-                                    <span class="inline-block bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-xs font-semibold">Professional Growth</span>
-                                    <span class="inline-block bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full text-xs font-semibold">Workplace Readiness</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col items-center justify-center bg-slate-900/40">
-                            <div class="w-full max-w-lg mx-auto">
-                                <div class="relative group">
-                                    <div class="absolute -inset-1 bg-gradient-to-r from-green-400 to-green-600 rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
-                                    <div class="relative rounded-xl overflow-hidden shadow-2xl border border-slate-700">
-                                        <img src="assets/images/cert_brightermonday.jpg" alt="BrighterMonday Certificate" class="w-full h-auto object-contain cursor-pointer transition transform group-hover:scale-105 duration-300" onclick="window.open('assets/Soft_Skills_BrighterMonday.pdf', '_blank')">
-                                        <div class="absolute top-4 right-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
-                                            <i class="fas fa-check-circle"></i><span>Verified</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-4 text-center">
-                                    <button onclick="window.open('assets/Soft_Skills_BrighterMonday.pdf', '_blank')" class="inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-green-700 text-white px-6 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-green-800 transform hover:scale-105 transition duration-300 shadow-lg">
-                                        <i class="fas fa-external-link-alt"></i><span>View Full Certificate</span>
-                                    </button>
-                                </div>
-                                <div class="mt-4 p-3 bg-slate-800/60 rounded-lg text-center border border-slate-700/40">
-                                    <p class="text-xs text-slate-400 mb-1">Certificate No: CERT-000000000595</p>
-                                    <p class="text-xs text-slate-300"><a href="https://www.brightermonday.co.ke/certificate/283a10e7-62f5-480e-ac70-6dfb9d60c77c" target="_blank" class="text-green-400 hover:underline"><i class="fas fa-link mr-1"></i>Verify Certificate</a></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        <!-- Resume Download Section (Gated by SHOW_RESUME_SECTION) -->
-        <section id="resume-download-section" class="max-w-4xl mx-auto mb-16 resume-gated hidden" data-resume-gate="true">
-            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white text-center shadow-2xl">
-                <div class="flex items-center justify-center mb-4">
-                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur">
-                        <i class="fas fa-file-pdf text-5xl"></i>
-                    </div>
-                </div>
-                <h3 class="text-3xl font-bold mb-3">Download My Resume</h3>
-                <p class="text-white/90 mb-6 max-w-2xl mx-auto">Get a comprehensive overview of my skills, experience, education, and projects in PDF format.</p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <a href="assets/Antony_Arunga_Resume_2026.pdf" download class="inline-flex items-center gap-3 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
-                        <i class="fas fa-download text-xl"></i><span>Download Resume (PDF)</span>
-                    </a>
-                    <a href="assets/Antony_Arunga_Resume_2026.pdf" target="_blank" class="inline-flex items-center gap-3 bg-white/10 backdrop-blur border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/20 transition transform hover:scale-105">
-                        <i class="fas fa-eye text-xl"></i><span>View Resume</span>
-                    </a>
-                </div>
+        <section class="section wrap" id="education">
+            <div class="section-head"><div><h2>Education</h2><p>Formal study at institutions.</p></div></div>
+            <div class="grid cols-3" data-list="education">
+<!-- list:education -->
+<article class="card stack"><div class="with-mark"><span class="monogram" aria-hidden="true">UT</span><div><h3>University of the People</h3><p>Computer Science / Software Engineering Studies</p></div></div>
+<dl class="facts"><div><dt>Status</dt><dd>Currently Enrolled (In Progress)</dd></div><div><dt>Dates</dt><dd>Current Student</dd></div><div><dt>Location</dt><dd>Online · Global</dd></div></dl>
+<ul class="tags"><li class="tag">Computer Science</li><li class="tag">Software Engineering</li><li class="tag">Algorithms</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram" aria-hidden="true">MS</span><div><h3>Moringa School</h3><p>Artificial Intelligence Program (AI Software Engineer)</p></div></div>
+<dl class="facts"><div><dt>Status</dt><dd>Completed · Certificate &amp; Certificate of Merit</dd></div><div><dt>Dates</dt><dd>December 1, 2025 – December 18, 2025</dd></div><div><dt>Location</dt><dd>Nairobi, Kenya</dd></div></dl>
+<ul class="tags"><li class="tag">Artificial Intelligence</li><li class="tag">Machine Learning</li><li class="tag">Prompt Engineering</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram" aria-hidden="true">IS</span><div><h3>Institute Of Software Technologies</h3><p>Computer Software Technology / Technician</p></div></div>
+<dl class="facts"><div><dt>Status</dt><dd>Completed / Coursework</dd></div><div><dt>Dates</dt><dd>2025 – 2026</dd></div><div><dt>Location</dt><dd>Nairobi, Kenya</dd></div></dl>
+<ul class="tags"><li class="tag">PHP</li><li class="tag">HTML5</li><li class="tag">SQL</li><li class="tag">Web Systems</li></ul></article>
+<!-- /list:education -->
             </div>
         </section>
 
-        <!-- Interests -->
-        <section class="max-w-4xl mx-auto">
-            <h3 class="text-4xl font-bold mb-8 text-center">Interests & Hobbies</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-lg shadow text-center hover:transform hover:-translate-y-2 transition">
-                    <i class="fas fa-code text-5xl text-blue-600 mb-4"></i>
-                    <h4 class="text-xl font-bold mb-2">Open Source</h4>
-                    <p class="text-gray-600">Contributing to open-source projects and building tools for developers</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow text-center hover:transform hover:-translate-y-2 transition">
-                    <i class="fas fa-book text-5xl text-blue-600 mb-4"></i>
-                    <h4 class="text-xl font-bold mb-2">Continuous Learning</h4>
-                    <p class="text-gray-600">Always exploring new technologies and best practices</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow text-center hover:transform hover:-translate-y-2 transition">
-                    <i class="fas fa-users text-5xl text-blue-600 mb-4"></i>
-                    <h4 class="text-xl font-bold mb-2">Community</h4>
-                    <p class="text-gray-600">Teaching and mentoring aspiring developers</p>
-                </div>
+        <section class="section wrap" id="learning">
+            <div class="section-head"><div><h2>Continuous learning</h2><p>Completed training, ongoing study and development programmes. Certificates are in their own library.</p></div>
+                <a class="link" href="certifications.html">Certifications <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div>
+            <div class="grid cols-3" id="training" data-list="learning">
+<!-- list:learning -->
+<article class="card stack"><p class="status good">Completed training</p>
+<h3>Data Annotation &amp; AI Quality Training Program</h3><p class="role-org">CloudFactory</p><p class="small">4 September 2026</p><p>Technical readiness and annotation quality training covering multimodal dataset accuracy and quality benchmarks.</p><ul class="tags"><li class="tag">Data annotation</li><li class="tag">Data labeling</li><li class="tag">Quality assurance</li></ul></article>
+<article class="card stack"><p class="status ">Ongoing learning</p>
+<h3>Computer Science / Software Engineering Studies</h3><p class="role-org">University of the People</p><p class="small">Current student</p><p>Continuing formal study alongside client work.</p><ul class="tags"><li class="tag">Computer science</li><li class="tag">Software engineering</li><li class="tag">Algorithms</li></ul></article>
+<article class="card stack"><p class="status ">Development programme</p>
+<h3>Mastercard Foundation Associates Program</h3><p class="role-org">Mastercard Foundation</p><p class="small">June 2026 – Present</p><p>A competitive 12-month programme that places young African professionals in growth-stage organisations.</p><ul class="tags"><li class="tag">Software engineering</li><li class="tag">Professional development</li></ul></article>
+<!-- /list:learning -->
             </div>
         </section>
 
+        <section class="section wrap" id="skills">
+            <div class="section-head"><div><h2>Skills</h2><p>Grouped from foundations to specialist work. Levels are my own assessment: Intermediate means I work with it confidently, Advanced means I lead work with it, and Professional means I have run it in live operations.</p></div></div>
+            <div class="grid cols-3" data-list="skills">
+<!-- list:skills -->
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-desktop" aria-hidden="true"></i></span><div><h3>Frontend</h3><p class="small">Advanced</p></div></div>
+<p>Responsive, accessible interfaces.</p><ul class="tags"><li class="tag">HTML5 &amp; CSS3</li><li class="tag">JavaScript</li><li class="tag">TypeScript</li><li class="tag">React</li><li class="tag">Vue.js</li><li class="tag">Tailwind CSS</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-server" aria-hidden="true"></i></span><div><h3>Backend</h3><p class="small">Advanced</p></div></div>
+<p>Services, validation and business logic.</p><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">FastAPI</li><li class="tag">Django</li><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">PHP</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-database" aria-hidden="true"></i></span><div><h3>Databases</h3><p class="small">Advanced</p></div></div>
+<p>Relational and document data models.</p><ul class="tags"><li class="tag">PostgreSQL</li><li class="tag">MySQL</li><li class="tag">MongoDB</li><li class="tag">Firestore</li><li class="tag">Prisma</li><li class="tag">Drizzle</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-layer-group" aria-hidden="true"></i></span><div><h3>Full-stack &amp; mobile</h3><p class="small">Advanced</p></div></div>
+<p>Complete products from schema to screen.</p><ul class="tags"><li class="tag">MERN</li><li class="tag">Next.js</li><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">Firebase</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-plug" aria-hidden="true"></i></span><div><h3>API development</h3><p class="small">Advanced</p></div></div>
+<p>Contracts, callbacks and safe retries.</p><ul class="tags"><li class="tag">REST</li><li class="tag">Zod validation</li><li class="tag">Webhooks</li><li class="tag">M-Pesa Daraja</li><li class="tag">Stripe</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-cash-register" aria-hidden="true"></i></span><div><h3>POS &amp; enterprise systems</h3><p class="small">Professional</p></div></div>
+<p>Systems used in live hospitality operations.</p><ul class="tags"><li class="tag">Flutter POS</li><li class="tag">Inventory</li><li class="tag">ESC/POS printing</li><li class="tag">Shift closeouts</li><li class="tag">Reconciliation</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-brain" aria-hidden="true"></i></span><div><h3>AI &amp; machine learning</h3><p class="small">Advanced</p></div></div>
+<p>Applied ML, evaluation and AI-assisted engineering.</p><ul class="tags"><li class="tag">Prompt engineering</li><li class="tag">Model evaluation</li><li class="tag">PyTorch</li><li class="tag">AI agents</li><li class="tag">Claude Code</li><li class="tag">Data annotation</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-gears" aria-hidden="true"></i></span><div><h3>Automation</h3><p class="small">Advanced</p></div></div>
+<p>Removing repeated manual work.</p><ul class="tags"><li class="tag">n8n</li><li class="tag">Openclaw agents</li><li class="tag">GoHighLevel</li><li class="tag">CRM workflows</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-sitemap" aria-hidden="true"></i></span><div><h3>System architecture</h3><p class="small">Advanced</p></div></div>
+<p>Boundaries, data flow and trade-offs.</p><ul class="tags"><li class="tag">Service design</li><li class="tag">RBAC</li><li class="tag">Audit trails</li><li class="tag">Offline &amp; sync</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-cloud" aria-hidden="true"></i></span><div><h3>Cloud</h3><p class="small">Intermediate</p></div></div>
+<p>Hosting and managed services.</p><ul class="tags"><li class="tag">Firebase</li><li class="tag">Netlify</li><li class="tag">Render</li><li class="tag">Vercel</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-code-branch" aria-hidden="true"></i></span><div><h3>DevOps</h3><p class="small">Intermediate</p></div></div>
+<p>Repeatable builds, tests and releases.</p><ul class="tags"><li class="tag">Git</li><li class="tag">Docker</li><li class="tag">GitHub Actions</li><li class="tag">CI/CD</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-shield-alt" aria-hidden="true"></i></span><div><h3>Cybersecurity practice</h3><p class="small">Intermediate</p></div></div>
+<p>Defensive controls in the products above.</p><ul class="tags"><li class="tag">Authentication</li><li class="tag">Input validation</li><li class="tag">Rate limiting</li><li class="tag">Security logging</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-headset" aria-hidden="true"></i></span><div><h3>Technical support</h3><p class="small">Professional</p></div></div>
+<p>Six years alongside live customer operations.</p><ul class="tags"><li class="tag">Root cause analysis</li><li class="tag">Log reconciliation</li><li class="tag">Device troubleshooting</li><li class="tag">SOPs</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-list-check" aria-hidden="true"></i></span><div><h3>Project management</h3><p class="small">Advanced</p></div></div>
+<p>Scoping, tracking and handing over work.</p><ul class="tags"><li class="tag">Planning</li><li class="tag">Documentation</li><li class="tag">Jira</li><li class="tag">Stakeholder reporting</li></ul></article>
+<article class="card stack"><div class="with-mark"><span class="monogram"><i class="fas fa-bullhorn" aria-hidden="true"></i></span><div><h3>Communication &amp; marketing</h3><p class="small">Advanced</p></div></div>
+<p>Clear writing, storytelling and audience insight.</p><ul class="tags"><li class="tag">Content strategy</li><li class="tag">SEO / SEM</li><li class="tag">Google Analytics</li><li class="tag">Google Ads</li><li class="tag">Social media</li><li class="tag">Canva &amp; Adobe</li></ul></article>
+<!-- /list:skills -->
+            </div>
+        </section>
+
+        <section class="section wrap" id="resume-download-section" data-resume-gate="true">
+            <div class="card stack">
+                <h2>Résumé</h2>
+                <p>My skills, experience, education and projects in one PDF.</p>
+                <div class="actions"><a class="btn btn-primary" href="assets/Antony_Arunga_Resume_2026.pdf" download>Download résumé</a><a class="btn" href="assets/Antony_Arunga_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">View résumé<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+            </div>
+        </section>
+
+        <section class="section wrap">
+            <div class="section-head"><h2>Outside client work</h2></div>
+            <div class="grid cols-3">
+                <div class="card stack"><h3>Open source</h3><p>Building and sharing tools that help other developers.</p></div>
+                <div class="card stack"><h3>Learning</h3><p>Trying new technologies and better ways of working.</p></div>
+                <div class="card stack"><h3>Community</h3><p>Teaching and mentoring people who are starting out in software.</p></div>
+            </div>
+        </section>
     </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white text-center p-8 mt-16">
-        <div class="container mx-auto">
-            <p class="mb-4">&copy; 2026 Antony Arunga. All rights reserved.</p>
-            <div class="flex justify-center gap-6 text-xl">
-                <a href="https://github.com/antonyarunga8-hub" target="_blank" class="hover:text-blue-400 transition"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/antony-arunga-b1935138a/" target="_blank" class="hover:text-blue-400 transition"><i class="fab fa-linkedin"></i></a>
-                <a href="https://x.com/ArungaAnto79652" target="_blank" class="hover:text-blue-400 transition"><i class="fab fa-twitter"></i></a>
-            </div>
+<!-- footer -->
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div><h2>Antony Arunga</h2><p class="small">Full-Stack Software Engineer | AI Software Engineer. Nairobi, Kenya, and remote.</p>
+                <div class="social"><a class="icon-btn" href="https://github.com/antonyarunga8-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i></a><a class="icon-btn" href="https://www.linkedin.com/in/antony-arunga-b1935138a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a><a class="icon-btn" href="https://x.com/ArungaAnto79652" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (opens in a new tab)"><i class="fab fa-twitter" aria-hidden="true"></i></a></div></div>
+            <div><h2>Portfolio</h2><ul><li><a href="projects.html">Projects</a></li><li><a href="walkthroughs.html">Walkthroughs</a></li><li><a href="guides.html">User guides</a></li><li><a href="certifications.html">Certifications</a></li></ul></div>
+            <div><h2>About</h2><ul><li><a href="about.html">Experience</a></li><li><a href="support.html">Support &amp; systems</a></li><li><a href="communications.html">Communications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div><h2>ArungaStudio</h2><ul><li><a href="https://arunga-studio.web.app/" target="_blank" rel="noopener noreferrer">Website<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://arunga-studio.web.app/products" target="_blank" rel="noopener noreferrer">Products<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/@arungastudio" target="_blank" rel="noopener noreferrer">YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://arunga-studio.web.app/community" target="_blank" rel="noopener noreferrer">Community access<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></div>
         </div>
+        <div class="wrap footer-end"><p>&copy; 2026 Antony Arunga. All rights reserved.</p></div>
     </footer>
-</div>
-
-    <script src="js/config.js"></script>
-    <script src="js/experience-data.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/chatbot.js"></script>
+<!-- /footer -->
+<!-- scripts -->
+    <script src="js/config.js" defer></script>
+    <script src="js/experience-data.js" defer></script>
+    <script src="js/catalog-data.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/content-store.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
+    <script src="js/ynot-engine.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+<!-- /scripts -->
 </body>
 </html>

@@ -193,7 +193,7 @@
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-bold tracking-wider uppercase text-slate-400">Live Recent</span>
                         <div class="w-10 h-10 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center">
-                            <i class="fas fa-users-rays text-lg"></i>
+                            <i class="fas fa-users text-lg"></i>
                         </div>
                     </div>
                     <h3 class="text-3xl font-extrabold text-amber-400" id="kpi-active-recent">0</h3>
@@ -586,7 +586,7 @@
                     adminToken = data.token;
                     localStorage.setItem('arunga_admin_token', adminToken);
                     showDashboard();
-                    showToast("Access Granted", `Welcome back, Antony Arunga!`, "fa-shield-halved", "emerald");
+                    showToast("Access Granted", `Welcome back, Antony Arunga!`, "fa-shield-alt", "emerald");
                 } else {
                     errText.textContent = data.error || 'Authentication denied.';
                     errDiv.classList.remove('hidden');
