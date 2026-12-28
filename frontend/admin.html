@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark-mode">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
+    <meta name="robots" content="noindex, nofollow">
     <title>Admin Dashboard — Antony Arunga & arungastudio</title>
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
     <link rel="apple-touch-icon" href="assets/images/favicon.jpg">
     
     <!-- Tailwind CSS & FontAwesome -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="assets/css/space-theme.css">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/site.css">
     
     <style>
         .pulse-dot {
@@ -135,6 +136,7 @@
                     </button>
 
                     <!-- Audit Logs Link -->
+                    <a href="admin-console.html" class="px-3 py-1.5 rounded-lg border border-blue-700/60 bg-blue-600 hover:bg-blue-500 text-xs text-white font-semibold transition"><i class="fas fa-sliders-h mr-1"></i>Admin console</a>
                     <a href="admin-audit-logs.html" class="px-3 py-1.5 rounded-lg border border-blue-700/60 bg-blue-950/40 hover:bg-blue-900/60 text-xs text-blue-300 transition flex items-center gap-1.5">
                         <i class="fas fa-clipboard-list"></i>
                         <span>Audit Logs</span>
@@ -359,8 +361,12 @@
             ? 'http://localhost:5000/api'
             : 'https://my-portfolio-2026-1.onrender.com/api';
 
+        // Everything below comes from visitors, so it is escaped before it reaches the page.
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        localStorage.removeItem('arunga_admin_token'); // Older versions kept the session here.
+
         // State
-        let adminToken = localStorage.getItem('arunga_admin_token') || '';
+        let adminToken = sessionStorage.getItem('arunga_admin_token') || '';
         let highestVisitId = 0;
         let highestContactId = 0;
         let allVisits = [];
@@ -439,8 +445,8 @@
                     <i class="fas ${icon}"></i>
                 </div>
                 <div class="flex-1 pr-2">
-                    <h5 class="text-xs font-bold text-white uppercase tracking-wider">${title}</h5>
-                    <p class="text-xs text-slate-300 mt-0.5 line-clamp-2">${message}</p>
+                    <h5 class="text-xs font-bold text-white uppercase tracking-wider">${esc(title)}</h5>
+                    <p class="text-xs text-slate-300 mt-0.5 line-clamp-2">${esc(message)}</p>
                 </div>
                 <button onclick="this.parentElement.remove()" class="text-slate-500 hover:text-white transition text-xs">
                     <i class="fas fa-times"></i>
@@ -544,8 +550,10 @@
                     showLoginModal();
                 }
             } catch (e) {
-                // If offline / server waking up, allow using saved token
-                showDashboard();
+                // The dashboard stays closed until the server confirms the session.
+                showLoginModal();
+                document.getElementById('login-error-text').textContent = 'The server could not be reached. It may be waking up; try again in a minute.';
+                document.getElementById('login-error').classList.remove('hidden');
             }
         }
 
@@ -584,7 +592,7 @@
                 const data = await res.json();
                 if (res.ok && data.token) {
                     adminToken = data.token;
-                    localStorage.setItem('arunga_admin_token', adminToken);
+                    sessionStorage.setItem('arunga_admin_token', adminToken);
                     showDashboard();
                     showToast("Access Granted", `Welcome back, Antony Arunga!`, "fa-shield-alt", "emerald");
                 } else {
@@ -601,8 +609,9 @@
         });
 
         function adminLogout() {
+            if (adminToken) fetch(`${API_BASE_URL}/admin/logout`, { method: 'POST', headers: { 'Authorization': `Bearer ${adminToken}` } }).catch(() => {});
             adminToken = '';
-            localStorage.removeItem('arunga_admin_token');
+            sessionStorage.removeItem('arunga_admin_token');
             clearInterval(refreshInterval);
             showLoginModal();
         }
@@ -614,7 +623,9 @@
 
             try {
                 // 1. Fetch Stats
-                const statsRes = await fetch(`${API_BASE_URL}/analytics/stats`);
+                const statsRes = await fetch(`${API_BASE_URL}/analytics/stats`, {
+                    headers: { 'Authorization': `Bearer ${adminToken}` }
+                });
                 if (statsRes.ok) {
                     const stats = await statsRes.json();
                     updateKPIs(stats);
@@ -753,7 +764,7 @@
             };
 
             container.innerHTML = pages.map(item => {
-                const conf = colorMap[item.page.toLowerCase()] || { color: 'slate', label: item.page, icon: 'fa-file' };
+                const conf = colorMap[item.page.toLowerCase()] || { color: 'slate', label: esc(item.page), icon: 'fa-file' };
                 return `
                     <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
@@ -798,20 +809,20 @@
                 const timeStr = dateObj.toLocaleDateString() + ' ' + dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
                 const pageClass = pageBadgeClasses[v.page.toLowerCase()] || 'bg-slate-700 text-slate-300';
                 const referrerClean = (v.referrer && v.referrer !== 'direct') 
-                    ? `<span class="truncate max-w-[200px] inline-block text-slate-400" title="${v.referrer}">${v.referrer.replace(/^https?:\/\//, '')}</span>`
+                    ? `<span class="truncate max-w-[200px] inline-block text-slate-400" title="${esc(v.referrer)}">${esc(v.referrer.replace(/^https?:\/\//, ''))}</span>`
                     : '<span class="text-slate-600">Direct / Bookmark</span>';
 
                 return `
                     <tr class="hover:bg-slate-900/60 transition">
                         <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${timeStr}</td>
                         <td class="py-3 px-4">
-                            <span class="${pageClass} text-[11px] font-bold px-2 py-0.5 rounded-full uppercase">${v.page}</span>
+                            <span class="${pageClass} text-[11px] font-bold px-2 py-0.5 rounded-full uppercase">${esc(v.page)}</span>
                         </td>
-                        <td class="py-3 px-4 text-emerald-400 font-bold">${v.ip_address || 'unknown'}</td>
+                        <td class="py-3 px-4 text-emerald-400 font-bold">${esc(v.ip_address || 'unknown')}</td>
                         <td class="py-3 px-4">
                             <div class="flex items-center gap-2">
                                 ${parseDeviceIcon(v.user_agent)}
-                                <span class="text-slate-400 text-[11px] truncate max-w-[160px]" title="${v.user_agent}">${v.user_agent ? v.user_agent.substring(0, 28) + '...' : 'Unknown'}</span>
+                                <span class="text-slate-400 text-[11px] truncate max-w-[160px]" title="${esc(v.user_agent)}">${v.user_agent ? esc(v.user_agent.substring(0, 28)) + '...' : 'Unknown'}</span>
                             </div>
                         </td>
                         <td class="py-3 px-4">${referrerClean}</td>
@@ -856,15 +867,15 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-full ${isRead ? 'bg-slate-800 text-slate-400' : 'bg-purple-600/30 text-purple-400 border border-purple-500/40'} flex items-center justify-center font-bold text-sm">
-                                    ${c.name.substring(0, 2).toUpperCase()}
+                                    ${esc(c.name.substring(0, 2).toUpperCase())}
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        <h4 class="font-bold text-white text-base">${c.name}</h4>
+                                        <h4 class="font-bold text-white text-base">${esc(c.name)}</h4>
                                         ${!isRead ? '<span class="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">NEW</span>' : ''}
                                     </div>
-                                    <a href="mailto:${c.email}" class="text-xs text-blue-400 hover:underline flex items-center gap-1 mt-0.5">
-                                        <i class="fas fa-envelope text-[10px]"></i> ${c.email}
+                                    <a href="mailto:${encodeURIComponent(c.email)}" class="text-xs text-blue-400 hover:underline flex items-center gap-1 mt-0.5">
+                                        <i class="fas fa-envelope text-[10px]"></i> ${esc(c.email)}
                                     </a>
                                 </div>
                             </div>
@@ -873,7 +884,7 @@
                                 <span class="text-slate-400"><i class="fas fa-clock mr-1"></i>${dateStr}</span>
                                 
                                 <!-- Reply Button -->
-                                <a href="mailto:${c.email}?subject=Re:%20Portfolio%20Inquiry%20from%20Antony%20Arunga" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition flex items-center gap-1 font-semibold">
+                                <a href="mailto:${encodeURIComponent(c.email)}?subject=Re:%20Portfolio%20Inquiry%20from%20Antony%20Arunga" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition flex items-center gap-1 font-semibold">
                                     <i class="fas fa-reply"></i> Reply
                                 </a>
 
@@ -891,7 +902,7 @@
 
                         <!-- Message Body -->
                         <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-sm text-slate-200 leading-relaxed font-sans whitespace-pre-wrap">
-                            ${c.message}
+                            ${esc(c.message)}
                         </div>
                     </div>
                 `;
@@ -929,8 +940,18 @@
             }
         }
 
+        async function downloadCSV(path, filename) {
+            const res = await fetch(`${API_BASE_URL}/${path}`, { headers: { 'Authorization': `Bearer ${adminToken}` } });
+            if (!res.ok) return alert('The export failed. Sign in again and retry.');
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(await res.blob());
+            link.download = filename;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }
+
         function exportContactsCSV() {
-            window.open(`${API_BASE_URL}/contacts/export?token=${encodeURIComponent(adminToken)}`, '_blank');
+            downloadCSV('contacts/export', 'portfolio_contacts_export.csv');
         }
 
         function renderRepositories() {
