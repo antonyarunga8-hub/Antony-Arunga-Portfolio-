@@ -227,7 +227,7 @@
                     <article class="cosmic-card rounded-2xl p-5 border border-slate-700/60 shadow-lg flex flex-col justify-between gap-4">
                         <div>
                             <div class="rounded-xl overflow-hidden border border-slate-700/60 mb-3 bg-slate-900/40">
-                                <img src="${esc(c.image)}" alt="${esc(c.title)}" class="w-full h-36 object-contain p-2 cursor-pointer" loading="lazy" onclick="window.open('${esc(c.pdf)}', '_blank')">
+                                <img src="${esc(c.image)}" alt="${esc(c.title)}" class="w-full h-36 object-contain p-2 cursor-pointer" loading="lazy" data-open-file="${esc(c.pdf)}">
                             </div>
                             <div class="flex items-center justify-between text-xs mb-1">
                                 <span class="font-bold text-blue-400 comms-text-accent">${esc(c.issuer)}</span>
@@ -415,4 +415,12 @@
                 d.open = openState;
             });
         }
-    
+
+document.addEventListener('click', (event) => {
+    const el = event.target.closest('[data-comms-filter], [data-demos], [data-lightbox-close], [data-open-file]');
+    if (!el) return;
+    if (el.dataset.commsFilter) filterCommsSections(el.dataset.commsFilter, el);
+    else if (el.dataset.demos) toggleAllDemos(el.dataset.demos === 'true');
+    else if (el.dataset.openFile) window.open(el.dataset.openFile, '_blank', 'noopener');
+    else closeCommsLightbox();
+});

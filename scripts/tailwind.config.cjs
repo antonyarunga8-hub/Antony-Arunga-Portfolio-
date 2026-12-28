@@ -12,6 +12,8 @@ const amber = accent('amber', { 500: '#f59e0b', 600: '#b45309', 700: '#92400e', 
 const red = accent('red', { 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d', 950: '#450a0a' });
 module.exports = {
     content: ['*.html', 'js/*.js'].map((g) => path.join(__dirname, '../frontend', g).replace(/\\/g, '/')),
+    // admin.html builds these names at run time.
+    safelist: ['emerald', 'blue', 'purple', 'red'].flatMap((c) => [`border-${c}-500/60`, `bg-${c}-500/20`, `text-${c}-400`]),
     theme: {
         container: { center: true },
         extend: {

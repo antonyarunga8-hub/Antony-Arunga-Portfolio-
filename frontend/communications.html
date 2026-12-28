@@ -4,6 +4,7 @@
 <!-- head -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://my-portfolio-2026-1.onrender.com http://localhost:5000 http://127.0.0.1:5000; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>Communications &amp; Digital Strategy | Antony Arunga</title>
     <meta name="description" content="Brand storytelling, campaign evidence, audience insights and communication samples by Antony Arunga.">
     <meta name="author" content="Antony Arunga">
@@ -158,12 +159,12 @@
             <!-- Section Filter Bar -->
             <div class="flex justify-center items-center gap-3 flex-wrap">
                 <span class="text-slate-400 text-sm font-semibold mr-1"><i class="fas fa-filter text-blue-400 mr-1"></i>View:</span>
-                <button class="filter-btn active" onclick="filterCommsSections('all', this)">All Sections</button>
-                <button class="filter-btn" onclick="filterCommsSections('campaigns', this)">Campaigns</button>
-                <button class="filter-btn" onclick="filterCommsSections('insights', this)">Insights</button>
-                <button class="filter-btn" onclick="filterCommsSections('experience', this)">Experience</button>
-                <button class="filter-btn" onclick="filterCommsSections('demonstrations', this)">Corporate Comms &amp; PR Samples</button>
-                <button class="filter-btn" onclick="filterCommsSections('media-slots', this)">Media Checklist</button>
+                <button class="filter-btn active" type="button" data-comms-filter="all">All Sections</button>
+                <button class="filter-btn" type="button" data-comms-filter="campaigns">Campaigns</button>
+                <button class="filter-btn" type="button" data-comms-filter="insights">Insights</button>
+                <button class="filter-btn" type="button" data-comms-filter="experience">Experience</button>
+                <button class="filter-btn" type="button" data-comms-filter="demonstrations">Corporate Comms &amp; PR Samples</button>
+                <button class="filter-btn" type="button" data-comms-filter="media-slots">Media Checklist</button>
             </div>
 
             <!-- 1. Arunga Studio Storytelling & Campaign Evidence -->
@@ -251,10 +252,10 @@
                         </p>
                     </div>
                     <div class="flex gap-2 flex-shrink-0">
-                        <button type="button" onclick="toggleAllDemos(true)" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-600 text-slate-200 hover:bg-slate-800 transition">
+                        <button type="button" data-demos="true" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-600 text-slate-200 hover:bg-slate-800 transition">
                             Expand All
                         </button>
-                        <button type="button" onclick="toggleAllDemos(false)" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-600 text-slate-200 hover:bg-slate-800 transition">
+                        <button type="button" data-demos="false" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-600 text-slate-200 hover:bg-slate-800 transition">
                             Collapse All
                         </button>
                     </div>
@@ -289,7 +290,7 @@
 
             <!-- Lightbox Modal for Full-Size Evidence Inspection -->
             <div id="comms-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(6px);" role="dialog" aria-modal="true" aria-labelledby="comms-lightbox-title">
-                <button type="button" onclick="closeCommsLightbox()" class="absolute top-4 right-4 text-white hover:text-gray-300 transition p-2" aria-label="Close evidence preview">
+                <button type="button" data-lightbox-close class="absolute top-4 right-4 text-white hover:text-gray-300 transition p-2" aria-label="Close evidence preview">
                     <i class="fas fa-times text-3xl"></i>
                 </button>
                 <div class="max-w-4xl w-full text-center space-y-3">

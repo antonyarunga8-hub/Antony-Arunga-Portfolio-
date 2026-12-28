@@ -51,13 +51,21 @@ function structured(page) {
 }
 const seoFor = (page) => data.seo.find((s) => s.slug === page);
 
+// Only this site's own scripts may run. Inline styles are allowed because pages use style attributes.
+const POLICY = [
+    "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' https: data:", "font-src 'self'",
+    `connect-src 'self' ${new URL(config.API_BASE_URL).origin} http://localhost:5000 http://127.0.0.1:5000`,
+    'frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com', "object-src 'none'", "base-uri 'self'", "form-action 'self'"
+].join('; ');
+
 function head(page) {
     const { pageTitle, description } = seoFor(page);
     const e = UI.esc;
     // A walkthrough's address depends on its slug, so the page sets its own canonical link.
     const canonical = page === 'walkthrough' ? '' : `\n    <link rel="canonical" href="${SITE}${PAGES[page]}">`;
     return `    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">${page === 'walkthrough' ? '\n    <base href="/">' : ''}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="${POLICY}">${page === 'walkthrough' ? '\n    <base href="/">' : ''}
     <title>${e(pageTitle)}</title>
     <meta name="description" content="${e(description)}">
     <meta name="author" content="Antony Arunga">
