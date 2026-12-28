@@ -1,436 +1,193 @@
-// Ynot AI Chatbot
-class YnotChatbot {
-    constructor() {
-        this.isOpen = false;
-        this.messages = [];
-        this.isTyping = false;
-        this.init();
-    }
+/** Ynot's chat window. Answers come from ynot-engine.js; this file handles the interface. */
+(function () {
+    'use strict';
 
-    init() {
-        this.createChatbotHTML();
-        this.attachEventListeners();
-        this.addWelcomeMessage();
-    }
+    const { createYnot, LANGS } = window.YnotEngine;
+    const store = window.PortfolioContent;
+    const { esc, safeUrl, href, icon } = window.PortfolioUI;
+    const KEY = 'ynot-chat-v1';
+    const MAX_LENGTH = 500;
+    const LIMIT = { count: 12, windowMs: 60000 };
+    const SPEECH = { en: 'en-GB', sw: 'sw-KE', fr: 'fr-FR', es: 'es-ES' };
+    const UI = {
+        en: { open: 'Ask Ynot', role: 'Portfolio assistant', placeholder: 'Ask about Antony’s work', send: 'Send', clear: 'End and clear chat', min: 'Minimise chat', lang: 'Language', auto: 'Auto', mic: 'Speak your question', listening: 'Listening…', speak: 'Read answers aloud', typing: 'Ynot is typing', slow: 'That’s a lot of questions at once. Please wait a moment.', failed: 'Something went wrong while finding an answer. Please try again.', micFailed: 'I couldn’t hear that. Check the microphone permission, or type instead.', privacy: 'Stays in this tab. Microphone audio may go to your browser’s speech service.' },
+        sw: { open: 'Muulize Ynot', role: 'Msaidizi wa tovuti', placeholder: 'Uliza kuhusu kazi ya Antony', send: 'Tuma', clear: 'Maliza na ufute', min: 'Punguza', lang: 'Lugha', auto: 'Kiotomatiki', mic: 'Sema swali lako', listening: 'Nasikiliza…', speak: 'Soma majibu kwa sauti', typing: 'Ynot anaandika', slow: 'Maswali ni mengi kwa wakati mmoja. Tafadhali subiri kidogo.', failed: 'Kumetokea hitilafu. Tafadhali jaribu tena.', micFailed: 'Sikuweza kusikia. Angalia ruhusa ya maikrofoni, au andika.', privacy: 'Hubaki kwenye kichupo hiki. Sauti inaweza kutumwa kwa huduma ya kivinjari.' },
+        fr: { open: 'Demander à Ynot', role: 'Assistant du portfolio', placeholder: 'Votre question sur Antony', send: 'Envoyer', clear: 'Terminer et effacer', min: 'Réduire', lang: 'Langue', auto: 'Auto', mic: 'Dicter la question', listening: 'J’écoute…', speak: 'Lire les réponses', typing: 'Ynot écrit', slow: 'Cela fait beaucoup de questions. Patientez un instant.', failed: 'Une erreur est survenue. Réessayez.', micFailed: 'Je n’ai pas entendu. Vérifiez l’accès au micro ou écrivez.', privacy: 'Reste dans cet onglet. L’audio peut passer par le service vocal du navigateur.' },
+        es: { open: 'Pregunta a Ynot', role: 'Asistente del portafolio', placeholder: 'Pregunta sobre Antony', send: 'Enviar', clear: 'Terminar y borrar', min: 'Minimizar', lang: 'Idioma', auto: 'Auto', mic: 'Dicta tu pregunta', listening: 'Escuchando…', speak: 'Leer respuestas', typing: 'Ynot escribe', slow: 'Son muchas preguntas seguidas. Espera un momento.', failed: 'Algo salió mal. Inténtalo de nuevo.', micFailed: 'No te oí. Revisa el permiso del micrófono o escribe.', privacy: 'Se queda en esta pestaña. El audio puede pasar por el servicio de voz del navegador.' }
+    };
 
-    createChatbotHTML() {
-        const chatbotHTML = `
-            <!-- Chatbot Toggle Button -->
-            <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open Ynot AI Assistant">
-                <i class="fas fa-robot"></i>
-                <span class="chatbot-badge">Ynot</span>
-            </button>
+    const engine = createYnot({ get: store.get, config: window.PORTFOLIO_CONFIG });
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const sent = [];
+    let state = { open: false, choice: 'auto', speak: false, context: { lang: 'en' }, log: [] };
+    try { state = { ...state, ...JSON.parse(sessionStorage.getItem(KEY) || '{}') }; } catch (e) { /* start fresh */ }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ ...state, log: state.log.slice(-40) })); } catch (e) { /* storage blocked */ } };
+    const lang = () => (state.choice === 'auto' ? state.context.lang || 'en' : state.choice);
+    const t = () => UI[lang()];
 
-            <!-- Chatbot Container -->
-            <div id="chatbot-container" class="chatbot-container">
-                <!-- Chatbot Header -->
-                <div class="chatbot-header">
-                    <div class="flex items-center gap-3">
-                        <div class="chatbot-avatar">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div>
-                            <h3 class="chatbot-title">Ynot AI</h3>
-                            <p class="chatbot-subtitle">
-                                <span class="status-dot"></span>
-                                Always here to help
-                            </p>
-                        </div>
-                    </div>
-                    <button id="chatbot-close" class="chatbot-close-btn" aria-label="Close chat">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
+    let root, panel, launcher, log, input, busy = false, listening = null;
+    const $ = (selector) => root.querySelector(selector);
 
-                <!-- Chatbot Messages -->
-                <div id="chatbot-messages" class="chatbot-messages">
-                    <!-- Messages will be added here dynamically -->
-                </div>
+    /** The Bitmoji-style avatar is set in the CMS (Site settings, Ynot assistant). */
+    const avatar = () => {
+        const url = safeUrl(store.setting('ynot').avatar);
+        return `<span class="ynot-avatar" aria-hidden="true">${url ? `<img src="${href(url)}" alt="">` : icon('fa-robot')}</span>`;
+    };
 
-                <!-- Quick Actions -->
-                <div id="quick-actions" class="quick-actions">
-                    <button class="quick-action-btn" data-message="Tell me about Antony's projects">
-                        <i class="fas fa-folder-open"></i> Projects
-                    </button>
-                    <button class="quick-action-btn" data-message="What are Antony's skills?">
-                        <i class="fas fa-code"></i> Skills
-                    </button>
-                    <button class="quick-action-btn" data-message="How can I contact Antony?">
-                        <i class="fas fa-envelope"></i> Contact
-                    </button>
-                    <button class="quick-action-btn" data-message="Tell me about Antony's experience">
-                        <i class="fas fa-briefcase"></i> Experience
-                    </button>
-                </div>
-
-                <!-- Chatbot Input -->
-                <div class="chatbot-input-container">
-                    <input 
-                        type="text" 
-                        id="chatbot-input" 
-                        class="chatbot-input" 
-                        placeholder="Ask me anything about Antony..."
-                        autocomplete="off"
-                    >
-                    <button id="chatbot-send" class="chatbot-send-btn" aria-label="Send message">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </div>
-
-                <!-- Powered By -->
-                <div class="chatbot-footer">
-                    <span class="text-xs text-gray-500">Powered by Ynot AI</span>
-                </div>
-            </div>
-        `;
-
-        document.body.insertAdjacentHTML('beforeend', chatbotHTML);
-    }
-
-    attachEventListeners() {
-        // Toggle chatbot
-        const toggleBtn = document.getElementById('chatbot-toggle');
-        const closeBtn = document.getElementById('chatbot-close');
-        
-        toggleBtn.addEventListener('click', () => this.toggleChat());
-        closeBtn.addEventListener('click', () => this.toggleChat());
-
-        // Send message
-        const sendBtn = document.getElementById('chatbot-send');
-        const input = document.getElementById('chatbot-input');
-
-        sendBtn.addEventListener('click', () => this.sendMessage());
-        input.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                this.sendMessage();
-            }
+    function build() {
+        root = document.createElement('div');
+        root.className = 'ynot';
+        root.innerHTML = `
+<button type="button" class="ynot-launch" aria-expanded="false" aria-controls="ynot-panel">${avatar()}<span data-t="open"></span></button>
+<section id="ynot-panel" class="ynot-panel" role="dialog" aria-labelledby="ynot-title" hidden>
+  <header>${avatar()}<div><h2 id="ynot-title">Ynot</h2><p data-t="role"></p></div>
+    <button type="button" class="ynot-icon" data-act="min">${icon('fa-minus')}</button>
+    <button type="button" class="ynot-icon" data-act="clear">${icon('fa-xmark')}</button></header>
+  <div class="ynot-options"><label><span data-t="lang"></span> <select><option value="auto"></option>${Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+    ${'speechSynthesis' in window ? `<button type="button" class="ynot-icon" data-act="speak" aria-pressed="false">${icon('fa-volume-high')}</button>` : ''}</div>
+  <div class="ynot-log" role="log" aria-live="polite" tabindex="0" aria-label="Ynot"></div>
+  <div class="ynot-chips"></div>
+  <form><label class="visually-hidden" for="ynot-input" data-t="placeholder"></label>
+    <input id="ynot-input" type="text" maxlength="${MAX_LENGTH}" autocomplete="off" enterkeyhint="send">
+    ${Recognition ? `<button type="button" class="ynot-icon" data-act="mic" aria-pressed="false">${icon('fa-microphone')}</button>` : ''}
+    <button type="submit" class="ynot-icon ynot-send">${icon('fa-paper-plane')}</button></form>
+  <p class="ynot-privacy" data-t="privacy"></p>
+</section>`;
+        document.body.append(root);
+        [panel, launcher, log, input] = ['.ynot-panel', '.ynot-launch', '.ynot-log', '#ynot-input'].map($);
+        $('select').value = state.choice;
+        launcher.onclick = () => toggle(true);
+        $('form').onsubmit = (e) => { e.preventDefault(); ask(input.value); };
+        $('select').onchange = (e) => { state.choice = e.target.value; state.context = { ...state.context, lang: lang(), auto: state.choice === 'auto' }; labels(); chips(engine.chips(lang())); save(); };
+        root.addEventListener('click', (e) => {
+            const act = e.target.closest('[data-act]')?.dataset.act;
+            if (act === 'min') toggle(false);
+            if (act === 'clear') clear();
+            if (act === 'speak') { state.speak = !state.speak; if (!state.speak) speechSynthesis.cancel(); labels(); save(); }
+            if (act === 'mic') listen();
+            const chip = e.target.closest('.ynot-chips button');
+            if (chip) ask(chip.textContent);
         });
-
-        // Quick actions
-        const quickActionBtns = document.querySelectorAll('.quick-action-btn');
-        quickActionBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const message = e.currentTarget.dataset.message;
-                this.sendMessage(message);
-            });
-        });
+        root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.open) { e.stopPropagation(); toggle(false); } });
+        labels();
+        state.log.forEach(draw);
+        if (state.open) toggle(true, false);
     }
 
-    toggleChat() {
-        this.isOpen = !this.isOpen;
-        const container = document.getElementById('chatbot-container');
-        const toggle = document.getElementById('chatbot-toggle');
-
-        if (this.isOpen) {
-            container.classList.add('open');
-            toggle.classList.add('hidden');
-            document.getElementById('chatbot-input').focus();
-        } else {
-            container.classList.remove('open');
-            toggle.classList.remove('hidden');
-        }
+    function labels() {
+        const text = t();
+        root.lang = lang();
+        root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = text[el.dataset.t]; });
+        $('option[value="auto"]').textContent = text.auto;
+        input.placeholder = text.placeholder;
+        const name = (selector, label) => { const el = $(selector); if (el) { el.setAttribute('aria-label', label); el.title = label; } };
+        name('[data-act="min"]', text.min);
+        name('[data-act="clear"]', text.clear);
+        name('[data-act="mic"]', text.mic);
+        name('[data-act="speak"]', text.speak);
+        name('.ynot-send', text.send);
+        const speak = $('[data-act="speak"]');
+        if (speak) speak.setAttribute('aria-pressed', String(state.speak));
     }
 
-    addWelcomeMessage() {
-        const welcomeMessage = `Hi! 👋 I'm Ynot, Antony's AI assistant. I can help you learn more about his projects, skills, and experience. What would you like to know?`;
-        this.addMessage(welcomeMessage, 'bot');
+    function toggle(open, focus = true) {
+        state.open = open;
+        panel.hidden = !open;
+        launcher.hidden = open;
+        launcher.setAttribute('aria-expanded', String(open));
+        if (open && !state.log.length) { add({ from: 'ynot', text: engine.welcome(lang()) }); chips(engine.chips(lang())); }
+        if (open && !$('.ynot-chips').children.length) chips(engine.chips(lang()));
+        if (open) log.scrollTop = log.scrollHeight;
+        if (focus) (open ? input : launcher).focus();
+        if (!open) { if (listening) listening.abort(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+        save();
     }
 
-    sendMessage(predefinedMessage = null) {
-        const input = document.getElementById('chatbot-input');
-        const message = predefinedMessage || input.value.trim();
+    function clear() {
+        state = { ...state, log: [], context: { lang: lang(), auto: state.choice === 'auto' } };
+        log.innerHTML = '';
+        $('.ynot-chips').innerHTML = '';
+        toggle(false);
+    }
 
-        if (!message) return;
+    function draw(m) {
+        const el = document.createElement('div');
+        el.className = `ynot-msg ${m.from === 'you' ? 'you' : ''}`;
+        const link = (l) => {
+            if (!safeUrl(l.url)) return '';
+            const external = /^https?:/i.test(l.url);
+            return `<a href="${href(l.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(l.label || l.title)}</a>`;
+        };
+        el.innerHTML = `<p>${esc(m.text).replace(/\n/g, '<br>')}</p>${(m.items || []).length ? `<ul>${m.items.map((i) => `<li>${link(i)}<span>${esc(i.text)}</span></li>`).join('')}</ul>` : ''}${(m.links || []).length ? `<div class="ynot-links">${m.links.map(link).join('')}</div>` : ''}`;
+        log.append(el);
+        // Start a long answer at its first line rather than its last.
+        log.scrollTop = m.from === 'you' ? log.scrollHeight : el.offsetTop - log.offsetTop - 12;
+        return el;
+    }
+    const add = (m) => { state.log.push(m); draw(m); save(); };
+    const chips = (list) => { $('.ynot-chips').innerHTML = list.map((c) => `<button type="button">${esc(c)}</button>`).join(''); };
 
-        // Add user message
-        this.addMessage(message, 'user');
+    function ask(raw) {
+        const question = String(raw).replace(/\s+/g, ' ').trim().slice(0, MAX_LENGTH);
+        if (!question || busy) return;
+        const now = Date.now();
+        while (sent.length && now - sent[0] > LIMIT.windowMs) sent.shift();
+        if (sent.length >= LIMIT.count) { draw({ from: 'ynot', text: t().slow }); return; }
+        sent.push(now);
+        busy = true;
         input.value = '';
-
-        // Hide quick actions after first message
-        document.getElementById('quick-actions').style.display = 'none';
-
-        // Show typing indicator
-        this.showTypingIndicator();
-
-        // Simulate AI response
+        add({ from: 'you', text: question });
+        const typing = document.createElement('div');
+        typing.className = 'ynot-msg ynot-typing';
+        typing.innerHTML = `<span class="visually-hidden">${esc(t().typing)}</span><i></i><i></i><i></i>`;
+        log.append(typing);
+        log.scrollTop = log.scrollHeight;
         setTimeout(() => {
-            this.hideTypingIndicator();
-            const response = this.generateResponse(message);
-            this.addMessage(response, 'bot');
-        }, 1000 + Math.random() * 1000);
+            typing.remove();
+            busy = false;
+            try {
+                const answer = engine.ask(question, { ...state.context, lang: lang(), auto: state.choice === 'auto' });
+                state.context = answer.context;
+                labels();
+                add({ from: 'ynot', text: answer.text, items: answer.items, links: answer.links });
+                chips(answer.chips.slice(0, 4));
+                if (state.speak) say(`${answer.text}. ${answer.items.map((i) => i.title).join('. ')}`);
+            } catch (e) {
+                console.error('Ynot could not answer', e);
+                draw({ from: 'ynot', text: t().failed });
+            }
+        }, 350);
     }
 
-    addMessage(text, sender) {
-        const messagesContainer = document.getElementById('chatbot-messages');
-        const messageDiv = document.createElement('div');
-        messageDiv.className = `chatbot-message ${sender}-message fade-in`;
-
-        if (sender === 'bot') {
-            messageDiv.innerHTML = `
-                <div class="message-avatar">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <div class="message-content">
-                    <div class="message-bubble">${text}</div>
-                    <span class="message-time">${this.getCurrentTime()}</span>
-                </div>
-            `;
-        } else {
-            messageDiv.innerHTML = `
-                <div class="message-content">
-                    <div class="message-bubble">${text}</div>
-                    <span class="message-time">${this.getCurrentTime()}</span>
-                </div>
-            `;
-        }
-
-        messagesContainer.appendChild(messageDiv);
-        this.scrollToBottom();
+    function say(text) {
+        speechSynthesis.cancel();
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = SPEECH[lang()];
+        const voice = speechSynthesis.getVoices().find((v) => v.lang.replace('_', '-').startsWith(lang()));
+        if (voice) speech.voice = voice;
+        speechSynthesis.speak(speech);
     }
 
-    showTypingIndicator() {
-        const messagesContainer = document.getElementById('chatbot-messages');
-        const typingDiv = document.createElement('div');
-        typingDiv.id = 'typing-indicator';
-        typingDiv.className = 'chatbot-message bot-message fade-in';
-        typingDiv.innerHTML = `
-            <div class="message-avatar">
-                <i class="fas fa-robot"></i>
-            </div>
-            <div class="message-content">
-                <div class="typing-indicator">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        `;
-        messagesContainer.appendChild(typingDiv);
-        this.scrollToBottom();
+    function listen() {
+        if (listening) { listening.stop(); return; }
+        const mic = $('[data-act="mic"]');
+        listening = new Recognition();
+        listening.lang = SPEECH[lang()];
+        listening.interimResults = true;
+        mic.setAttribute('aria-pressed', 'true');
+        input.placeholder = t().listening;
+        let heard = '';
+        listening.onresult = (e) => { heard = [...e.results].map((r) => r[0].transcript).join(''); input.value = heard; };
+        listening.onerror = (e) => { if (e.error !== 'aborted') draw({ from: 'ynot', text: t().micFailed }); };
+        listening.onend = () => { listening = null; mic.setAttribute('aria-pressed', 'false'); input.placeholder = t().placeholder; if (heard && state.open) ask(heard); };
+        try { listening.start(); } catch (e) { listening.onerror({ error: 'failed' }); listening.onend(); }
     }
 
-    hideTypingIndicator() {
-        const indicator = document.getElementById('typing-indicator');
-        if (indicator) {
-            indicator.remove();
-        }
-    }
-
-    generateResponse(message) {
-        const lowerMessage = message.toLowerCase();
-
-        // Projects
-        if (lowerMessage.includes('project')) {
-            return `Antony has worked on several impressive projects including:
-            
-• <strong>ArungaStudio Web Platform</strong> - Official MERN stack digital home & Global Learning Pathways
-• <strong>Grow AI</strong> - AI-powered growth intelligence and workflow automation platform
-• <strong>Arunga Bar & Cheers Hotel Sales Records (POS)</strong> - Flutter & Firebase POS solutions
-• <strong>Global Education Platform</strong> - Connecting students with internship opportunities
-• <strong>Lmonde Cafe</strong> - Brand website, online ordering, CRM &amp; restaurant admin dashboard
-• <strong>Wild Safari Tours</strong> - Booking system for safari tours
-• <strong>Ubbaga Foundation</strong> - Non-profit foundation platform with M-Pesa donations
-• <strong>Swipe Next Door (SND)</strong> - Key-card gated student housing matching app
-• <strong>ArungaStudio Dev Studio IDE</strong> - Commercial developer product on ArungaStudio
-• <strong>ArungaStudio Home Link</strong> - Remote home Wi-Fi connectivity &amp; gateway management
-• <strong>Dwell East</strong> - Kenyan real estate MVP with Daraja M-Pesa &amp; WhatsApp alerts
-
-You can view all projects in detail on the <a href="projects.html" class="text-blue-500 hover:underline">Projects page</a>. Would you like to know more about any specific project?`;
-        }
-
-        // Skills
-        if (lowerMessage.includes('skill') || lowerMessage.includes('technology') || lowerMessage.includes('tech stack') || lowerMessage.includes('tool') || lowerMessage.includes('marketing')) {
-            return `Antony possesses a comprehensive, multi-disciplinary tech, data, automation, and marketing stack:
-
-<strong>Programming & Frameworks:</strong>
-• Python (FastAPI, Django, Flask, PyTorch)
-• JavaScript & TypeScript, React, Vue.js, Node.js, Express
-• Flutter & Dart, PHP, HTML5/CSS3, Tailwind CSS
-
-<strong>AI, ML & Data Operations:</strong>
-• Data Annotation & Labeling, Multimodal Dataset QA (CloudFactory)
-• Applied Machine Learning & AI Search Optimization (FlyRank AI)
-• Prompt Engineering & Generative Model Evaluation (iMerit)
-• Audio Transcription & Speech Data Validation (CrowdGen)
-• Claude Code, Openclaw Agents, n8n Automation
-
-<strong>Databases & Cloud:</strong>
-• PostgreSQL, MySQL, SQL & NoSQL (Firebase, MongoDB)
-• Drizzle ORM, Prisma ORM, Zod Validation, Docker, CI/CD, REST APIs
-
-<strong>Digital Marketing & Strategy:</strong>
-• SEO/SEM, Google Analytics, Google Ads, GHL CRM
-• Graphic Design (Canva & Adobe Suite), Project Management
-
-Check out the <a href="about.html" class="text-blue-500 hover:underline">About page</a> for a complete breakdown of his skills!`;
-        }
-
-        // Experience
-        if (lowerMessage.includes('experience') || lowerMessage.includes('work') || lowerMessage.includes('job') || lowerMessage.includes('career')) {
-            return `Antony has a diverse professional background across AI/ML engineering, data operations, and full-stack software development:
-
-• 🏢 <strong>Founder &amp; Lead Software Engineer @ arungastudio</strong> (Active Studio)
-  Leading end-to-end custom web, mobile, and AI software engineering projects for clients.
-
-• 🌐 <strong>AI Engineer &amp; Full Stack Web App Developer @ Freelancer.com</strong> (December 2025 – Present, Freelance)
-  Custom web apps (Python, PHP, JS, SQL), AI quality evaluation, API integrations &amp; 100% project accept rate.
-
-• 🗂️ <strong>Data Specialist @ CloudFactory</strong> (September 2026 – Present, Contract)
-  Independent contractor on data annotation and labeling programs supporting AI/ML training pipelines for global clients, working to SLA speed and accuracy benchmarks.
-
-• 🎓 <strong>Student Recruiter @ The Open University of Kenya (OUK)</strong> (April 2026 – Present, Contract)
-  Appointed by the DVC Academic Affairs to guide prospective students into OUK programs.
-
-• 🤖 <strong>Machine Learning Engineering Intern @ FlyRank AI</strong> (June 2026 – August 2026 · 3 months)
-  Chatbot advancement, applied ML, AI search optimization, and practical ML engineering contributions.
-
-• 🧠 <strong>AI Software Engineer @ iMerit Scholars</strong> (March 2026 – June 2026 · 4 months, Freelance)
-  Evaluating AI image and video models for prompt adherence, visual quality, and benchmark datasets.
-
-• 🎙️ <strong>Artificial Intelligence Engineer @ CrowdGen</strong> (January 2026 – April 2026 · 4 months, Freelance)
-  Speech data annotation, audio transcription, and multilingual NLP validation.
-
-• ⭐ <strong>Digital Strategy Associate — Star Performer @ Excelerate · Saint Louis University</strong> (December 2025 – June 2026 · 7 months, 92% score)
-  Cross-functional digital strategy, presentations, and Flutter UI development.
-
-• 💻 <strong>Web Developer Intern @ Nobel Learning PBC</strong> (December 2025 – June 2026 · 7 months)
-  Frontend/backend web development with JavaScript, React, PHP, and Python.
-
-Visit the <a href="about.html" class="text-blue-500 hover:underline">About page</a> to explore his complete professional timeline!`;
-        }
-
-        // Education & Certifications
-        if (lowerMessage.includes('education') || lowerMessage.includes('school') || lowerMessage.includes('study') || lowerMessage.includes('certificate') || lowerMessage.includes('credential')) {
-            return `<strong>Education & Professional Certifications:</strong>
-
-🎓 <strong>Academic Education:</strong>
-• Moringa School - Artificial Intelligence Program (2025-2026)
-• Institute Of Software Technologies - Computer Software Technology (2025-2026)
-
-🏆 <strong>Featured Professional Credentials:</strong>
-• <strong>AI Readiness for the Workforce of Tomorrow</strong> - Breedj Academy (Sep 2026)
-• <strong>Remote Work Ready</strong> - Breedj Academy (Sep 2026)
-• <strong>Autonomous Talent Playbook</strong> - Breedj Academy (Sep 2026)
-• <strong>From Static Resumes to Trust Portfolios</strong> - Breedj Academy (Sep 2026)
-• <strong>Job-Searching Strategy & Networking in Remote Work</strong> - Breedj Academy (Sep 2026)
-• <strong>Digital Strategy Associate (⭐ Star Performer)</strong> - Excelerate · Saint Louis University (Jan 2026)
-• <strong>AI Software Engineer</strong> - Moringa School (Dec 2025)
-• <strong>Jobberman Soft Skills Training</strong> - Mastercard Foundation (Nov 2025)
-• <strong>Soft Skills for Career Success</strong> - BrighterMonday Kenya (Nov 2025)
-
-Visit the <a href="about.html" class="text-blue-500 hover:underline">About page</a> to inspect verified certificate badges and PDF downloads!`;
-        }
-
-        // Contact
-        if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('reach') || lowerMessage.includes('hire')) {
-            return `You can reach Antony through multiple channels:
-
-📧 <strong>Email:</strong> <a href="mailto:antonyarunga8@gmail.com" class="text-blue-500 hover:underline">antonyarunga8@gmail.com</a>
-📍 <strong>Location:</strong> Nairobi, Kenya
-⏰ <strong>Availability:</strong> Mon-Sat 8am to 5:30 pm
-
-<strong>Social Media:</strong>
-• <a href="https://github.com/antonyarunga8-hub" target="_blank" class="text-blue-500 hover:underline">GitHub</a>
-• <a href="https://www.linkedin.com/in/antony-arunga-b1935138a/" target="_blank" class="text-blue-500 hover:underline">LinkedIn</a>
-• <a href="https://x.com/ArungaAnto79652" target="_blank" class="text-blue-500 hover:underline">Twitter</a>
-
-Or visit the <a href="contact.html" class="text-blue-500 hover:underline">Contact page</a> to send a direct message!`;
-        }
-
-        // About/Introduction
-        if (lowerMessage.includes('who') || lowerMessage.includes('about') || lowerMessage.includes('introduce')) {
-            return `Antony Arunga is a <strong>Full Stack Developer</strong> and <strong>AI Enthusiast</strong> from Nairobi, Kenya.
-
-He's passionate about:
-• Building beautiful, functional web applications
-• Exploring AI and Machine Learning technologies
-• Solving real-world problems through code
-• Humanitarian work and community service
-
-Currently, he's interning at Nobel Learning PBC and Excelerate, while pursuing certifications in Artificial Intelligence. He has completed several impressive projects across e-commerce, education, and political platforms.
-
-Want to know more? Check out the <a href="about.html" class="text-blue-500 hover:underline">About page</a>!`;
-        }
-
-        // Resume/CV
-        if (lowerMessage.includes('resume') || lowerMessage.includes('cv') || lowerMessage.includes('download')) {
-            return `You can download Antony's resume here:
-
-📄 <a href="assets/Antony_Arunga_Resume_2026.pdf" download class="text-blue-500 hover:underline font-semibold">Download Resume (PDF)</a>
-
-The resume includes detailed information about his skills, experience, projects, and education.`;
-        }
-
-        // AI/Machine Learning specific
-        if (lowerMessage.includes('ai') || lowerMessage.includes('machine learning') || lowerMessage.includes('pytorch')) {
-            return `Antony has a strong interest in AI and Machine Learning!
-
-<strong>AI Expertise:</strong>
-• Recently completed AI Software Engineer certification at Moringa School
-• Proficient in PyTorch for deep learning
-• Learning about Neural Networks and LLMs
-• Applying AI concepts to real-world projects
-
-He's currently expanding his knowledge in AI/ML and looking for opportunities to apply these skills in innovative projects.`;
-        }
-
-        // Availability
-        if (lowerMessage.includes('available') || lowerMessage.includes('time') || lowerMessage.includes('hours')) {
-            return `Antony is available:
-
-⏰ <strong>Monday to Saturday</strong>
-🕐 <strong>8:00 AM to 5:30 PM</strong> (EAT - East Africa Time)
-
-He typically responds to messages within 24 hours. Feel free to reach out via the <a href="contact.html" class="text-blue-500 hover:underline">Contact page</a>!`;
-        }
-
-        // Greetings
-        if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
-            return `Hello! 👋 Great to chat with you! I'm Ynot, Antony's AI assistant. 
-
-I can help you learn about:
-• His projects and portfolio
-• Technical skills and expertise
-• Work experience and education
-• How to get in touch with him
-
-What would you like to know?`;
-        }
-
-        // Thanks
-        if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
-            return `You're very welcome! 😊 If you have any other questions about Antony's work, skills, or how to get in touch, feel free to ask. I'm here to help!`;
-        }
-
-        // Default response
-        return `That's an interesting question! While I can provide information about Antony's projects, skills, experience, and contact details, I might not have specific information about "${message}".
-
-Here's what I can help you with:
-• <strong>Projects</strong> - View his portfolio work
-• <strong>Skills</strong> - Learn about his technical expertise
-• <strong>Experience</strong> - Discover his work history
-• <strong>Contact</strong> - Get in touch with Antony
-• <strong>Education</strong> - Learn about his certifications
-
-What would you like to know more about?`;
-    }
-
-    scrollToBottom() {
-        const messagesContainer = document.getElementById('chatbot-messages');
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    }
-
-    getCurrentTime() {
-        const now = new Date();
-        return now.toLocaleTimeString('en-US', { 
-            hour: '2-digit', 
-            minute: '2-digit',
-            hour12: true 
+    document.addEventListener('DOMContentLoaded', () => {
+        build();
+        document.querySelectorAll('[data-open-ynot]').forEach((b) => b.addEventListener('click', () => { toggle(true); if (b.dataset.openYnot) ask(b.dataset.openYnot); }));
+        document.addEventListener('portfolio:content', ({ detail }) => {
+            if (detail.changed.includes('setting')) root.querySelectorAll('.ynot-avatar').forEach((el) => { el.outerHTML = avatar(); });
         });
-    }
-}
-
-// Initialize chatbot when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    const chatbot = new YnotChatbot();
-});
+    });
+})();
