@@ -12,6 +12,7 @@ import security
 def create_app(config_class=Config, run_migrations=True):
     """Application factory pattern"""
     app = Flask(__name__)
+    app.json.sort_keys = False  # Stages, choices and form fields have a meaningful order.
     app.config.from_object(config_class)
     
     # Initialize extensions
