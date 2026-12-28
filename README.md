@@ -6,7 +6,7 @@
 [![GitHub Profile](https://img.shields.io/badge/GitHub-antonyarunga8--hub-181717?style=flat&logo=github)](https://github.com/antonyarunga8-hub)
 [![Live Portfolio](https://img.shields.io/badge/Live--Demo-myportfolio--202--6.netlify.app-blue?style=flat&logo=netlify)](https://myportfolio-202-6.netlify.app/)
 [![ArungaStudio](https://img.shields.io/badge/Ecosystem-ArungaStudio-4F46E5?style=flat)](https://arunga-studio.web.app/)
-[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.0-000000?style=flat&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
 
 Recruiter-ready full-stack engineering portfolio connecting **Antony Arunga's** personal engineering profile (**3+ Years of Professional Experience**), software & AI project walkthroughs, and the **ArungaStudio** commercial product ecosystem. Built with a Flask 3.0 REST API backend and a static HTML/CSS/JS frontend deployed on Netlify.
@@ -89,52 +89,44 @@ Recruiter-ready full-stack engineering portfolio connecting **Antony Arunga's** 
 
 ## 🚀 Features
 
-- **Recruiter-Ready Hero & Positioning**: Prominently highlights `Full-Stack Software Engineer | AI Software Engineer` and `3+ Years of Professional Experience` above the fold on desktop and mobile.
-- **Centralized Experience, Education & Training**: Single source of truth in `frontend/js/experience-data.js` powering both the homepage and About timeline, keeping completed internships, current engagements, education (including University of the People — in progress), and training (CloudFactory) clearly separated.
-- **Prioritized Featured Projects & Expanded Catalog**: Showcases **ArungaStudio**, **ArungaStudio Dev Studio IDE**, **ArungaStudio Home Link**, **Dwell East**, **AI4SMEs Automation Platform**, **Ubbaga Foundation** (neutral placeholder — no photograph), **Swipe Next Door (SND)**, **Marketplace Platform**, **Community Forum Platform**, **Lmonde Cafe**, and **Wild Safari Tours**.
-- **Private Project Walkthroughs Hub (`/walkthroughs` & `/walkthroughs/*`)**: Documents restricted and commercial architectures without exposing private repository URLs, credentials, or fabricated media.
-- **Verified Contact Delivery & Admin Audit Logs (`/admin/audit-logs`)**: Rate limiting, duplicate prevention, SMTP provider delivery verification (`PENDING`, `ACCEPTED`, `DELIVERED`, `FAILED`), retry history, protected admin filtering, and authorized CSV exports.
-- **WhatsApp Direct Contact**: Floating WhatsApp button and Contact page CTA using direct `wa.me` links.
-- **Reversible Resume Visibility Gate**: Controlled via `SHOW_RESUME_SECTION` in `frontend/js/config.js` (currently `false`).
-- **Dark / Light Theme, SEO & Accessibility**: Canonical URLs, `sitemap.xml`, `robots.txt`, `prefers-reduced-motion`, `:focus-visible` keyboard outlines, and lazy-loaded images.
-- **Interactive AI Assistant (Ynot AI)**: Built-in chatbot synced with current experience, projects, and certifications.
+- **Public site**: home, about, projects, certifications, user guides, walkthroughs, communications, support and contact pages, in light and dark themes.
+- **Featured slideshow**: autoplay, pause, swipe, keyboard and category filters. Pinned projects lead; featured projects are shuffled daily.
+- **Content management**: projects, experience, education, learning, certificates, skills, guides, SEO text and site settings, with drafts, ordering and restore.
+- **Leads (CRM)**: every enquiry joins a lead with stages, notes, follow-ups, history, matching projects and a suggested reply.
+- **Content plan**: drafts posts from published projects. It never posts for you.
+- **Security centre**: real sign-in, rate-limit, probe and error events with severity, guidance and investigation notes.
+- **Ynot**: answers from the published portfolio in English, Kiswahili, French and Spanish, by text or voice. It runs in the browser and says when it does not know.
+- **Contact delivery**: `PENDING`, `ACCEPTED`, `DELIVERED` and `FAILED`. A message becomes `DELIVERED` only when an administrator confirms it arrived.
+- **Résumé gate**: `SHOW_RESUME_SECTION` in `frontend/js/config.js` (currently `false`).
 
 ## 📁 Project Structure
 
 ```
-Antony arunga's portfolio 2026/
-├── frontend/
-│   ├── index.html              # Recruiter-ready home page
-│   ├── about.html              # Experience timeline, education, training & certs
-│   ├── projects.html           # Full filterable project catalog
-│   ├── walkthroughs.html       # Private & commercial walkthrough hub (/walkthroughs)
-│   ├── walkthrough.html        # Individual walkthrough detail view (/walkthroughs/*)
-│   ├── contact.html            # Contact form + WhatsApp direct chat
-│   ├── admin.html              # Protected admin dashboard
-│   ├── admin-audit-logs.html   # Protected contact delivery audit logs (/admin/audit-logs)
-│   ├── robots.txt              # Search crawler directives
-│   ├── sitemap.xml             # Public route sitemap
-│   ├── css/
-│   │   ├── style.css           # Custom styles, dark/light mode & a11y
-│   │   └── chatbot.css         # Ynot AI widget styles
-│   ├── js/
-│   │   ├── config.js           # Feature flags (SHOW_RESUME_SECTION), API & ecosystem URLs
-│   │   ├── experience-data.js  # Centralized experience, education & training data
-│   │   ├── walkthroughs-data.js# Private/commercial walkthrough definitions
-│   │   ├── main.js             # Frontend logic, contact delivery handling & WhatsApp button
-│   │   └── chatbot.js          # Ynot AI assistant logic
-│   └── assets/
-│       ├── css/space-theme.css # Cosmic space theme styling
-│       └── images/             # Verified public image assets
-├── backend/
-│   ├── app.py                  # Flask application factory & safe DB migrations
-│   ├── config.py               # Environment & security configuration
-│   ├── models.py               # SQLAlchemy models (Project, Contact w/ audit fields, Analytics)
-│   ├── routes.py               # REST API, SMTP delivery verification & admin audit endpoints
-│   ├── seed_projects.py        # Project seed script
-│   └── requirements.txt        # Python dependencies
-├── netlify.toml                # Static publish dir & clean URL redirects
-└── README.md
+frontend/
+  *.html                   Pages. Shared parts between <!-- name --> markers are generated.
+  admin-console.html       CMS, leads, content plan, visits and security (/admin/console)
+  admin.html               Live visit feed and inbox (/admin)
+  admin-audit-logs.html    Email delivery log (/admin/audit-logs)
+  css/site.css             Design system
+  css/tailwind.css         Compiled utilities; do not edit
+  js/catalog-data.js       Projects, certificates, skills, learning, guides and SEO text
+  js/experience-data.js    Employment and education records
+  js/content-store.js      Shipped content first, then whatever the CMS has published
+  js/ui.js                 Templates used by the pages and by the build script
+  js/ynot-engine.js        Ynot's answers; js/chatbot.js is its window
+backend/
+  app.py, config.py        Application factory and settings
+  models.py, migrations.py Tables and reversible migrations
+  routes.py                Public API, contact delivery and inbox
+  admin_routes.py          CMS, CRM, planner, security and analytics API
+  content.py, crm.py, security.py, github_stats.py
+  seed/content.json        Generated from the frontend data files
+  tests/                   pytest suite
+scripts/
+  build_seed.mjs           Data files to backend/seed/content.json
+  build_site.mjs           Shared page parts, prerendered lists and sitemap
+  check_site.mjs           Links, assets, content policy and Ynot answers
+docs/                      Baseline, regression checklist and content corrections
 ```
 
 ## 🛠️ Tech Stack
@@ -145,7 +137,7 @@ Antony arunga's portfolio 2026/
 - Vanilla JavaScript (ES6+)
 
 **Backend:**
-- Python 3.8+
+- Python 3.11
 - Flask 3.0
 - SQLAlchemy
 - Flask-CORS
@@ -158,7 +150,7 @@ Antony arunga's portfolio 2026/
 ## 📋 Prerequisites
 
 Before you begin, ensure you have the following installed:
-- Python 3.8 or higher
+- Python 3.11
 - pip (Python package manager)
 - Git (optional, for version control)
 
@@ -200,8 +192,7 @@ cp .env.example .env
 ```bash
 # Still in the backend directory
 # The database will be created automatically when you run the app
-# But you can seed it with sample data:
-python seed.py
+# Portfolio content is seeded at the same time.
 ```
 
 ### 4. Run the Backend Server
@@ -239,106 +230,65 @@ python -m http.server 8000
 1. **Frontend**: Open `http://localhost:8000` (or your local server address)
 2. **Backend API**: Available at `http://localhost:5000/api`
 
-### Available Pages
-
-- **Home** (`index.html`): Landing page with introduction
-- **About** (`about.html`): About section with skills showcase
-- **Projects** (`projects.html`): Dynamic project portfolio
-- **Contact** (`contact.html`): Contact form
-
 ### API Endpoints
 
-- `GET /api/health` - Health check endpoint
-- `GET /api/projects` - Get all projects
-- `GET /api/projects/<id>` - Get specific project
-- `POST /api/projects` - Create new project (Admin)
-- `POST /api/contact` - Submit contact form with validation, rate limiting, duplicate prevention & SMTP delivery verification
-- `GET /api/contacts` - Get all contact submissions (Admin)
-- `GET /api/admin/audit-logs` - Paginated contact delivery audit logs, filters & KPIs (Admin)
-- `POST /api/admin/audit-logs/<id>/retry` - Retry contact delivery (Admin)
-- `GET /api/admin/audit-logs/export` - Export delivery audit logs CSV (Admin)
-- `POST /api/analytics/track` - Track page visit
-- `GET /api/analytics/stats` - Aggregated analytics summary
+Public:
+
+- `GET /api/health`, `GET /api/content`, `GET /api/stats/github`
+- `GET /api/projects`, `GET /api/projects/<id>`
+- `POST /api/contact`, `POST /api/analytics/track`, `GET /api/analytics/stats`
+
+Admin (`Authorization: Bearer <token>`; tokens in the URL are not accepted):
+
+- `POST /api/admin/login`, `GET /api/admin/verify`, `POST /api/admin/logout`
+- `/api/admin/content`, `/content/schema`, `/content/<id>`, `/content/<id>/reset`, `/content/reorder`
+- `/api/admin/leads`, `/leads/<id>`, `/leads/<id>/activities`, `/activities/<id>/done`, `/crm/summary`
+- `/api/admin/plan`, `/plan/generate`, `/plan/<id>`
+- `/api/admin/security/events`, `/security/events/<id>`, `/security/summary`, `/activity`, `/analytics`
+- `/api/admin/audit-logs`, `/audit-logs/<id>/retry`, `/audit-logs/<id>/confirm`, `/audit-logs/export`
+- `POST /api/projects`, `/api/contacts`, `/api/contacts/export`, `/api/analytics/visits`, `/api/analytics/live`
+
+### Checks
+
+```bash
+cd backend && pip install -r requirements-dev.txt && python -m pytest
+node scripts/check_site.mjs
+```
 
 ## 🔐 Environment Variables
 
-Create a `.env` file in the `backend` directory:
+Copy `backend/.env.example` to `backend/.env`; it explains every variable. In production set
+at least `SECRET_KEY`, `DATABASE_URL` (PostgreSQL), `ADMIN_PASSWORD_HASH` or `ADMIN_PASSWORD`,
+and `ADMIN_SESSION_SECRET`. **There is no default admin password: sign-in stays off until one is set.**
 
-```env
-SECRET_KEY=your-secret-key-here
-FLASK_ENV=development
-DATABASE_URL=sqlite:///portfolio.db
-CORS_ORIGINS=https://myportfolio-202-6.netlify.app
-ADMIN_USERNAME=your-admin-username
-ADMIN_PASSWORD=your-strong-password
-ADMIN_SESSION_SECRET=your-long-random-secret
+## 📊 Database
 
-# Optional: SMTP provider for confirmed contact email delivery (DELIVERED status)
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USER=your-smtp-user
-SMTP_PASS=your-smtp-password
-CONTACT_RECIPIENT_EMAIL=antonyarunga8@gmail.com
+Migrations run when the app starts and only add tables and columns. By hand, from `backend/`:
+
+```bash
+python migrations.py up
+python migrations.py            # show what has been applied
+python migrations.py down       # undo the latest one, including the data in its tables
 ```
-
-## 📊 Database Schema
-
-### Projects Table
-- `id`: Integer (Primary Key)
-- `title`: String(100)
-- `description`: Text
-- `technologies`: String(200) - Comma-separated
-- `link`: String(200)
-- `image_url`: String(200)
-- `created_at`: DateTime
-
-### Contacts Table
-- `id`: Integer (Primary Key)
-- `name`: String(100)
-- `email`: String(120)
-- `message`: Text
-- `created_at`: DateTime
 
 ## 🚀 Deployment
 
-### Backend Deployment (Heroku/Railway/Render)
-
-1. Set environment variables on your hosting platform
-2. Use PostgreSQL for production database
-3. Update CORS settings for your frontend domain
-
-### Frontend Deployment (Netlify/Vercel/GitHub Pages)
-
-1. Update `API_BASE_URL` in `main.js` to your backend URL
-2. Build and deploy static files
+1. Back up the production database.
+2. Set the variables above on Render, then deploy the backend. Migrations and content seeding run at start.
+3. Deploy the frontend on Netlify. `netlify.toml` holds the routes, headers and caching.
+4. Sign in at `/admin/console` and check System health.
 
 ## 🎨 Customization
 
-### Adding Your Own Projects
+Use `/admin/console` for everyday changes. To change what ships with the site, edit
+`frontend/js/catalog-data.js` or `experience-data.js`, then run:
 
-Option 1: Use the seed script
-```python
-# Edit backend/seed.py with your project data
-python seed.py
-```
-
-Option 2: Use the API
 ```bash
-curl -X POST http://localhost:5000/api/projects \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "Your Project",
-    "description": "Project description",
-    "technologies": ["Tech1", "Tech2"],
-    "link": "https://github.com/yourproject"
-  }'
+node scripts/build_seed.mjs
+node scripts/build_site.mjs
 ```
 
-### Styling
-
-- Edit `frontend/css/style.css` for custom styles
-- Tailwind classes can be added directly in HTML files
-- Update color scheme in both CSS and HTML
+Items edited in the console are never overwritten by a later deploy.
 
 ## 🐛 Troubleshooting
 
@@ -353,7 +303,7 @@ curl -X POST http://localhost:5000/api/projects \
 **API Not Loading:**
 - Confirm backend is running on port 5000
 - Check browser console for errors
-- Verify API_BASE_URL in `main.js`
+- Verify API_BASE_URL in `config.js`
 
 ## 📝 License
 
