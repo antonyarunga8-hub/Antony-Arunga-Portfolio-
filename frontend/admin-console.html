@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/">
+    <title>Admin console | Antony Arunga</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="assets/images/opt/logo-96.webp" type="image/webp">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/admin-console.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+</head>
+<body>
+    <main id="signin" class="signin" hidden>
+        <form class="card" id="signin-form">
+            <h1>Admin console</h1>
+            <p>Manage the portfolio, enquiries and security.</p>
+            <div class="field"><label for="user">Username</label><input class="input" id="user" autocomplete="username" required></div>
+            <div class="field"><label for="pass">Password</label><input class="input" id="pass" type="password" autocomplete="current-password" required></div>
+            <p class="field-error" id="signin-error" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+    </main>
+    <div id="app" class="console" hidden>
+        <aside class="side">
+            <a class="brand" href="index.html"><img src="assets/images/opt/logo-96.webp" alt="" width="34" height="34">Portfolio</a>
+            <nav aria-label="Console" id="tabs"></nav>
+            <div class="side-end">
+                <a href="admin.html">Live feed and inbox</a>
+                <a href="admin-audit-logs.html">Email delivery</a>
+                <button type="button" id="signout">Sign out</button>
+                <button type="button" id="signout-all">Sign out everywhere</button>
+            </div>
+        </aside>
+        <main id="view" tabindex="-1"></main>
+    </div>
+    <dialog id="dialog" class="sheet"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="js/config.js" defer></script>
+    <script src="js/admin-console.js" defer></script>
+</body>
+</html>
