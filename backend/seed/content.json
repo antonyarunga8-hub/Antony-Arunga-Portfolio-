@@ -1,0 +1,2693 @@
+{
+ "project": [
+  {
+   "slug": "arungastudio-platform",
+   "title": "ArungaStudio Web Platform",
+   "featured": true,
+   "pinned": true,
+   "data": {
+    "category": "Full-stack web",
+    "filters": [
+     "web",
+     "saas",
+     "arungastudio"
+    ],
+    "status": "Live",
+    "summary": "The official home of ArungaStudio: software and web products, case studies, community, and a Global Learning Pathways portal for certifications and courses.",
+    "technologies": [
+     "MongoDB",
+     "Express.js",
+     "React",
+     "Node.js"
+    ],
+    "image": "assets/images/arungastudio-home-desktop.webp",
+    "logo": "assets/images/arungastudio-logo.png",
+    "icon": "fa-cubes",
+    "gallery": [
+     {
+      "src": "assets/images/arungastudio-home-desktop.webp",
+      "caption": "ArungaStudio home page on desktop"
+     },
+     {
+      "src": "assets/images/arungastudio-home-mobile.webp",
+      "caption": "ArungaStudio home page on mobile"
+     }
+    ],
+    "links": [
+     {
+      "label": "Visit platform",
+      "url": "https://arunga-studio.web.app/"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cheers-hotel-pos",
+   "title": "Cheers Hotel Sales & Records POS",
+   "featured": true,
+   "pinned": true,
+   "data": {
+    "category": "POS & operations",
+    "filters": [
+     "mobile",
+     "saas",
+     "pos"
+    ],
+    "status": "In daily use",
+    "summary": "Replaced a hotel’s manual receipt book. Staff take orders at the Windows till or on Android phones, records sync in real time and receipts print over the LAN.",
+    "technologies": [
+     "Flutter",
+     "Dart",
+     "Firebase",
+     "ESC/POS printing"
+    ],
+    "image": "assets/images/cheers-pos-new-order.webp",
+    "icon": "fa-receipt",
+    "gallery": [
+     {
+      "src": "assets/images/cheers-pos-login.webp",
+      "caption": "Sign-in with shift PIN"
+     },
+     {
+      "src": "assets/images/cheers-pos-dashboard.webp",
+      "caption": "Dashboard and live orders"
+     },
+     {
+      "src": "assets/images/cheers-pos-new-order.webp",
+      "caption": "New order"
+     },
+     {
+      "src": "assets/images/cheers-pos-menu-management.webp",
+      "caption": "Menu management"
+     },
+     {
+      "src": "assets/images/cheers-pos-analytics.webp",
+      "caption": "Sales analytics"
+     }
+    ],
+    "walkthrough": "cheers-hotel-pos",
+    "guide": "cheers-hotel-pos",
+    "links": [],
+    "privacy": "Private client system. Sensitive details are blurred."
+   }
+  },
+  {
+   "slug": "arunga-bar-pos",
+   "title": "Arunga Bar POS & Inventory",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "POS & operations",
+    "filters": [
+     "mobile",
+     "saas",
+     "pos"
+    ],
+    "status": "Delivered",
+    "summary": "Point of sale, stock tracking, reservations and automated shift closeouts for a hospitality client, with a sealed daily ledger and CSV export.",
+    "technologies": [
+     "Flutter",
+     "Dart",
+     "Firebase",
+     "Role-based access"
+    ],
+    "image": "assets/images/arunga-bar-pos-register.webp",
+    "icon": "fa-cash-register",
+    "gallery": [
+     {
+      "src": "assets/images/arunga-bar-pos-terminal-lock.webp",
+      "caption": "PIN-locked terminal"
+     },
+     {
+      "src": "assets/images/arunga-bar-pos-register.webp",
+      "caption": "Register with low-stock flags"
+     },
+     {
+      "src": "assets/images/arunga-bar-pos-analytics.webp",
+      "caption": "Monthly analytics and sealed ledger"
+     }
+    ],
+    "walkthrough": "arunga-bar-pos",
+    "guide": "arunga-bar-pos",
+    "links": [],
+    "privacy": "Private client system. Sensitive details are blurred."
+   }
+  },
+  {
+   "slug": "ai4smes-africa",
+   "title": "AI4SMEs Africa",
+   "featured": true,
+   "pinned": true,
+   "data": {
+    "category": "AI & business",
+    "filters": [
+     "aiml",
+     "saas",
+     "web"
+    ],
+    "status": "Early demo",
+    "summary": "An early browser demo of an operating system for small businesses: invoices, sales leads, marketing drafts and customer replies in one workspace. No AI model is connected yet. Antony is Co-Founder and CTO.",
+    "technologies": [
+     "React 18",
+     "Vite",
+     "Tailwind CSS",
+     "Recharts",
+     "Playwright"
+    ],
+    "image": "assets/images/ai4smes-africa-logo.webp",
+    "imageFit": "contain",
+    "imageBg": "#ffffff",
+    "icon": "fa-robot",
+    "gallery": [
+     {
+      "src": "assets/images/ai4smes-africa-logo.webp",
+      "caption": "AI4SMEs Africa"
+     }
+    ],
+    "guide": "ai4smes-africa",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/AI4SMES"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "wild-safari-tours",
+   "title": "Wild Safari Tours",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Travel & booking",
+    "filters": [
+     "web"
+    ],
+    "status": "Completed",
+    "summary": "Safari tour company platform with tour packages and booking, a React staff portal and a serverless Firebase backend, covered by unit, emulator and browser tests.",
+    "technologies": [
+     "HTML5",
+     "CSS3",
+     "JavaScript",
+     "Firebase",
+     "React staff portal"
+    ],
+    "image": "assets/images/opt/safari-platform.webp",
+    "logo": "assets/images/wild-safari-tours-logo.webp",
+    "icon": "fa-compass",
+    "gallery": [
+     {
+      "src": "assets/images/opt/safari-platform.webp",
+      "caption": "Safari tour company platform home page"
+     },
+     {
+      "src": "assets/images/wild-safari-tours-logo.webp",
+      "caption": "Wild Safari Tours logo"
+     }
+    ],
+    "guide": "wild-safari-tours",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Safari-tour-company-"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "lmonde-cafe",
+   "title": "Lmonde Cafe",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Hospitality & commerce",
+    "filters": [
+     "web",
+     "pos"
+    ],
+    "status": "Completed",
+    "summary": "Restaurant website and ordering app with menu customisation, checkout, table reservations and a staff portal that includes a kitchen display.",
+    "technologies": [
+     "Next.js 14",
+     "React 18",
+     "TypeScript",
+     "Tailwind CSS",
+     "Firebase"
+    ],
+    "image": "assets/images/opt/lmonde-cafe-1.webp",
+    "icon": "fa-mug-hot",
+    "gallery": [
+     {
+      "src": "assets/images/opt/lmonde-cafe-1.webp",
+      "caption": "Lmonde Cafe home page"
+     },
+     {
+      "src": "assets/images/opt/lmonde-cafe-2.webp",
+      "caption": "About Lmonde Cafe"
+     }
+    ],
+    "guide": "lmonde-cafe",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "arungastudio-dev-studio-ide",
+   "title": "ArungaStudio Dev Studio IDE",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Developer tool",
+    "filters": [
+     "web",
+     "saas",
+     "arungastudio"
+    ],
+    "status": "In development",
+    "summary": "A developer workspace in the ArungaStudio range. Accounts, organisations, roles and projects work locally today; the code editor itself is still to be built.",
+    "technologies": [
+     "React 19",
+     "Vite",
+     "Express 5",
+     "SQLite"
+    ],
+    "icon": "fa-code",
+    "gallery": [],
+    "walkthrough": "arungastudio-dev-studio-ide",
+    "links": [
+     {
+      "label": "Product page",
+      "url": "https://arunga-studio.web.app/products"
+     },
+     {
+      "label": "Checkout",
+      "url": "https://arunga-studio.web.app/checkout"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "arungastudio-home-link",
+   "title": "ArungaStudio Home Link",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Network platform",
+    "filters": [
+     "web",
+     "saas",
+     "arungastudio"
+    ],
+    "status": "Working prototype",
+    "summary": "Remote home Wi-Fi monitoring through an outbound gateway agent. The first slice works end to end against a simulated gateway; it is not deployed.",
+    "technologies": [
+     "React",
+     "TypeScript",
+     "Express 5",
+     "MongoDB",
+     "Go agent"
+    ],
+    "icon": "fa-wifi",
+    "gallery": [],
+    "walkthrough": "arungastudio-home-link",
+    "links": [],
+    "privacy": "Shown as a private walkthrough."
+   }
+  },
+  {
+   "slug": "dwell-east",
+   "title": "Dwell East",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Real estate",
+    "filters": [
+     "web",
+     "mobile",
+     "saas"
+    ],
+    "status": "Development build",
+    "summary": "Property listings, search and enquiries for the Kenyan market, on web and mobile. It is a development build: not deployed, with payments switched off.",
+    "technologies": [
+     "Next.js 16",
+     "Expo",
+     "Firebase",
+     "M-Pesa Daraja design"
+    ],
+    "icon": "fa-house",
+    "gallery": [],
+    "walkthrough": "dwell-east",
+    "links": [],
+    "privacy": "Shown as a private walkthrough."
+   }
+  },
+  {
+   "slug": "ubbaga-foundation",
+   "title": "Ubbaga Foundation",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Non-profit",
+    "filters": [
+     "web"
+    ],
+    "status": "Completed",
+    "summary": "Website for a foundation working in community education, youth empowerment and ethical leadership, with M-Pesa donations and an admin portal.",
+    "technologies": [
+     "PHP 8",
+     "MySQL",
+     "M-Pesa API",
+     "JavaScript"
+    ],
+    "icon": "fa-hand-holding-heart",
+    "gallery": [],
+    "links": [],
+    "privacy": "The repository is private."
+   }
+  },
+  {
+   "slug": "swipe-next-door",
+   "title": "Swipe Next Door",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Community app",
+    "filters": [
+     "mobile",
+     "community"
+    ],
+    "status": "Public repository",
+    "summary": "A residents-only matching app for Qwetu and Qejani student housing. A key card check gates access, and a FastAPI service ranks the feed.",
+    "technologies": [
+     "Flutter",
+     "Firebase",
+     "TypeScript",
+     "FastAPI",
+     "Redis"
+    ],
+    "icon": "fa-id-card",
+    "gallery": [],
+    "guide": "swipe-next-door",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Swipe-Next-Door"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "marketplace",
+   "title": "Marketplace (ApseShopping)",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "E-commerce",
+    "filters": [
+     "web",
+     "saas"
+    ],
+    "status": "Live demo",
+    "summary": "Multi-vendor shop with retail, wholesale and services pages, cart, wishlist, protected routes and an admin panel.",
+    "technologies": [
+     "React",
+     "Vite",
+     "React Router",
+     "Context API",
+     "Web Crypto"
+    ],
+    "icon": "fa-store",
+    "gallery": [],
+    "guide": "marketplace",
+    "links": [
+     {
+      "label": "Live demo",
+      "url": "https://apseshopping-react.vercel.app"
+     },
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/react-webapp"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "community-forum-platform",
+   "title": "Community Forum Platform",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "category": "Community",
+    "filters": [
+     "web",
+     "saas",
+     "community"
+    ],
+    "status": "Private walkthrough",
+    "summary": "Topic categories, threaded replies, search, member profiles, moderation queues and admin controls.",
+    "technologies": [
+     "React",
+     "REST API",
+     "Role-based access",
+     "Moderation"
+    ],
+    "icon": "fa-comments",
+    "gallery": [],
+    "walkthrough": "community-forum-platform",
+    "links": [],
+    "privacy": "Shown as a private walkthrough."
+   }
+  },
+  {
+   "slug": "global-education-platform",
+   "title": "Global Education Platform",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Education",
+    "filters": [
+     "web"
+    ],
+    "status": "Completed",
+    "summary": "Connects students with internships, workshops and masterclasses, with registration, employer partnerships, educator tools and pathway tracking.",
+    "technologies": [
+     "HTML5",
+     "JavaScript",
+     "Tailwind CSS",
+     "Firebase"
+    ],
+    "image": "assets/images/opt/global-education-1.webp",
+    "icon": "fa-graduation-cap",
+    "gallery": [
+     {
+      "src": "assets/images/opt/global-education-1.webp",
+      "caption": "Global Education Platform home page"
+     },
+     {
+      "src": "assets/images/opt/global-education-2.webp",
+      "caption": "About the platform"
+     }
+    ],
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/global-education-platform"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "growai",
+   "title": "GrowAI",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "AI & growth",
+    "filters": [
+     "aiml",
+     "saas",
+     "web",
+     "mobile"
+    ],
+    "status": "Active",
+    "summary": "Tools for content creators: captions, ideas, growth plans, scheduling, reply templates, link-in-bio pages and analytics, on web and Flutter mobile.",
+    "technologies": [
+     "Next.js 14",
+     "TypeScript",
+     "Flutter",
+     "Prisma",
+     "GPT-4o",
+     "Stripe"
+    ],
+    "icon": "fa-seedling",
+    "gallery": [],
+    "guide": "growai",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/growai-saas"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "securepay-fintech",
+   "title": "SecurePay Fintech",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Fintech",
+    "filters": [
+     "web",
+     "mobile",
+     "saas"
+    ],
+    "status": "Completed",
+    "summary": "Money management for individuals and small businesses: multi-currency wallet, bill payments, invoicing, payroll and a developer API portal.",
+    "technologies": [
+     "Flutter",
+     "Node.js functions",
+     "Firebase",
+     "M-Pesa Daraja"
+    ],
+    "icon": "fa-shield-halved",
+    "gallery": [],
+    "guide": "securepay-fintech",
+    "links": [
+     {
+      "label": "Live demo",
+      "url": "https://secure-pay-woad.vercel.app"
+     },
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/securepay-fintech"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "mobile-learning-app",
+   "title": "Mobile Learning App",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Education",
+    "filters": [
+     "mobile"
+    ],
+    "status": "Completed",
+    "summary": "Course discovery, enrolment, progress tracking and achievements in Flutter. Built with Excelerate Team 4; Antony built the badges, certificates and edit-profile screens.",
+    "technologies": [
+     "Flutter",
+     "Dart",
+     "Provider"
+    ],
+    "icon": "fa-mobile-screen",
+    "gallery": [],
+    "guide": "mobile-learning-app",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/mobile-learning-app"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "studocorp-transit",
+   "title": "StudoCorp Transit",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Transport",
+    "filters": [
+     "web",
+     "saas"
+    ],
+    "status": "Active",
+    "summary": "School travel tracking for Kenyan high schools, keeping students, parents and administrators informed during term breaks.",
+    "technologies": [
+     "HTML5",
+     "CSS3",
+     "JavaScript",
+     "Netlify"
+    ],
+    "icon": "fa-bus",
+    "gallery": [],
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/studocorp"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kolman-grains",
+   "title": "Kolman Grains",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Corporate website",
+    "filters": [
+     "web"
+    ],
+    "status": "Client website",
+    "summary": "Corporate website for a grain storage, monitoring and drying company, with a working enquiry form and automated browser tests.",
+    "technologies": [
+     "HTML5",
+     "CSS3",
+     "JavaScript",
+     "Netlify"
+    ],
+    "icon": "fa-wheat-awn",
+    "gallery": [],
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/kolman-grains"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "twc-signatures",
+   "title": "TWC Email Signatures",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Brand tooling",
+    "filters": [
+     "web"
+    ],
+    "status": "Completed",
+    "summary": "HTML email signature system with brand colours and image assets for The Wealth Concierge.",
+    "technologies": [
+     "HTML email",
+     "CSS"
+    ],
+    "icon": "fa-signature",
+    "gallery": [],
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/twc-signatures"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "portfolio-platform",
+   "title": "Portfolio Platform",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "category": "Full-stack web",
+    "filters": [
+     "web",
+     "aiml"
+    ],
+    "status": "Live",
+    "summary": "This site: a Flask API with content management, lead tracking and security monitoring behind a fast static frontend and the Ynot assistant.",
+    "technologies": [
+     "Python",
+     "Flask",
+     "PostgreSQL",
+     "JavaScript",
+     "Tailwind CSS"
+    ],
+    "image": "assets/images/opt/portfolio-1.webp",
+    "icon": "fa-user-tie",
+    "gallery": [
+     {
+      "src": "assets/images/opt/portfolio-1.webp",
+      "caption": "Earlier version: home"
+     },
+     {
+      "src": "assets/images/opt/portfolio-2.webp",
+      "caption": "Earlier version: about"
+     },
+     {
+      "src": "assets/images/opt/portfolio-3.webp",
+      "caption": "Earlier version: projects"
+     },
+     {
+      "src": "assets/images/opt/portfolio-4.webp",
+      "caption": "Earlier version: contact"
+     }
+    ],
+    "guide": "portfolio-platform",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-"
+     }
+    ]
+   }
+  }
+ ],
+ "certification": [
+  {
+   "slug": "uniathena-digital-marketing",
+   "title": "Basics of Digital Marketing",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "provider": "UniAthena",
+    "category": "Digital marketing",
+    "issued": "2026-12-27",
+    "issuedLabel": "27 December 2026",
+    "credentialId": "Blockchain ID 9438-6723-4696",
+    "description": "Developed and delivered by UniAthena in partnership with Cambridge International Qualifications, UK. The certificate carries a QR code for verification.",
+    "skills": [
+     "Digital marketing"
+    ],
+    "thumbnail": "assets/images/opt/cert_uniathena.webp",
+    "file": "assets/UniAthena_Basics_of_Digital_Marketing.pdf"
+   }
+  },
+  {
+   "slug": "moringa-ai",
+   "title": "Artificial Intelligence",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "provider": "Moringa School",
+    "category": "AI & engineering",
+    "issued": "2025-12-18",
+    "issuedLabel": "18 December 2025",
+    "description": "Artificial Intelligence part-time course, 1 to 18 December 2025. Signed by Nikki Germany (CEO) and Bernard Musau (Director).",
+    "skills": [
+     "Artificial intelligence",
+     "Machine learning",
+     "Neural networks",
+     "PyTorch"
+    ],
+    "thumbnail": "assets/images/opt/cert_moringa.webp",
+    "file": "assets/images/work-photo.jpg"
+   }
+  },
+  {
+   "slug": "excelerate-star-performer",
+   "title": "Digital Strategy Associate: Star Performer",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "provider": "Excelerate · Saint Louis University",
+    "category": "Digital strategy",
+    "issued": "2026-01-05",
+    "issuedLabel": "5 January 2026",
+    "result": "Star Performer",
+    "description": "Outstanding achievement in the Digital Strategy Associate remote internship, supported by Saint Louis University.",
+    "skills": [
+     "Digital strategy",
+     "Flutter",
+     "Team coordination",
+     "Leadership"
+    ],
+    "thumbnail": "assets/images/cert_excelerate.jpg",
+    "file": "assets/Excelerate_Star_Performer.pdf"
+   }
+  },
+  {
+   "slug": "breedj-ai-readiness",
+   "title": "AI Readiness for the Workforce of Tomorrow",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0005-4271",
+    "result": "5/5 quizzes",
+    "skills": [
+     "AI productivity",
+     "AI workflows"
+    ],
+    "description": "Practical AI productivity workflows and preparing for AI-assisted work.",
+    "file": "assets/Breedj_AI_Readiness.pdf",
+    "thumbnail": "assets/images/cert_breedj_ai_readiness.png"
+   }
+  },
+  {
+   "slug": "breedj-remote-work-ready",
+   "title": "Remote Work Ready",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0999-4271",
+    "result": "7/7 quizzes",
+    "skills": [
+     "Asynchronous communication",
+     "Remote collaboration"
+    ],
+    "description": "Remote workplace readiness, asynchronous communication and distributed teamwork.",
+    "file": "assets/Breedj_Remote_Work_Ready.pdf",
+    "thumbnail": "assets/images/cert_breedj_remote_work_ready.png"
+   }
+  },
+  {
+   "slug": "breedj-autonomous-talent",
+   "title": "Autonomous Talent Playbook",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0007-4271",
+    "result": "100% score",
+    "skills": [
+     "Self-management",
+     "Autonomous delivery"
+    ],
+    "description": "Working independently and delivering results for global employers.",
+    "file": "assets/Breedj_Autonomous_Talent_Playbook.pdf",
+    "thumbnail": "assets/images/cert_breedj_autonomous_talent.png"
+   }
+  },
+  {
+   "slug": "breedj-trust-portfolios",
+   "title": "From Static Resumes to Trust Portfolios",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0002-4271",
+    "result": "5/5 quizzes",
+    "skills": [
+     "Proof of work",
+     "Portfolio building"
+    ],
+    "description": "Showing skill through verifiable work rather than a static resume.",
+    "file": "assets/Breedj_Trust_Portfolios.pdf",
+    "thumbnail": "assets/images/cert_breedj_trust_portfolios.png"
+   }
+  },
+  {
+   "slug": "breedj-job-searching",
+   "title": "Job-Searching Strategy & Networking for Career Growth in Remote Work",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0006-4271",
+    "result": "5/5 quizzes",
+    "skills": [
+     "Networking",
+     "Job strategy"
+    ],
+    "description": "Finding remote roles, networking and understanding global pay.",
+    "file": "assets/Breedj_Job_Searching_Strategy.pdf",
+    "thumbnail": "assets/images/cert_breedj_job_searching_strategy.png"
+   }
+  },
+  {
+   "slug": "breedj-linkedin",
+   "title": "LinkedIn Optimization for the 2026 Human-First Algorithm",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0001-4271",
+    "result": "7/7 quizzes",
+    "skills": [
+     "Semantic SEO",
+     "Content strategy"
+    ],
+    "description": "Profile structure, semantic SEO and content strategy for LinkedIn.",
+    "file": "assets/Breedj_LinkedIn_Optimization.pdf",
+    "thumbnail": "assets/images/cert_breedj_linkedin_optimization.png"
+   }
+  },
+  {
+   "slug": "breedj-interview",
+   "title": "Mastering Interview Techniques for Remote Work",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0004-4271",
+    "result": "5/5 quizzes",
+    "skills": [
+     "Interviewing",
+     "Digital empathy"
+    ],
+    "description": "Interviewing and communicating clearly in remote hiring.",
+    "file": "assets/Breedj_Mastering_Interview_Techniques.pdf",
+    "thumbnail": "assets/images/cert_breedj_mastering_interview.png"
+   }
+  },
+  {
+   "slug": "breedj-motivation-message",
+   "title": "Writing a Compelling Motivation Message",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Breedj Academy",
+    "category": "Remote work & careers",
+    "issued": "2026-09-21",
+    "issuedLabel": "21 September 2026",
+    "credentialId": "C-0003-4271",
+    "result": "5/5 quizzes",
+    "skills": [
+     "Professional writing",
+     "Video pitching"
+    ],
+    "description": "Researching and writing direct, specific applications.",
+    "file": "assets/Breedj_Writing_Motivation_Message.pdf",
+    "thumbnail": "assets/images/cert_breedj_writing_motivation_message.png"
+   }
+  },
+  {
+   "slug": "jobberman-soft-skills",
+   "title": "Jobberman Soft Skills Training",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "Jobberman · Mastercard Foundation",
+    "category": "Professional skills",
+    "issued": "2025-11-27",
+    "issuedLabel": "27 November 2025",
+    "description": "Soft skills training delivered by Propel Training Partner in partnership with the Mastercard Foundation.",
+    "skills": [
+     "Communication",
+     "Leadership",
+     "Professionalism"
+    ],
+    "thumbnail": "assets/images/cert_jobberman.jpg",
+    "file": "assets/Jobberman_Soft_Skills.pdf"
+   }
+  },
+  {
+   "slug": "brightermonday-soft-skills",
+   "title": "Soft Skills for Career Success",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "provider": "BrighterMonday Kenya",
+    "category": "Professional skills",
+    "issued": "2025-11-10",
+    "issuedLabel": "10 November 2025",
+    "credentialId": "CERT-000000000595",
+    "description": "Video course by BrighterMonday Kenya and The African Talent Company.",
+    "skills": [
+     "Career development",
+     "Workplace readiness"
+    ],
+    "thumbnail": "assets/images/cert_brightermonday.jpg",
+    "file": "assets/Soft_Skills_BrighterMonday.pdf",
+    "verifyUrl": "https://www.brightermonday.co.ke/certificate/283a10e7-62f5-480e-ac70-6dfb9d60c77c"
+   }
+  }
+ ],
+ "skill": [
+  {
+   "slug": "frontend",
+   "title": "Frontend",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-display",
+    "level": "Advanced",
+    "technologies": [
+     "HTML5 & CSS3",
+     "JavaScript",
+     "TypeScript",
+     "React",
+     "Vue.js",
+     "Tailwind CSS"
+    ],
+    "summary": "Responsive, accessible interfaces."
+   }
+  },
+  {
+   "slug": "backend",
+   "title": "Backend",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-server",
+    "level": "Advanced",
+    "technologies": [
+     "Python",
+     "Flask",
+     "FastAPI",
+     "Django",
+     "Node.js",
+     "Express",
+     "PHP"
+    ],
+    "summary": "Services, validation and business logic."
+   }
+  },
+  {
+   "slug": "databases",
+   "title": "Databases",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-database",
+    "level": "Advanced",
+    "technologies": [
+     "PostgreSQL",
+     "MySQL",
+     "MongoDB",
+     "Firestore",
+     "Prisma",
+     "Drizzle"
+    ],
+    "summary": "Relational and document data models."
+   }
+  },
+  {
+   "slug": "full-stack",
+   "title": "Full-stack & mobile",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-layer-group",
+    "level": "Advanced",
+    "technologies": [
+     "MERN",
+     "Next.js",
+     "Flutter",
+     "Dart",
+     "Firebase"
+    ],
+    "summary": "Complete products from schema to screen."
+   }
+  },
+  {
+   "slug": "api",
+   "title": "API development",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-plug",
+    "level": "Advanced",
+    "technologies": [
+     "REST",
+     "Zod validation",
+     "Webhooks",
+     "M-Pesa Daraja",
+     "Stripe"
+    ],
+    "summary": "Contracts, callbacks and safe retries."
+   }
+  },
+  {
+   "slug": "pos",
+   "title": "POS & enterprise systems",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-cash-register",
+    "level": "Professional",
+    "technologies": [
+     "Flutter POS",
+     "Inventory",
+     "ESC/POS printing",
+     "Shift closeouts",
+     "Reconciliation"
+    ],
+    "summary": "Systems used in live hospitality operations."
+   }
+  },
+  {
+   "slug": "ai-ml",
+   "title": "AI & machine learning",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-brain",
+    "level": "Advanced",
+    "technologies": [
+     "Prompt engineering",
+     "Model evaluation",
+     "PyTorch",
+     "AI agents",
+     "Claude Code",
+     "Data annotation"
+    ],
+    "summary": "Applied ML, evaluation and AI-assisted engineering."
+   }
+  },
+  {
+   "slug": "automation",
+   "title": "Automation",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-gears",
+    "level": "Advanced",
+    "technologies": [
+     "n8n",
+     "Openclaw agents",
+     "GoHighLevel",
+     "CRM workflows"
+    ],
+    "summary": "Removing repeated manual work."
+   }
+  },
+  {
+   "slug": "architecture",
+   "title": "System architecture",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-sitemap",
+    "level": "Advanced",
+    "technologies": [
+     "Service design",
+     "RBAC",
+     "Audit trails",
+     "Offline & sync"
+    ],
+    "summary": "Boundaries, data flow and trade-offs."
+   }
+  },
+  {
+   "slug": "cloud",
+   "title": "Cloud",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-cloud",
+    "level": "Intermediate",
+    "technologies": [
+     "Firebase",
+     "Netlify",
+     "Render",
+     "Vercel"
+    ],
+    "summary": "Hosting and managed services."
+   }
+  },
+  {
+   "slug": "devops",
+   "title": "DevOps",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-code-branch",
+    "level": "Intermediate",
+    "technologies": [
+     "Git",
+     "Docker",
+     "GitHub Actions",
+     "CI/CD"
+    ],
+    "summary": "Repeatable builds, tests and releases."
+   }
+  },
+  {
+   "slug": "security",
+   "title": "Cybersecurity practice",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-shield-halved",
+    "level": "Intermediate",
+    "technologies": [
+     "Authentication",
+     "Input validation",
+     "Rate limiting",
+     "Security logging"
+    ],
+    "summary": "Defensive controls in the products above."
+   }
+  },
+  {
+   "slug": "support",
+   "title": "Technical support",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-headset",
+    "level": "Professional",
+    "technologies": [
+     "Root cause analysis",
+     "Log reconciliation",
+     "Device troubleshooting",
+     "SOPs"
+    ],
+    "summary": "Six years alongside live customer operations."
+   }
+  },
+  {
+   "slug": "project-management",
+   "title": "Project management",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-list-check",
+    "level": "Advanced",
+    "technologies": [
+     "Planning",
+     "Documentation",
+     "Jira",
+     "Stakeholder reporting"
+    ],
+    "summary": "Scoping, tracking and handing over work."
+   }
+  },
+  {
+   "slug": "communication",
+   "title": "Communication & marketing",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "icon": "fa-bullhorn",
+    "level": "Advanced",
+    "technologies": [
+     "Content strategy",
+     "SEO / SEM",
+     "Google Analytics",
+     "Google Ads",
+     "Social media",
+     "Canva & Adobe"
+    ],
+    "summary": "Clear writing, storytelling and audience insight."
+   }
+  }
+ ],
+ "learning": [
+  {
+   "slug": "cloudfactory-training",
+   "title": "Data Annotation & AI Quality Training Program",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "type": "Completed training",
+    "organization": "CloudFactory",
+    "program": "Data Annotation & AI Quality Training Program",
+    "period": "4 September 2026",
+    "status": "Completed",
+    "description": "Technical readiness and annotation quality training covering multimodal dataset accuracy and quality benchmarks.",
+    "skills": [
+     "Data annotation",
+     "Data labeling",
+     "Quality assurance"
+    ]
+   }
+  },
+  {
+   "slug": "uopeople-studies",
+   "title": "Computer Science / Software Engineering Studies",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "type": "Ongoing learning",
+    "organization": "University of the People",
+    "program": "Computer Science / Software Engineering Studies",
+    "period": "Current student",
+    "status": "In progress",
+    "description": "Continuing formal study alongside client work.",
+    "skills": [
+     "Computer science",
+     "Software engineering",
+     "Algorithms"
+    ]
+   }
+  },
+  {
+   "slug": "mastercard-associates",
+   "title": "Mastercard Foundation Associates Program",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "type": "Development programme",
+    "organization": "Mastercard Foundation",
+    "program": "Associates Program (12 months)",
+    "period": "June 2026 – Present",
+    "status": "In progress",
+    "description": "A competitive 12-month programme that places young African professionals in growth-stage organisations.",
+    "skills": [
+     "Software engineering",
+     "Professional development"
+    ]
+   }
+  }
+ ],
+ "guide": [
+  {
+   "slug": "cheers-hotel-pos",
+   "title": "Cheers Hotel Sales & Records POS",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "cheers-hotel-pos",
+    "summary": "How staff take orders, record payment and print receipts.",
+    "gettingStarted": [
+     "Open the app on the Windows till or a staff Android phone.",
+     "Sign in as staff or admin with the shift PIN.",
+     "Check that the sync indicator shows the device is online before the first order."
+    ],
+    "features": [
+     {
+      "title": "Orders",
+      "text": "Record an order at the till or at the table; every signed-in device sees it."
+     },
+     {
+      "title": "Payment status",
+      "text": "Mark each order paid or pending, by cash or M-Pesa."
+     },
+     {
+      "title": "Receipts",
+      "text": "Print to the network receipt printer from the order."
+     },
+     {
+      "title": "Admin area",
+      "text": "Menu management and analytics are limited to admins."
+     }
+    ],
+    "navigation": [
+     "Dashboard: daily summary, quick actions and live orders",
+     "New Order: category filters and favourites",
+     "Kitchen Display: what needs preparing",
+     "Transactions: past orders and payment status",
+     "Menu, Analytics, Expenses and Settings: administration"
+    ],
+    "examples": [
+     "Table order: New Order, choose items, set Pending, print the kitchen copy, then mark Paid when the guest settles.",
+     "Stock change: an admin opens Menu Management and marks a dish out of stock."
+    ],
+    "troubleshooting": [
+     {
+      "title": "Receipts print late",
+      "text": "Look for stuck jobs in the print queue. Clear them, restart the print service and print a test sale."
+     },
+     {
+      "title": "Orders do not appear on another device",
+      "text": "Check the sync indicator on both devices and their network connection."
+     },
+     {
+      "title": "Menu Management will not open",
+      "text": "It needs an admin sign-in."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Can I try it?",
+      "text": "No. It is a private client system, so it is shown through a walkthrough with sensitive details blurred."
+     },
+     {
+      "title": "Does it work on phones?",
+      "text": "Yes, on Android as well as the Windows till."
+     }
+    ],
+    "screenshots": [
+     {
+      "src": "assets/images/cheers-pos-login.webp",
+      "caption": "Sign-in with shift PIN"
+     },
+     {
+      "src": "assets/images/cheers-pos-dashboard.webp",
+      "caption": "Dashboard and live orders"
+     },
+     {
+      "src": "assets/images/cheers-pos-new-order.webp",
+      "caption": "New order"
+     },
+     {
+      "src": "assets/images/cheers-pos-menu-management.webp",
+      "caption": "Menu management"
+     },
+     {
+      "src": "assets/images/cheers-pos-analytics.webp",
+      "caption": "Sales analytics"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "arunga-bar-pos",
+   "title": "Arunga Bar POS & Inventory",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "arunga-bar-pos",
+    "summary": "How the register, stock and shift closeout work together.",
+    "gettingStarted": [
+     "Unlock the terminal with your PIN. Your role appears on the lock screen.",
+     "Open the POS register.",
+     "Check the low-stock flags before service."
+    ],
+    "features": [
+     {
+      "title": "Register",
+      "text": "Dine-in and delivery orders with cash, M-Pesa or card."
+     },
+     {
+      "title": "Inventory",
+      "text": "Stock falls as items sell, and low stock is flagged on the register."
+     },
+     {
+      "title": "Closeout",
+      "text": "Each day is sealed into an end-of-day ledger."
+     },
+     {
+      "title": "Audit trail",
+      "text": "Staff, roles and changes are recorded."
+     }
+    ],
+    "navigation": [
+     "POS Register",
+     "Inventory",
+     "Reservations",
+     "Delivery Queue",
+     "Expenses",
+     "Monthly Analytics",
+     "Menu Editor"
+    ],
+    "examples": [
+     "Delivery: choose Delivery on the register, add items, take payment, then follow it in the Delivery Queue.",
+     "Month end: open Monthly Analytics and export the CSV for accounting."
+    ],
+    "troubleshooting": [
+     {
+      "title": "An item shows low stock",
+      "text": "Compare the physical count, then update Inventory."
+     },
+     {
+      "title": "A sealed day needs correcting",
+      "text": "Sealed days are not edited. Record the correction on the current day."
+     },
+     {
+      "title": "A menu option is missing",
+      "text": "Your role may not include it. Ask the owner or an admin."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Is the code available?",
+      "text": "No. It is a private client system shown as a walkthrough."
+     },
+     {
+      "title": "What does the export contain?",
+      "text": "The sales ledger, as CSV for accounting."
+     }
+    ],
+    "screenshots": [
+     {
+      "src": "assets/images/arunga-bar-pos-terminal-lock.webp",
+      "caption": "PIN-locked terminal"
+     },
+     {
+      "src": "assets/images/arunga-bar-pos-register.webp",
+      "caption": "Register with low-stock flags"
+     },
+     {
+      "src": "assets/images/arunga-bar-pos-analytics.webp",
+      "caption": "Monthly analytics and sealed ledger"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ai4smes-africa",
+   "title": "AI4SMEs Africa",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "ai4smes-africa",
+    "summary": "Run the demo and try each business tool with your own sample data.",
+    "gettingStarted": [
+     "Clone the repository and run npm install.",
+     "Run npm run dev and open the address it prints.",
+     "Use sample data only: records are stored unencrypted in the browser."
+    ],
+    "features": [
+     {
+      "title": "Bookkeeping",
+      "text": "Create, print and track invoices, and export CSV. M-Pesa payment is simulated."
+     },
+     {
+      "title": "Sales",
+      "text": "Move leads through four stages and export CSV."
+     },
+     {
+      "title": "Marketing",
+      "text": "Draft from templates and keep a campaign list."
+     },
+     {
+      "title": "Jambo AI",
+      "text": "Answers a few set questions from saved records, in English. No AI model is connected yet."
+     },
+     {
+      "title": "WhatsApp simulator",
+      "text": "Shows example replies. It sends nothing."
+     }
+    ],
+    "navigation": [
+     "Each tool has its own page",
+     "Business Advisor summarises invoices and leads",
+     "Settings downloads all data as one file"
+    ],
+    "examples": [
+     "Create an invoice, mark it paid with the simulation, then read the Business Advisor summary.",
+     "Add a lead and move it through the stages."
+    ],
+    "troubleshooting": [
+     {
+      "title": "The app will not start",
+      "text": "Check your Node.js version. The project’s automated checks use Node.js 26."
+     },
+     {
+      "title": "My records are gone",
+      "text": "They live in one browser. Clearing site data removes them, so download a copy from Settings."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Is it a finished product?",
+      "text": "No. It is an early demo of what the team is building."
+     },
+     {
+      "title": "Does it contact my customers?",
+      "text": "No. The demo has no server and sends no messages."
+     }
+    ],
+    "screenshots": [
+     {
+      "src": "assets/images/ai4smes-africa-logo.webp",
+      "caption": "AI4SMEs Africa"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "wild-safari-tours",
+   "title": "Wild Safari Tours",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "wild-safari-tours",
+    "summary": "Run the tour website and staff portal on your own computer.",
+    "gettingStarted": [
+     "Install Node.js 22 or newer and Java 17 or newer.",
+     "Run npm install, then npm install --prefix functions and npm install --prefix admin.",
+     "Run npm run dev, then npm run seed in a second terminal.",
+     "Open http://127.0.0.1:5200."
+    ],
+    "features": [
+     {
+      "title": "Tour website",
+      "text": "Browse safari packages and send a booking."
+     },
+     {
+      "title": "Staff portal",
+      "text": "Manage the platform at /admin/ with a demo account."
+     },
+     {
+      "title": "Safe local data",
+      "text": "Emulators and a demo project keep live data untouched."
+     }
+    ],
+    "navigation": [
+     "Website: http://127.0.0.1:5200",
+     "Staff portal: http://127.0.0.1:5200/admin/",
+     "Emulator console: http://127.0.0.1:4200"
+    ],
+    "examples": [
+     "Send a booking on the website, then sign in to the staff portal to see it."
+    ],
+    "troubleshooting": [
+     {
+      "title": "The emulators do not start",
+      "text": "Check that Java 17 or newer is installed."
+     },
+     {
+      "title": "There are no tours",
+      "text": "Run npm run seed while npm run dev is still running."
+     },
+     {
+      "title": "Tests cannot start the emulators",
+      "text": "Stop npm run dev first."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Where are the demo accounts?",
+      "text": "In scripts/seed-data.js in the repository."
+     },
+     {
+      "title": "Does merging deploy the site?",
+      "text": "No. Deployment is a separate, documented step."
+     }
+    ],
+    "screenshots": [
+     {
+      "src": "assets/images/opt/safari-platform.webp",
+      "caption": "Safari tour company platform home page"
+     },
+     {
+      "src": "assets/images/wild-safari-tours-logo.webp",
+      "caption": "Wild Safari Tours logo"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "lmonde-cafe",
+   "title": "Lmonde Cafe",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "lmonde-cafe",
+    "summary": "Order as a customer and run the kitchen as staff.",
+    "gettingStarted": [
+     "Install Node.js 18 or newer.",
+     "Run npm install, then npm run dev.",
+     "Open http://localhost:3000."
+    ],
+    "features": [
+     {
+      "title": "Menu",
+      "text": "Browse by category, search, and filter by dietary tag."
+     },
+     {
+      "title": "Customise",
+      "text": "Choose options and extras; the price updates in KSh."
+     },
+     {
+      "title": "Checkout",
+      "text": "Choose delivery or pickup, a time and a payment method."
+     },
+     {
+      "title": "Reservations",
+      "text": "Request a table for a date, time and party size."
+     },
+     {
+      "title": "Kitchen display",
+      "text": "Staff move orders from New to Delivered."
+     }
+    ],
+    "navigation": [
+     "Customer app: http://localhost:3000",
+     "Staff portal: http://localhost:3000/admin"
+    ],
+    "examples": [
+     "Add a customised dish, enter the promo code LEMON10 and check out for pickup.",
+     "In the staff portal, accept an order, start cooking and mark it ready."
+    ],
+    "troubleshooting": [
+     {
+      "title": "The app will not start",
+      "text": "Check that Node.js is version 18 or newer and run npm install again."
+     },
+     {
+      "title": "A dish cannot be ordered",
+      "text": "Its availability may be switched off in Menu Management."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Are the dashboard figures real?",
+      "text": "No. The figures in the repository are sample data."
+     },
+     {
+      "title": "Is there a hosted version?",
+      "text": "Not linked here. The repository includes everything needed to run it."
+     }
+    ],
+    "screenshots": [
+     {
+      "src": "assets/images/opt/lmonde-cafe-1.webp",
+      "caption": "Lmonde Cafe home page"
+     },
+     {
+      "src": "assets/images/opt/lmonde-cafe-2.webp",
+      "caption": "About Lmonde Cafe"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "marketplace",
+   "title": "Marketplace (ApseShopping)",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "marketplace",
+    "summary": "Shop, save items and explore vendor listings in the live demo.",
+    "gettingStarted": [
+     "Open the live demo.",
+     "Browse the retail, wholesale or services pages.",
+     "Create a demo account to reach the protected pages. Do not reuse a real password."
+    ],
+    "features": [
+     {
+      "title": "Listings",
+      "text": "Products from several vendors."
+     },
+     {
+      "title": "Cart and wishlist",
+      "text": "Keep items for now or for later."
+     },
+     {
+      "title": "Protected routes",
+      "text": "Some pages, including the admin panel, need sign-in."
+     }
+    ],
+    "navigation": [
+     "Retail",
+     "Wholesale",
+     "Services",
+     "Cart",
+     "Wishlist"
+    ],
+    "examples": [
+     "Add one retail item to the cart and one wholesale item to the wishlist."
+    ],
+    "troubleshooting": [
+     {
+      "title": "A page returns me to sign-in",
+      "text": "That route is protected. Sign in first."
+     },
+     {
+      "title": "Run it locally",
+      "text": "Use npm install, then npm run dev."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Will I be charged?",
+      "text": "It is a demonstration shop. Do not enter real payment details."
+     }
+    ],
+    "screenshots": []
+   }
+  },
+  {
+   "slug": "growai",
+   "title": "GrowAI",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "growai",
+    "summary": "Set up the creator tools and generate your first caption.",
+    "gettingStarted": [
+     "Run npm install and copy .env.example to .env.",
+     "Add your own database, Google sign-in, OpenAI and Stripe test keys.",
+     "Run npx prisma db push, then npm run dev.",
+     "Open http://localhost:3000 and sign in with Google."
+    ],
+    "features": [
+     {
+      "title": "Captions",
+      "text": "A hook, caption and hashtags for a niche, tone and platform."
+     },
+     {
+      "title": "Ideas",
+      "text": "Ten content ideas at a time."
+     },
+     {
+      "title": "Growth plan",
+      "text": "Milestones, content mix and weekly actions."
+     },
+     {
+      "title": "Scheduler",
+      "text": "Plan posts for six social platforms."
+     },
+     {
+      "title": "Bio page",
+      "text": "A public page at /u/username."
+     }
+    ],
+    "navigation": [
+     "Dashboard: all seven tools",
+     "Pricing: plans and checkout",
+     "/u/username: public bio page"
+    ],
+    "examples": [
+     "Generate ideas, turn one into a caption, then place it in the scheduler."
+    ],
+    "troubleshooting": [
+     {
+      "title": "Sign-in fails",
+      "text": "Check the Google client values and NEXTAUTH_URL."
+     },
+     {
+      "title": "Generation fails",
+      "text": "Check that OPENAI_API_KEY is set and has credit."
+     },
+     {
+      "title": "A daily limit appears",
+      "text": "The free plan limits generations each day."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Is there a mobile app?",
+      "text": "Yes, a Flutter app in the growai_app folder."
+     },
+     {
+      "title": "Are keys included?",
+      "text": "No. Use your own, and never commit them."
+     }
+    ],
+    "screenshots": []
+   }
+  },
+  {
+   "slug": "securepay-fintech",
+   "title": "SecurePay Fintech",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "securepay-fintech",
+    "summary": "Explore the wallet, bills and business tools safely.",
+    "gettingStarted": [
+     "Open the live demo and use demonstration details only.",
+     "For mobile, open the mobile_app folder, then run flutter pub get and flutter run."
+    ],
+    "features": [
+     {
+      "title": "Wallet",
+      "text": "Balances in KES, USD, EUR and GBP."
+     },
+     {
+      "title": "Bills",
+      "text": "Electricity tokens, home fibre, paybill and airtime."
+     },
+     {
+      "title": "Business suite",
+      "text": "Invoices, payroll and accounting export."
+     },
+     {
+      "title": "Developer portal",
+      "text": "API keys and a request sandbox."
+     }
+    ],
+    "navigation": [
+     "Dashboard",
+     "Send Money",
+     "Bills",
+     "Cards",
+     "AI Advisor",
+     "Business",
+     "Security",
+     "Developer API"
+    ],
+    "examples": [
+     "Create an invoice in Business, then export it for accounting."
+    ],
+    "troubleshooting": [
+     {
+      "title": "A payment stays pending",
+      "text": "An M-Pesa request counts as paid only after Safaricom’s callback confirms it."
+     },
+     {
+      "title": "The mobile app does not build",
+      "text": "Run flutter doctor and fix anything it reports."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Can I use it for real money?",
+      "text": "No. Treat it as a demonstration and do not enter real financial details."
+     }
+    ],
+    "screenshots": []
+   }
+  },
+  {
+   "slug": "mobile-learning-app",
+   "title": "Mobile Learning App",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "mobile-learning-app",
+    "summary": "Install the Flutter app and move through a course.",
+    "gettingStarted": [
+     "Install Flutter 3 or newer and run flutter doctor.",
+     "Run flutter pub get.",
+     "Run flutter run on a device or emulator."
+    ],
+    "features": [
+     {
+      "title": "My Courses",
+      "text": "In-progress, saved and completed courses with progress."
+     },
+     {
+      "title": "Profile",
+      "text": "Personal details, statistics and settings."
+     },
+     {
+      "title": "Badges and certificates",
+      "text": "Achievements earned while learning."
+     }
+    ],
+    "navigation": [
+     "Splash and onboarding",
+     "Login",
+     "Dashboard",
+     "My Courses",
+     "Profile"
+    ],
+    "examples": [
+     "Sign in with sample details, open My Courses and resume a course."
+    ],
+    "troubleshooting": [
+     {
+      "title": "The build fails",
+      "text": "Run flutter clean, then flutter pub get."
+     },
+     {
+      "title": "No device is found",
+      "text": "Start an emulator or connect a phone with debugging enabled."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Is the login real?",
+      "text": "No. It is a mock login used to demonstrate the flow."
+     },
+     {
+      "title": "Who built it?",
+      "text": "Excelerate Team 4, including Antony."
+     }
+    ],
+    "screenshots": []
+   }
+  },
+  {
+   "slug": "swipe-next-door",
+   "title": "Swipe Next Door",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "swipe-next-door",
+    "summary": "Set up the app, backend and ranking service for development.",
+    "gettingStarted": [
+     "Install Flutter 3.22, Node.js 20, Python 3.11, Docker, Firebase CLI and Melos.",
+     "Run melos bootstrap, then install the functions and ml-service packages.",
+     "Create your own Firebase project and run flutterfire configure.",
+     "Start firebase emulators:start, docker-compose up, then flutter run."
+    ],
+    "features": [
+     {
+      "title": "Resident check",
+      "text": "A housing key card is verified before anyone can join."
+     },
+     {
+      "title": "Matching",
+      "text": "Daily swipes, matches and chat."
+     },
+     {
+      "title": "Reporting",
+      "text": "Residents can report a user, and admins moderate from a web dashboard."
+     }
+    ],
+    "navigation": [
+     "mobile: resident app",
+     "admin: moderation dashboard",
+     "functions: backend",
+     "ml-service: ranking API"
+    ],
+    "examples": [
+     "Run the emulators, sign in with a test phone number and swipe through seeded profiles."
+    ],
+    "troubleshooting": [
+     {
+      "title": "The feed is empty",
+      "text": "Check that docker-compose is running the ranking service."
+     },
+     {
+      "title": "Sign-in fails",
+      "text": "Enable Phone authentication in your Firebase project."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Can anyone join?",
+      "text": "No. It is designed only for verified Qwetu and Qejani residents."
+     }
+    ],
+    "screenshots": []
+   }
+  },
+  {
+   "slug": "portfolio-platform",
+   "title": "Portfolio Platform",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "project": "portfolio-platform",
+    "summary": "Find what you need on this site, and get help from Ynot.",
+    "gettingStarted": [
+     "Start with the featured projects on the home page.",
+     "Use the category filters on the Projects page.",
+     "Open the chat button to ask Ynot a question in English, Kiswahili, French or Spanish."
+    ],
+    "features": [
+     {
+      "title": "Project catalogue",
+      "text": "Search, filter, galleries, guides and walkthroughs."
+     },
+     {
+      "title": "Certification library",
+      "text": "Preview, open or verify each certificate."
+     },
+     {
+      "title": "Ynot assistant",
+      "text": "Answers from the published portfolio and says when it does not know."
+     },
+     {
+      "title": "Contact form",
+      "text": "Every message is stored and gets a reference number."
+     }
+    ],
+    "navigation": [
+     "About: experience, education and skills",
+     "Certifications: the credential library",
+     "Projects: catalogue, walkthroughs and guides",
+     "Expertise: communications and support",
+     "Contact: message, email or WhatsApp"
+    ],
+    "examples": [
+     "Hiring for a POS role? Filter projects by POS, then open the Cheers Hotel walkthrough.",
+     "Ask Ynot “Which projects use Flutter?”"
+    ],
+    "troubleshooting": [
+     {
+      "title": "The contact form reports a problem",
+      "text": "Your text stays in the form. Try again, or use WhatsApp or email."
+     },
+     {
+      "title": "Voice input is missing",
+      "text": "Your browser does not support speech recognition. Typing works everywhere."
+     }
+    ],
+    "faq": [
+     {
+      "title": "Does Ynot store my chat?",
+      "text": "No. The conversation stays in your browser tab and is cleared when you close it."
+     },
+     {
+      "title": "Can I switch off motion?",
+      "text": "Yes. The site follows your device’s reduced motion setting, and the slideshow has a pause button."
+     }
+    ],
+    "screenshots": [
+     {
+      "src": "assets/images/opt/portfolio-1.webp",
+      "caption": "Earlier version: home"
+     },
+     {
+      "src": "assets/images/opt/portfolio-2.webp",
+      "caption": "Earlier version: about"
+     },
+     {
+      "src": "assets/images/opt/portfolio-3.webp",
+      "caption": "Earlier version: projects"
+     },
+     {
+      "src": "assets/images/opt/portfolio-4.webp",
+      "caption": "Earlier version: contact"
+     }
+    ]
+   }
+  }
+ ],
+ "seo": [
+  {
+   "slug": "index",
+   "title": "index",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Antony Arunga | Full-Stack Software Engineer & AI Software Engineer",
+    "description": "Antony Arunga is a full-stack and AI software engineer in Nairobi, Kenya, with 3+ years of professional experience and the founder of ArungaStudio."
+   }
+  },
+  {
+   "slug": "about",
+   "title": "about",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "About Antony Arunga | Experience, Education & Skills",
+    "description": "Professional experience, education, continuous learning and technical skills of Antony Arunga, full-stack and AI software engineer."
+   }
+  },
+  {
+   "slug": "projects",
+   "title": "projects",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Projects | Antony Arunga",
+    "description": "Web, mobile, AI, POS and SaaS projects by Antony Arunga, with galleries, user guides, live demos and private walkthroughs."
+   }
+  },
+  {
+   "slug": "certifications",
+   "title": "certifications",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Certifications | Antony Arunga",
+    "description": "Certificates earned by Antony Arunga in AI, digital marketing, digital strategy, remote work and professional skills."
+   }
+  },
+  {
+   "slug": "guides",
+   "title": "guides",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Project User Guides | Antony Arunga",
+    "description": "Getting started, features, navigation, examples and troubleshooting for projects built by Antony Arunga."
+   }
+  },
+  {
+   "slug": "contact",
+   "title": "contact",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Contact Antony Arunga | Hire a Full-Stack & AI Engineer",
+    "description": "Contact Antony Arunga about software engineering roles, client projects, collaboration or support."
+   }
+  },
+  {
+   "slug": "communications",
+   "title": "communications",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Communications & Digital Strategy | Antony Arunga",
+    "description": "Brand storytelling, campaign evidence, audience insights and communication samples by Antony Arunga."
+   }
+  },
+  {
+   "slug": "support",
+   "title": "support",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Software Support & Systems | Antony Arunga",
+    "description": "Technical support, billing, M-Pesa reconciliation and root cause analysis by Antony Arunga."
+   }
+  },
+  {
+   "slug": "walkthroughs",
+   "title": "walkthroughs",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Project Walkthroughs | Antony Arunga",
+    "description": "Private and commercial project walkthroughs: POS systems, network tools, real estate and community platforms."
+   }
+  },
+  {
+   "slug": "walkthrough",
+   "title": "walkthrough",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "pageTitle": "Project Walkthrough | Antony Arunga",
+    "description": "Architecture, features, decisions and lessons from a private or commercial project by Antony Arunga."
+   }
+  }
+ ],
+ "setting": [
+  {
+   "slug": "slideshow",
+   "title": "Featured slideshow",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "autoplay": true,
+    "intervalSeconds": 7,
+    "maxSlides": 8,
+    "shuffle": "daily"
+   }
+  },
+  {
+   "slug": "ynot",
+   "title": "Ynot assistant",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "avatar": ""
+   }
+  }
+ ],
+ "experience": [
+  {
+   "slug": "arungastudio",
+   "title": "Founder & Lead Software Engineer, arungastudio",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "organization": "arungastudio",
+    "role": "Founder & Lead Software Engineer",
+    "employmentType": "Studio / Self-Employed",
+    "location": "Nairobi, Kenya · Remote",
+    "startDate": null,
+    "endDate": null,
+    "current": true,
+    "duration": "Active Studio",
+    "periodLabel": "Active Studio",
+    "description": "Transforming complex problems into clean, digital experiences | Kenya",
+    "achievements": [
+     "Leading end-to-end custom web, mobile, and AI software engineering projects for clients.",
+     "Specializing in full-stack architecture, automated AI workflows, CRM integrations, and interactive digital solutions.",
+     "Creator and maintainer of the Ynot AI assistant engine and ArungaStudio commercial web products."
+    ],
+    "technologies": [
+     "Full-Stack Architecture",
+     "AI Workflows",
+     "MERN & Python",
+     "Flutter"
+    ],
+    "verificationStatus": "verified_active_studio",
+    "displayOrder": 1,
+    "logo": "assets/images/arungastudio-logo.png",
+    "websiteUrl": "https://arunga-studio.web.app/",
+    "contactEmail": "arungacreative@gmail.com"
+   }
+  },
+  {
+   "slug": "freelancer-com",
+   "title": "AI Engineer | Full Stack Web App Developer, Freelancer.com",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "organization": "Freelancer.com",
+    "role": "AI Engineer | Full Stack Web App Developer",
+    "employmentType": "Freelance",
+    "location": "Nairobi County, Kenya · Remote (Global Clients)",
+    "startDate": "December 2025",
+    "endDate": null,
+    "current": true,
+    "duration": "Ongoing",
+    "periodLabel": "December 2025 – Present",
+    "description": "Delivering end-to-end full-stack web applications, AI quality benchmarking, and specialized dataset collections for international clients with a 100% project acceptance rate.",
+    "achievements": [
+     "Architecting fast, responsive, and secure custom web apps using PHP, Python (Flask/Django), JavaScript, HTML5/CSS3, and SQL/NoSQL databases.",
+     "Executing high-quality image & multimodal data collection, prompt adherence evaluations, and AI model quality benchmarks.",
+     "Integrating third-party REST APIs, payment gateways, automated workflows, and high-performance SEO architectures.",
+     "Awarded platform milestones including Verified Identity and the Nine-to-Fiver badge for successful bidding and timely client delivery."
+    ],
+    "technologies": [
+     "Full Stack Development",
+     "Python (Flask / Django)",
+     "PHP & MySQL",
+     "AI Quality Assessment",
+     "SEO & API Integration"
+    ],
+    "badges": [
+     "Verified Identity",
+     "Nine-to-Fiver Award",
+     "$15.00 USD/hr · 100% Accept Rate"
+    ],
+    "verificationStatus": "verified_platform_profile",
+    "displayOrder": 2
+   }
+  },
+  {
+   "slug": "cloudfactory-data-specialist",
+   "title": "Data Specialist, CloudFactory",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "CloudFactory",
+    "role": "Data Specialist",
+    "employmentType": "Contract",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "September 2026",
+    "endDate": null,
+    "current": true,
+    "duration": "Ongoing",
+    "periodLabel": "September 2026 – Present",
+    "description": "Working as an Independent Contractor Data Specialist on CloudFactory's data annotation and labeling programs, supporting AI/ML training pipelines for global clients.",
+    "achievements": [
+     "Maintain strict speed and accuracy benchmarks against CloudFactory's SLA and Fulfillment/Throughput/Accuracy standards across assigned workstreams",
+     "Deliver consistent, high-quality output under reserved shift schedules while accurately tracking time and task activity",
+     "Uphold data confidentiality and handling standards for client information as outlined in CloudFactory's Policy Documents",
+     "Collaborate with the Talent Operations team and attend project engagement sessions to stay aligned on evolving project requirements",
+     "Apply an engineering mindset — pattern recognition, attention to edge cases, and process discipline — to improve annotation accuracy and throughput"
+    ],
+    "technologies": [
+     "Data Annotation",
+     "Data Labeling",
+     "Data Quality Assurance",
+     "Attention to Detail",
+     "Machine Learning",
+     "Teamwork"
+    ],
+    "verificationStatus": "linkedin_matched",
+    "displayOrder": 2.4
+   }
+  },
+  {
+   "slug": "mastercard-foundation-associates",
+   "title": "Software Engineer, Mastercard Foundation",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "Mastercard Foundation",
+    "role": "Software Engineer",
+    "employmentType": "Internship",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "June 2026",
+    "endDate": null,
+    "current": true,
+    "duration": "Ongoing",
+    "periodLabel": "June 2026 – Present",
+    "description": "Selected for the competitive 12-month Mastercard Foundation Associates Program, which places high-potential young African professionals in growth-stage organizations.",
+    "achievements": [
+     "Selected through the competitive Mastercard Foundation Associates Program (12 months).",
+     "Working remotely as a Software Engineer in a growth-stage organization placement, focused on engineering and web engineering."
+    ],
+    "technologies": [
+     "Software Engineering",
+     "Web Engineering"
+    ],
+    "verificationStatus": "linkedin_matched",
+    "displayOrder": 2.5
+   }
+  },
+  {
+   "slug": "open-university-kenya",
+   "title": "Student Recruiter, The Open University of Kenya (OUK)",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "The Open University of Kenya (OUK)",
+    "role": "Student Recruiter",
+    "employmentType": "Contract",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "April 2026",
+    "endDate": null,
+    "current": true,
+    "duration": "Ongoing",
+    "periodLabel": "April 2026 – Present",
+    "description": "Appointed by the Office of the Deputy Vice Chancellor, Academic Affairs to recruit and guide prospective students into OUK programs.",
+    "achievements": [
+     "Officially appointed by the Office of the Deputy Vice Chancellor, Academic Affairs.",
+     "Helping Kenyans access quality higher education regardless of location.",
+     "Recruiting and guiding prospective students into OUK programs and degree pathways."
+    ],
+    "technologies": [
+     "Communication",
+     "Higher Education",
+     "Student Advisory"
+    ],
+    "verificationStatus": "verified_appointment",
+    "displayOrder": 3
+   }
+  },
+  {
+   "slug": "flyrank-ai",
+   "title": "Machine Learning Engineering Intern, FlyRank AI",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "organization": "FlyRank AI",
+    "role": "Machine Learning Engineering Intern",
+    "employmentType": "Internship",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "June 2026",
+    "endDate": "August 2026",
+    "current": false,
+    "duration": "3 months",
+    "periodLabel": "June 2026 – August 2026",
+    "description": "Completed a 3-month Machine Learning Engineering Internship at FlyRank AI focused on applied ML, AI chatbot advancement, and AI search optimization.",
+    "achievements": [
+     "Contributed to AI chatbot advancement, conversational response pipelines, and applied machine learning workflows.",
+     "Developed and benchmarked applied machine learning models and intelligent ranking algorithms.",
+     "Implemented AI-driven search optimization pipelines for improved relevance and indexing speed."
+    ],
+    "technologies": [
+     "Machine Learning",
+     "Python",
+     "Chatbot Advancement",
+     "AI Search Optimization",
+     "Applied ML"
+    ],
+    "verificationStatus": "owner_corrected_dates",
+    "displayOrder": 4
+   }
+  },
+  {
+   "slug": "imerit-scholars",
+   "title": "AI Software Engineer, iMerit Scholars",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "iMerit Scholars",
+    "role": "AI Software Engineer",
+    "employmentType": "Freelance",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "March 2026",
+    "endDate": "June 2026",
+    "current": false,
+    "duration": "4 months",
+    "periodLabel": "March 2026 – June 2026",
+    "description": "Served as an AI Image & Video Quality Evaluator, reviewing generative model outputs based on prompt adherence, visual quality, and overall output fidelity.",
+    "achievements": [
+     "Evaluated AI-generated image and video pairs for prompt adherence and visual fidelity.",
+     "Conducted prompt engineering, model alignment evaluations, and systematic data analysis.",
+     "Performed structured benchmark reviews to assist frontier AI lab training pipelines."
+    ],
+    "technologies": [
+     "Artificial Intelligence (AI)",
+     "Prompt Engineering",
+     "Quality Evaluation"
+    ],
+    "verificationStatus": "owner_corrected_dates_title_pending_linkedin_cross_check",
+    "displayOrder": 5
+   }
+  },
+  {
+   "slug": "crowdgen",
+   "title": "Artificial Intelligence Engineer, CrowdGen",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "CrowdGen",
+    "role": "Artificial Intelligence Engineer",
+    "employmentType": "Freelance",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "January 2026",
+    "endDate": "April 2026",
+    "current": false,
+    "duration": "4 months",
+    "periodLabel": "January 2026 – April 2026",
+    "description": "Contributed to AI dataset preparation, audio transcription, multilingual NLP data validation, and model fine-tuning tasks.",
+    "achievements": [
+     "Performed high-accuracy audio transcription and speech data annotation for speech recognition models.",
+     "Validated multilingual NLP datasets and training samples for natural language understanding.",
+     "Conducted linguistic analysis and data quality verification for AI localization projects."
+    ],
+    "technologies": [
+     "Artificial Intelligence (AI)",
+     "Audio Transcription",
+     "NLP Data Validation"
+    ],
+    "verificationStatus": "owner_corrected_dates",
+    "displayOrder": 6
+   }
+  },
+  {
+   "slug": "excelerate-slu",
+   "title": "Digital Strategy Associate — Star Performer, Excelerate · Saint Louis University",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "organization": "Excelerate · Saint Louis University",
+    "role": "Digital Strategy Associate — Star Performer",
+    "employmentType": "Internship",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "December 2025",
+    "endDate": "June 2026",
+    "current": false,
+    "duration": "7 months",
+    "periodLabel": "December 2025 – June 2026",
+    "description": "Completed the Digital Strategy Associate Remote Internship with a 92% score and Star Performer recognition.",
+    "achievements": [
+     "Collaborated across cross-functional teams to plan and execute digital initiatives.",
+     "Prepared structured reports, presentations, and data-driven insights (92% overall score).",
+     "Built Badges, Certificates & Edit Profile screens for the team Flutter application.",
+     "Awarded Star Performer recognition for outstanding achievement.",
+     "Delivered live project showcase: excelerate-digital-experience.netlify.app"
+    ],
+    "technologies": [
+     "Digital Strategy",
+     "Flutter",
+     "Star Performer",
+     "92% Score"
+    ],
+    "projectUrl": "https://excelerate-digital-experience.netlify.app/",
+    "verificationStatus": "verified_certificate_and_owner_dates",
+    "displayOrder": 7
+   }
+  },
+  {
+   "slug": "nobel-learning-pbc",
+   "title": "Web Developer Intern, Nobel Learning PBC",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "Nobel Learning PBC",
+    "role": "Web Developer Intern",
+    "employmentType": "Internship",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "December 2025",
+    "endDate": "June 2026",
+    "current": false,
+    "duration": "7 months",
+    "periodLabel": "December 2025 – June 2026",
+    "description": "Contributed to frontend and backend web engineering initiatives with cross-device compatibility focus.",
+    "achievements": [
+     "Led frontend development and cross-device compatibility improvements.",
+     "Built and maintained frontend components using JavaScript, React, HTML5, and CSS3.",
+     "Supported backend development using PHP, Python, and MySQL."
+    ],
+    "technologies": [
+     "React",
+     "JavaScript",
+     "PHP & MySQL",
+     "Python"
+    ],
+    "verificationStatus": "owner_corrected_dates_relationship_flagged",
+    "displayOrder": 8
+   }
+  },
+  {
+   "slug": "arunga-bar-pos",
+   "title": "Software Engineer — POS Systems, Arunga Bar",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "Arunga Bar",
+    "role": "Software Engineer — POS Systems",
+    "employmentType": "Freelance",
+    "location": "Nairobi County, Kenya · Remote",
+    "startDate": "January 2020",
+    "endDate": "January 2026",
+    "current": false,
+    "duration": "6 yrs 1 mo",
+    "periodLabel": "January 2020 – January 2026",
+    "description": "Designed, built, and maintained the cross-platform Arunga Bar POS System remotely, supporting point-of-sale billing, inventory tracking, and order/reservation workflows for hospitality operations.",
+    "achievements": [
+     "Engineered multi-platform client workflows using Flutter and Firebase for real-time sales, stock updates, and state synchronization.",
+     "Automated shift closeouts, item cataloging, and receipt/record tracking to reduce manual reconciliation errors.",
+     "Iterated on UI reliability, edge-case handling, and operational flows based on on-site staff feedback."
+    ],
+    "technologies": [
+     "Point of Sale (POS) Systems",
+     "Flutter",
+     "Firebase"
+    ],
+    "verificationStatus": "linkedin_matched",
+    "displayOrder": 9
+   }
+  },
+  {
+   "slug": "cheers-hotel",
+   "title": "Customer Service & Sales / POS Developer, Cheers Hotel",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "organization": "Cheers Hotel",
+    "role": "Customer Service & Sales / POS Developer",
+    "employmentType": "Part-time",
+    "location": "Nairobi County, Kenya · On-site",
+    "startDate": "January 2020",
+    "endDate": "January 2026",
+    "current": false,
+    "duration": "6 yrs 1 mo",
+    "periodLabel": "January 2020 – January 2026",
+    "description": "Delivered high-touch customer service and daily front-line operations (about 200 customers a day), building strong guest relationships and ensuring smooth service delivery.",
+    "achievements": [
+     "Managed guest inquiries, bookings, and issue resolution promptly to maintain high customer satisfaction and repeat visits.",
+     "Supported daily sales, order tracking, and accurate record-keeping during peak operating hours.",
+     "Collaborated closely with team members across departments to streamline workflows and keep service running reliably.",
+     "Designed and built a custom Cheers Hotel Sales & Records POS system (Windows & Android) with LAN receipt printing to modernize daily sales tracking and operations.",
+     "Diagnosed and fixed a receipt-printing delay in live operation (stuck print-queue backlog), then documented the symptoms, fix, and a routine check."
+    ],
+    "technologies": [
+     "Problem Solving",
+     "Point of Sale (POS) Systems",
+     "Customer Support",
+     "Flutter"
+    ],
+    "verificationStatus": "linkedin_matched",
+    "displayOrder": 10
+   }
+  }
+ ],
+ "education": [
+  {
+   "slug": "uopeople",
+   "title": "University of the People",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "institution": "University of the People",
+    "program": "Computer Science / Software Engineering Studies",
+    "status": "Currently Enrolled (In Progress)",
+    "period": "Current Student",
+    "location": "Online · Global",
+    "icon": "fa-university",
+    "color": "blue",
+    "skills": [
+     "Computer Science",
+     "Software Engineering",
+     "Algorithms"
+    ],
+    "verificationStatus": "enrolled_in_progress"
+   }
+  },
+  {
+   "slug": "moringa-school",
+   "title": "Moringa School",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "institution": "Moringa School",
+    "program": "Artificial Intelligence Program (AI Software Engineer)",
+    "status": "Completed · Certificate & Certificate of Merit",
+    "period": "December 1, 2025 – December 18, 2025",
+    "location": "Nairobi, Kenya",
+    "icon": "fa-graduation-cap",
+    "color": "orange",
+    "skills": [
+     "Artificial Intelligence",
+     "Machine Learning",
+     "Prompt Engineering"
+    ]
+   }
+  },
+  {
+   "slug": "ist-kenya",
+   "title": "Institute Of Software Technologies",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "institution": "Institute Of Software Technologies",
+    "program": "Computer Software Technology / Technician",
+    "status": "Completed / Coursework",
+    "period": "2025 – 2026",
+    "location": "Nairobi, Kenya",
+    "icon": "fa-laptop-code",
+    "color": "red",
+    "skills": [
+     "PHP",
+     "HTML5",
+     "SQL",
+     "Web Systems"
+    ]
+   }
+  }
+ ]
+}
