@@ -266,9 +266,9 @@ and `ADMIN_SESSION_SECRET`. **There is no default admin password: sign-in stays 
 Migrations run when the app starts and only add tables and columns. By hand, from `backend/`:
 
 ```bash
-python migrations.py up
+python migrations.py upgrade
 python migrations.py            # show what has been applied
-python migrations.py down       # undo the latest one, including the data in its tables
+python migrations.py downgrade       # undo the latest one, including the data in its tables
 ```
 
 ## 🚀 Deployment
