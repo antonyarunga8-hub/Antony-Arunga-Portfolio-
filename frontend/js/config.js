@@ -22,6 +22,9 @@
             CHECKOUT: 'https://arunga-studio.web.app/checkout',
             PATHWAYS: 'https://arunga-studio.web.app/pathways',
             RESOURCES: 'https://arunga-studio.web.app/resources',
+            // The community page issues the current Discord invitation, so none is stored here.
+            COMMUNITY: 'https://arunga-studio.web.app/community',
+            YOUTUBE: 'https://www.youtube.com/@arungastudio',
             CONTACT: 'https://arunga-studio.web.app/contact'
         },
         SOCIAL: {

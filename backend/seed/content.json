@@ -554,7 +554,7 @@
      "Firebase",
      "M-Pesa Daraja"
     ],
-    "icon": "fa-shield-halved",
+    "icon": "fa-shield-alt",
     "gallery": [],
     "guide": "securepay-fintech",
     "links": [
@@ -586,7 +586,7 @@
      "Dart",
      "Provider"
     ],
-    "icon": "fa-mobile-screen",
+    "icon": "fa-mobile-alt",
     "gallery": [],
     "guide": "mobile-learning-app",
     "links": [
@@ -644,7 +644,7 @@
      "JavaScript",
      "Netlify"
     ],
-    "icon": "fa-wheat-awn",
+    "icon": "fa-seedling",
     "gallery": [],
     "links": [
      {
@@ -747,7 +747,8 @@
      "Digital marketing"
     ],
     "thumbnail": "assets/images/opt/cert_uniathena.webp",
-    "file": "assets/UniAthena_Basics_of_Digital_Marketing.pdf"
+    "file": "assets/UniAthena_Basics_of_Digital_Marketing.pdf",
+    "sourceUrl": "https://docs.uniathena.com/prod/user_251929699/certificate/251929699_628_1798332428_certificate.pdf"
    }
   },
   {
@@ -1010,7 +1011,7 @@
    "featured": false,
    "pinned": false,
    "data": {
-    "icon": "fa-display",
+    "icon": "fa-desktop",
     "level": "Advanced",
     "technologies": [
      "HTML5 & CSS3",
@@ -1209,7 +1210,7 @@
    "featured": false,
    "pinned": false,
    "data": {
-    "icon": "fa-shield-halved",
+    "icon": "fa-shield-alt",
     "level": "Intermediate",
     "technologies": [
      "Authentication",
@@ -2269,7 +2270,7 @@
     ],
     "verificationStatus": "verified_active_studio",
     "displayOrder": 1,
-    "logo": "assets/images/arungastudio-logo.png",
+    "logo": "assets/images/opt/logo-96.webp",
     "websiteUrl": "https://arunga-studio.web.app/",
     "contactEmail": "arungacreative@gmail.com"
    }

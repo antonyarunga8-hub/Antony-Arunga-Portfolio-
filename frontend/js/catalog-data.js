@@ -139,14 +139,14 @@
             slug: 'securepay-fintech', title: 'SecurePay Fintech', featured: false, pinned: false,
             category: 'Fintech', filters: ['web', 'mobile', 'saas'], status: 'Completed',
             summary: 'Money management for individuals and small businesses: multi-currency wallet, bill payments, invoicing, payroll and a developer API portal.',
-            technologies: ['Flutter', 'Node.js functions', 'Firebase', 'M-Pesa Daraja'], icon: 'fa-shield-halved', gallery: [],
+            technologies: ['Flutter', 'Node.js functions', 'Firebase', 'M-Pesa Daraja'], icon: 'fa-shield-alt', gallery: [],
             guide: 'securepay-fintech', links: [{ label: 'Live demo', url: 'https://secure-pay-woad.vercel.app' }, code('securepay-fintech')]
         },
         {
             slug: 'mobile-learning-app', title: 'Mobile Learning App', featured: false, pinned: false,
             category: 'Education', filters: ['mobile'], status: 'Completed',
             summary: 'Course discovery, enrolment, progress tracking and achievements in Flutter. Built with Excelerate Team 4; Antony built the badges, certificates and edit-profile screens.',
-            technologies: ['Flutter', 'Dart', 'Provider'], icon: 'fa-mobile-screen', gallery: [],
+            technologies: ['Flutter', 'Dart', 'Provider'], icon: 'fa-mobile-alt', gallery: [],
             guide: 'mobile-learning-app', links: [code('mobile-learning-app')]
         },
         {
@@ -159,7 +159,7 @@
             slug: 'kolman-grains', title: 'Kolman Grains', featured: false, pinned: false,
             category: 'Corporate website', filters: ['web'], status: 'Client website',
             summary: 'Corporate website for a grain storage, monitoring and drying company, with a working enquiry form and automated browser tests.',
-            technologies: ['HTML5', 'CSS3', 'JavaScript', 'Netlify'], icon: 'fa-wheat-awn', gallery: [], links: [code('kolman-grains')]
+            technologies: ['HTML5', 'CSS3', 'JavaScript', 'Netlify'], icon: 'fa-seedling', gallery: [], links: [code('kolman-grains')]
         },
         {
             slug: 'twc-signatures', title: 'TWC Email Signatures', featured: false, pinned: false,
@@ -189,7 +189,8 @@
             slug: 'uniathena-digital-marketing', title: 'Basics of Digital Marketing', provider: 'UniAthena', featured: true,
             category: 'Digital marketing', issued: '2026-12-27', issuedLabel: '27 December 2026', credentialId: 'Blockchain ID 9438-6723-4696',
             description: 'Developed and delivered by UniAthena in partnership with Cambridge International Qualifications, UK. The certificate carries a QR code for verification.',
-            skills: ['Digital marketing'], thumbnail: IMG + 'opt/cert_uniathena.webp', file: 'assets/UniAthena_Basics_of_Digital_Marketing.pdf'
+            skills: ['Digital marketing'], thumbnail: IMG + 'opt/cert_uniathena.webp', file: 'assets/UniAthena_Basics_of_Digital_Marketing.pdf',
+            sourceUrl: 'https://docs.uniathena.com/prod/user_251929699/certificate/251929699_628_1798332428_certificate.pdf'
         },
         {
             slug: 'moringa-ai', title: 'Artificial Intelligence', provider: 'Moringa School', featured: true,
@@ -229,7 +230,7 @@
     // Ordered from foundations to advanced work. Levels are Antony's own assessment.
     const skill = (slug, title, icon, level, technologies, summary) => ({ slug, title, icon, level, technologies, summary });
     const SKILLS = [
-        skill('frontend', 'Frontend', 'fa-display', 'Advanced', ['HTML5 & CSS3', 'JavaScript', 'TypeScript', 'React', 'Vue.js', 'Tailwind CSS'], 'Responsive, accessible interfaces.'),
+        skill('frontend', 'Frontend', 'fa-desktop', 'Advanced', ['HTML5 & CSS3', 'JavaScript', 'TypeScript', 'React', 'Vue.js', 'Tailwind CSS'], 'Responsive, accessible interfaces.'),
         skill('backend', 'Backend', 'fa-server', 'Advanced', ['Python', 'Flask', 'FastAPI', 'Django', 'Node.js', 'Express', 'PHP'], 'Services, validation and business logic.'),
         skill('databases', 'Databases', 'fa-database', 'Advanced', ['PostgreSQL', 'MySQL', 'MongoDB', 'Firestore', 'Prisma', 'Drizzle'], 'Relational and document data models.'),
         skill('full-stack', 'Full-stack & mobile', 'fa-layer-group', 'Advanced', ['MERN', 'Next.js', 'Flutter', 'Dart', 'Firebase'], 'Complete products from schema to screen.'),
@@ -240,7 +241,7 @@
         skill('architecture', 'System architecture', 'fa-sitemap', 'Advanced', ['Service design', 'RBAC', 'Audit trails', 'Offline & sync'], 'Boundaries, data flow and trade-offs.'),
         skill('cloud', 'Cloud', 'fa-cloud', 'Intermediate', ['Firebase', 'Netlify', 'Render', 'Vercel'], 'Hosting and managed services.'),
         skill('devops', 'DevOps', 'fa-code-branch', 'Intermediate', ['Git', 'Docker', 'GitHub Actions', 'CI/CD'], 'Repeatable builds, tests and releases.'),
-        skill('security', 'Cybersecurity practice', 'fa-shield-halved', 'Intermediate', ['Authentication', 'Input validation', 'Rate limiting', 'Security logging'], 'Defensive controls in the products above.'),
+        skill('security', 'Cybersecurity practice', 'fa-shield-alt', 'Intermediate', ['Authentication', 'Input validation', 'Rate limiting', 'Security logging'], 'Defensive controls in the products above.'),
         skill('support', 'Technical support', 'fa-headset', 'Professional', ['Root cause analysis', 'Log reconciliation', 'Device troubleshooting', 'SOPs'], 'Six years alongside live customer operations.'),
         skill('project-management', 'Project management', 'fa-list-check', 'Advanced', ['Planning', 'Documentation', 'Jira', 'Stakeholder reporting'], 'Scoping, tracking and handing over work.'),
         skill('communication', 'Communication & marketing', 'fa-bullhorn', 'Advanced', ['Content strategy', 'SEO / SEM', 'Google Analytics', 'Google Ads', 'Social media', 'Canva & Adobe'], 'Clear writing, storytelling and audience insight.')
