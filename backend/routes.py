@@ -1,39 +1,41 @@
-from flask import Blueprint, request, jsonify, send_from_directory, current_app, Response
+from flask import Blueprint, request, jsonify, current_app, Response, g
 from models import db, Project, Contact, Analytics
 from datetime import datetime, timedelta
-from sqlalchemy import func
-from functools import wraps
-import os
-import hmac
-import hashlib
-import time
+from sqlalchemy import func, text
 import csv
 import io
 import json
+import os
+import re
 import smtplib
 import uuid
 from email.message import EmailMessage
-from collections import defaultdict
+
+import content
+import crm
+import github_stats
+import security
+from security import admin_required, audit, client_ip, record_event
 
 api_bp = Blueprint('api', __name__)
 
-# Simple per-IP rate limiting store for contact submissions
-_CONTACT_RATE_STORE = defaultdict(list)
-_CONTACT_RATE_LIMIT = 5
-_CONTACT_RATE_WINDOW_SEC = 60
+EMAIL = re.compile(r"^[^@\s<>\"',;]+@[^@\s<>\"',;]+\.[^@\s<>\"',;.]{2,}$")
 
-def _check_contact_rate_limit(ip_address):
-    now = time.time()
-    recent = [t for t in _CONTACT_RATE_STORE[ip_address] if now - t < _CONTACT_RATE_WINDOW_SEC]
-    _CONTACT_RATE_STORE[ip_address] = recent
-    if len(recent) >= _CONTACT_RATE_LIMIT:
-        return False
-    _CONTACT_RATE_STORE[ip_address].append(now)
-    return True
+
+def _json_object():
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else {}
+
+
+def _csv_cell(value):
+    """Stop spreadsheet programs from running visitor text as a formula."""
+    value = '' if value is None else str(value)
+    return "'" + value if value[:1] in ('=', '+', '-', '@', '\t', '\r') else value
 
 def _deliver_contact_via_smtp(contact):
     """Attempt real email delivery via SMTP when configured.
-    Never returns DELIVERED unless SMTP accepts delivery with zero refused recipients.
+    SMTP can only confirm that the mail server took the message, so success is ACCEPTED.
+    DELIVERED is set by an administrator who has seen the message arrive.
     """
     smtp_host = os.environ.get('SMTP_HOST', '').strip()
     smtp_port = int(os.environ.get('SMTP_PORT', '587'))
@@ -45,7 +47,9 @@ def _deliver_contact_via_smtp(contact):
         return 'PENDING', '', 'Email delivery provider is not configured (awaiting SMTP_* environment variables).'
 
     msg = EmailMessage()
-    msg['Subject'] = f'Portfolio Contact #{contact.id}: {contact.name}'
+    # A line break in a header would let a visitor add headers of their own.
+    sender = re.sub(r'[\r\n]+', ' ', contact.name)
+    msg['Subject'] = f'Portfolio Contact #{contact.id}: {sender}'
     msg['From'] = smtp_user
     msg['To'] = recipient
     msg['Reply-To'] = contact.email
@@ -53,6 +57,7 @@ def _deliver_contact_via_smtp(contact):
         f"Submission ID: {contact.id}\n"
         f"From: {contact.name} <{contact.email}>\n"
         f"Channel: {contact.channel}\n"
+        f"Enquiry type: {contact.category or 'general'}\n"
         f"Timestamp (UTC): {contact.created_at.isoformat()}\n\n"
         f"{contact.message}\n"
     )
@@ -64,7 +69,7 @@ def _deliver_contact_via_smtp(contact):
             refused = server.send_message(msg)
             if refused:
                 return 'FAILED', provider_ref, f'SMTP refused recipients: {list(refused.keys())}'
-        return 'DELIVERED', provider_ref, ''
+        return 'ACCEPTED', provider_ref, ''
     except Exception as exc:
         return 'FAILED', provider_ref, str(exc)[:300]
 
@@ -83,88 +88,71 @@ def _append_retry_history(contact, status, provider_ref, error_reason):
     })
     contact.retry_history = json.dumps(history[-20:])
 
-# --- Admin Authentication Helpers ---
-
-def generate_admin_token(username):
-    """Generate a tamper-proof signed session token valid for 7 days"""
-    expires_at = int(time.time()) + (86400 * 7)
-    payload = f"{username}:{expires_at}"
-    secret = current_app.config.get('ADMIN_SESSION_SECRET', 'arunga-secure-admin-secret-2026').encode('utf-8')
-    sig = hmac.new(secret, payload.encode('utf-8'), hashlib.sha256).hexdigest()
-    return f"{payload}:{sig}"
-
-def verify_admin_token(token):
-    """Verify if the token is valid, unexpired, and matches admin username"""
-    if not token:
-        return False
-    parts = token.split(':')
-    if len(parts) != 3:
-        return False
-    username, expires_at_str, sig = parts
-    try:
-        expires_at = int(expires_at_str)
-        if time.time() > expires_at:
-            return False
-        expected_user = current_app.config.get('ADMIN_USERNAME', 'antony')
-        if username.strip().lower() != expected_user.strip().lower():
-            return False
-        payload = f"{username}:{expires_at}"
-        secret = current_app.config.get('ADMIN_SESSION_SECRET', 'arunga-secure-admin-secret-2026').encode('utf-8')
-        expected_sig = hmac.new(secret, payload.encode('utf-8'), hashlib.sha256).hexdigest()
-        return hmac.compare_digest(sig, expected_sig)
-    except Exception:
-        return False
-
-def admin_required(f):
-    """Decorator to strictly require admin authentication"""
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        auth_header = request.headers.get('Authorization', '')
-        token = ''
-        if auth_header.startswith('Bearer '):
-            token = auth_header.split(' ', 1)[1].strip()
-        elif 'token' in request.args:
-            token = request.args.get('token', '').strip()
-            
-        if not verify_admin_token(token):
-            return jsonify({'error': 'Unauthorized: Admin access strictly restricted'}), 401
-        return f(*args, **kwargs)
-    return decorated_function
-
 # --- Admin Auth Endpoints ---
 
 @api_bp.route('/admin/login', methods=['POST'])
 def admin_login():
-    """Authenticate admin and provide session token"""
-    try:
-        data = request.get_json() or {}
-        username = data.get('username', '').strip()
-        password = data.get('password', '')
-
-        expected_user = current_app.config.get('ADMIN_USERNAME', 'antony').strip()
-        expected_pw = current_app.config.get('ADMIN_PASSWORD', 'arunga2026!')
-
-        if username.lower() == expected_user.lower() and password == expected_pw:
-            token = generate_admin_token(expected_user)
-            return jsonify({
-                'success': True,
-                'message': 'Admin authenticated successfully',
-                'token': token,
-                'user': expected_user
-            }), 200
-        else:
-            return jsonify({'error': 'Invalid administrator credentials'}), 401
-    except Exception as e:
-        return jsonify({'error': 'Authentication request failed'}), 500
+    """Authenticate the administrator and start a revocable session."""
+    if not security.password_configured():
+        record_event('LOGIN_DISABLED', 'Sign-in attempted with no admin password configured')
+        return jsonify({'error': 'Admin sign-in is not configured on this server.'}), 503
+    if security.login_blocked():
+        record_event('LOGIN_BLOCKED', 'Sign-in refused: too many failed attempts')
+        return jsonify({'error': 'Too many failed attempts. Try again in 15 minutes.'}), 429
+    data = _json_object()
+    username, password = str(data.get('username') or '')[:200], str(data.get('password') or '')[:500]
+    if not security.check_credentials(username, password):
+        record_event('LOGIN_FAILED', 'Failed admin sign-in')
+        return jsonify({'error': 'Invalid administrator credentials'}), 401
+    token, session = security.start_session()
+    record_event('LOGIN_SUCCESS', 'Admin signed in')
+    return jsonify({
+        'success': True,
+        'message': 'Admin authenticated successfully',
+        'token': token,
+        'user': session.username,
+        'expires_at': session.expires_at.isoformat()
+    }), 200
 
 @api_bp.route('/admin/verify', methods=['GET'])
 def admin_verify():
     """Check if current admin session is valid"""
-    auth_header = request.headers.get('Authorization', '')
-    token = auth_header.split(' ', 1)[1].strip() if auth_header.startswith('Bearer ') else request.args.get('token', '')
-    if verify_admin_token(token):
-        return jsonify({'valid': True, 'user': current_app.config.get('ADMIN_USERNAME', 'antony')}), 200
+    session = security.current_session()
+    if session:
+        return jsonify({'valid': True, 'user': session.username,
+                        'expires_at': session.expires_at.isoformat()}), 200
     return jsonify({'valid': False}), 401
+
+@api_bp.route('/admin/logout', methods=['POST'])
+@admin_required
+def admin_logout():
+    """End this session, or every session with {"all": true}."""
+    now = datetime.utcnow()
+    if _json_object().get('all'):
+        security.AdminSession.query.filter_by(revoked_at=None).update({'revoked_at': now})
+        audit('session.revoke_all', summary='Signed out everywhere')
+    else:
+        g.admin_session.revoked_at = now
+        audit('session.logout')
+    db.session.commit()
+    return jsonify({'success': True}), 200
+
+# --- Public content ---
+
+@api_bp.route('/content', methods=['GET'])
+def get_content():
+    """Everything published through the CMS, grouped by kind."""
+    response = jsonify(content.published())
+    response.headers['Cache-Control'] = 'public, max-age=60, stale-while-revalidate=600'
+    response.add_etag()
+    return response.make_conditional(request)
+
+@api_bp.route('/stats/github', methods=['GET'])
+def get_github_stats():
+    """Verified commit total for the public repositories."""
+    response = jsonify(github_stats.current())
+    response.headers['Cache-Control'] = 'public, max-age=3600'
+    return response
 
 # --- Projects Endpoints ---
 
@@ -181,10 +169,12 @@ def get_projects():
 def get_project(project_id):
     """Get a specific project by ID"""
     try:
-        project = Project.query.get_or_404(project_id)
+        project = db.session.get(Project, project_id)
+        if project is None:
+            return jsonify({'error': 'Project not found'}), 404
         return jsonify(project.to_dict()), 200
     except Exception:
-        return jsonify({'error': 'Project not found'}), 404
+        return jsonify({'error': 'Failed to retrieve project'}), 500
 
 @api_bp.route('/projects', methods=['POST'])
 @admin_required
@@ -207,6 +197,7 @@ def create_project():
         )
         
         db.session.add(project)
+        audit('project.create', project.title)
         db.session.commit()
         return jsonify(project.to_dict()), 201
     except Exception:
@@ -219,26 +210,38 @@ def create_project():
 def submit_contact():
     """Handle contact form submissions with validation, persistence, rate limiting, and verified delivery."""
     try:
-        forwarded_for = request.headers.get('X-Forwarded-For')
-        ip_address = forwarded_for.split(',')[0].strip() if forwarded_for else (request.remote_addr or 'unknown')
+        ip_address = client_ip()
 
-        if not _check_contact_rate_limit(ip_address):
+        if not security.contact_limiter.allow(ip_address):
+            record_event('RATE_LIMITED', 'Contact form limit reached')
             return jsonify({
                 'error': 'Too many contact submissions. Please wait a minute before retrying.',
                 'delivery_status': 'FAILED'
             }), 429
 
-        data = request.get_json() or {}
+        data = _json_object()
+        # People never see this field, so only an automated form filler completes it.
+        if str(data.get('website') or '').strip():
+            record_event('CONTACT_ABUSE', 'Hidden trap field was filled in')
+            return jsonify({'error': 'This submission could not be accepted.'}), 400
+
         name = str(data.get('name', '')).strip()
         email = str(data.get('email', '')).strip()
         message = str(data.get('message', '')).strip()
         channel = str(data.get('channel', 'web_form')).strip()[:40] or 'web_form'
+        category = str(data.get('category', '')).strip().lower()
+        if category not in crm.CATEGORIES:
+            category = 'general'
+        source = str(data.get('source', '')).strip()[:120]
 
         if not name or not email or not message:
             return jsonify({'error': 'Name, email, and message are required'}), 400
 
-        if len(name) < 2 or len(message) < 5 or '@' not in email or '.' not in email.split('@')[-1]:
+        if len(name) < 2 or len(message) < 5 or not EMAIL.match(email):
             return jsonify({'error': 'Please provide a valid name, email address, and message (at least 5 characters).'}), 400
+
+        if len(name) > 100 or len(email) > 120 or len(message) > 4000:
+            return jsonify({'error': 'Please keep the name under 100 characters and the message under 4,000.'}), 400
 
         # Duplicate prevention: block identical email + message within 5 minutes
         five_mins_ago = datetime.utcnow() - timedelta(minutes=5)
@@ -259,12 +262,16 @@ def submit_contact():
             email=email[:120],
             message=message[:4000],
             channel=channel,
-            delivery_status='ACCEPTED',
+            delivery_status='PENDING',
+            category=category,
+            source=source,
             ip_address=ip_address[:64],
             user_agent=request.headers.get('User-Agent', '')[:255],
             is_read=False
         )
         db.session.add(contact)
+        db.session.flush()
+        crm.attach_lead(contact)
         db.session.commit()
 
         # Attempt actual delivery and verify provider confirmation
@@ -276,28 +283,28 @@ def submit_contact():
         _append_retry_history(contact, status, provider_ref, error_reason)
         db.session.commit()
 
-        if status == 'DELIVERED':
-            user_msg = 'Message Delivered and confirmed by mail server.'
+        if status == 'ACCEPTED':
+            user_msg = 'Your message was saved and the mail server accepted it for delivery.'
             http_code = 201
         elif status == 'PENDING':
-            user_msg = 'Submission recorded, awaiting email provider configuration (not yet email-delivered).'
+            user_msg = 'Your message was saved. Email notification is not active yet, so Antony will see it in the dashboard.'
             http_code = 202
         else:
-            user_msg = 'Submission saved, but email delivery failed. You can retry or contact via WhatsApp/email.'
+            user_msg = 'Your message was saved, but the email notification failed. For anything urgent, use WhatsApp or email.'
             http_code = 202
 
-        current_app.logger.info(f"Contact #{contact.id} from {name} <{email}> status={status}")
+        current_app.logger.info(f"Contact #{contact.id} status={status}")
 
         return jsonify({
             'message': user_msg,
             'submission_id': contact.id,
             'delivery_status': status,
-            'provider_reference': provider_ref,
-            'data': contact.to_dict()
+            'provider_reference': provider_ref
         }), http_code
     except Exception as e:
         db.session.rollback()
-        current_app.logger.error(f"Contact submit error: {e}")
+        current_app.logger.exception('Contact submit error')
+        record_event('APP_ERROR', f'{type(e).__name__} on /api/contact')
         return jsonify({
             'error': 'Failed to submit contact message. Please try again or email directly.',
             'delivery_status': 'FAILED'
@@ -318,7 +325,9 @@ def get_contacts():
 def toggle_contact_read(contact_id):
     """Mark contact as read / unread (Admin Only)"""
     try:
-        contact = Contact.query.get_or_404(contact_id)
+        contact = db.session.get(Contact, contact_id)
+        if contact is None:
+            return jsonify({'error': 'Message not found'}), 404
         contact.is_read = not bool(contact.is_read)
         db.session.commit()
         return jsonify({'success': True, 'contact': contact.to_dict()}), 200
@@ -331,8 +340,11 @@ def toggle_contact_read(contact_id):
 def delete_contact(contact_id):
     """Delete a contact message (Admin Only)"""
     try:
-        contact = Contact.query.get_or_404(contact_id)
+        contact = db.session.get(Contact, contact_id)
+        if contact is None:
+            return jsonify({'error': 'Message not found'}), 404
         db.session.delete(contact)
+        audit('contact.delete', f'contact:{contact_id}')
         db.session.commit()
         return jsonify({'success': True, 'message': 'Message deleted successfully'}), 200
     except Exception:
@@ -349,9 +361,11 @@ def export_contacts():
         cw = csv.writer(si)
         cw.writerow(['ID', 'Name', 'Email', 'Message', 'Is Read', 'Date (UTC)'])
         for c in contacts:
-            cw.writerow([c.id, c.name, c.email, c.message, 'Yes' if c.is_read else 'No', c.created_at.strftime('%Y-%m-%d %H:%M:%S')])
+            cw.writerow([c.id, _csv_cell(c.name), _csv_cell(c.email), _csv_cell(c.message), 'Yes' if c.is_read else 'No', c.created_at.strftime('%Y-%m-%d %H:%M:%S')])
         
         output = si.getvalue()
+        audit('contact.export', summary=f'{len(contacts)} messages')
+        db.session.commit()
         return Response(
             output,
             mimetype="text/csv",
@@ -437,7 +451,9 @@ def get_admin_audit_logs():
 def retry_contact_delivery(contact_id):
     """Manually retry delivery of a persisted contact submission (Admin Only)."""
     try:
-        contact = Contact.query.get_or_404(contact_id)
+        contact = db.session.get(Contact, contact_id)
+        if contact is None:
+            return jsonify({'error': 'Message not found'}), 404
         contact.retry_count = int(contact.retry_count or 0) + 1
         status, provider_ref, error_reason = _deliver_contact_via_smtp(contact)
         contact.delivery_status = status
@@ -445,11 +461,29 @@ def retry_contact_delivery(contact_id):
         contact.error_reason = error_reason
         contact.updated_at = datetime.utcnow()
         _append_retry_history(contact, status, provider_ref, error_reason)
+        audit('contact.retry', f'contact:{contact_id}', status)
         db.session.commit()
         return jsonify({'success': True, 'log': contact.to_dict()}), 200
-    except Exception as e:
+    except Exception:
         db.session.rollback()
-        return jsonify({'error': f'Retry failed: {e}'}), 500
+        current_app.logger.exception('Delivery retry failed')
+        return jsonify({'error': 'Retry failed'}), 500
+
+@api_bp.route('/admin/audit-logs/<int:contact_id>/confirm', methods=['POST'])
+@admin_required
+def confirm_contact_delivery(contact_id):
+    """Record that the administrator has seen this email arrive."""
+    contact = db.session.get(Contact, contact_id)
+    if contact is None:
+        return jsonify({'error': 'Message not found'}), 404
+    if contact.delivery_status != 'ACCEPTED':
+        return jsonify({'error': 'Only a message the mail server accepted can be confirmed'}), 409
+    contact.delivery_status = 'DELIVERED'
+    contact.updated_at = datetime.utcnow()
+    _append_retry_history(contact, 'DELIVERED', contact.provider_reference, '')
+    audit('contact.confirm_delivery', f'contact:{contact_id}')
+    db.session.commit()
+    return jsonify({'success': True, 'log': contact.to_dict()}), 200
 
 @api_bp.route('/admin/audit-logs/export', methods=['GET'])
 @admin_required
@@ -464,14 +498,16 @@ def export_audit_logs():
             cw.writerow([
                 c.id,
                 c.created_at.strftime('%Y-%m-%d %H:%M:%S') if c.created_at else '',
-                c.channel or 'web_form',
-                c.name,
-                c.email,
+                _csv_cell(c.channel or 'web_form'),
+                _csv_cell(c.name),
+                _csv_cell(c.email),
                 c.delivery_status or 'PENDING',
                 c.provider_reference or '',
                 int(c.retry_count or 0),
                 c.error_reason or ''
             ])
+        audit('audit_log.export', summary=f'{len(rows)} rows')
+        db.session.commit()
         return Response(
             si.getvalue(),
             mimetype="text/csv",
@@ -486,23 +522,20 @@ def export_audit_logs():
 def track_visit():
     """Track a page visit in real-time"""
     try:
-        data = request.get_json() or {}
-        page = data.get('page', '').strip()
+        ip_address = client_ip()
+        if not security.track_limiter.allow(ip_address):
+            return jsonify({'error': 'Too many requests'}), 429
+        data = _json_object()
+        page = str(data.get('page') or '').strip()[:100]
         if not page:
             return jsonify({'error': 'Page name is required'}), 400
-        
-        # Get real client IP (handles proxy / CDN headers)
-        forwarded_for = request.headers.get('X-Forwarded-For')
-        if forwarded_for:
-            ip_address = forwarded_for.split(',')[0].strip()
-        else:
-            ip_address = request.remote_addr or 'unknown'
-            
+
         analytics = Analytics(
             page=page,
-            ip_address=ip_address,
+            ip_address=ip_address[:50],
             user_agent=request.headers.get('User-Agent', '')[:200],
-            referrer=data.get('referrer', '')[:200]
+            referrer=str(data.get('referrer') or '')[:200],
+            source=str(data.get('source') or '')[:120]
         )
         
         db.session.add(analytics)
@@ -533,18 +566,17 @@ def get_analytics_stats():
         fifteen_mins_ago = datetime.utcnow() - timedelta(minutes=15)
         active_recent = Analytics.query.filter(Analytics.timestamp >= fifteen_mins_ago).count()
         
-        # Unread contacts count
-        unread_contacts = Contact.query.filter_by(is_read=False).count()
-        total_contacts = Contact.query.count()
-
-        return jsonify({
+        stats = {
             'total_visits': total_visits,
             'today_visits': today_visits,
             'active_recent': active_recent,
-            'unread_contacts': unread_contacts,
-            'total_contacts': total_contacts,
             'visits_by_page': [{'page': page, 'count': count} for page, count in visits_by_page]
-        }), 200
+        }
+        # How many people have written in is for the administrator only.
+        if security.current_session():
+            stats['unread_contacts'] = Contact.query.filter_by(is_read=False).count()
+            stats['total_contacts'] = Contact.query.count()
+        return jsonify(stats), 200
     except Exception:
         return jsonify({'error': 'Failed to calculate statistics'}), 500
 
@@ -553,7 +585,7 @@ def get_analytics_stats():
 def get_all_visits():
     """Get detailed visit logs (Strictly Admin Only)"""
     try:
-        limit = request.args.get('limit', 150, type=int)
+        limit = min(max(request.args.get('limit', 150, type=int), 1), 1000)
         visits = Analytics.query.order_by(Analytics.timestamp.desc()).limit(limit).all()
         return jsonify([visit.to_dict() for visit in visits]), 200
     except Exception:
@@ -602,8 +634,18 @@ def get_live_stream():
 @api_bp.route('/health', methods=['GET'])
 def health_check():
     """API health check endpoint"""
+    ok = database_ok()
     return jsonify({
-        'status': 'healthy',
-        'database': 'connected',
+        'status': 'healthy' if ok else 'degraded',
+        'database': 'connected' if ok else 'unavailable',
         'timestamp': datetime.utcnow().isoformat()
-    }), 200
+    }), 200 if ok else 503
+
+
+def database_ok():
+    try:
+        db.session.execute(text('SELECT 1'))
+        return True
+    except Exception:
+        db.session.rollback()
+        return False
