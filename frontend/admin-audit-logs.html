@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark-mode">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
     <meta name="robots" content="noindex, nofollow">
     <title>Contact Delivery Audit Logs — Admin</title>
     <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="assets/css/space-theme.css">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="bg-gray-950 text-slate-100 min-h-screen flex flex-col">
     <!-- Auth Gate -->
@@ -128,7 +128,9 @@
     <script>
         (function () {
             const API = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.API_BASE_URL) || 'http://localhost:5000/api';
-            let token = localStorage.getItem('arunga_admin_token') || '';
+            let token = sessionStorage.getItem('arunga_admin_token') || '';
+            const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            localStorage.removeItem('arunga_admin_token'); // Older versions kept the session here.
             let currentPage = 1;
             let totalPages = 1;
             let lastLogs = [];
@@ -167,7 +169,7 @@
                     const data = await r.json();
                     if (!r.ok) throw new Error(data.error || 'Authentication failed');
                     token = data.token;
-                    localStorage.setItem('arunga_admin_token', token);
+                    sessionStorage.setItem('arunga_admin_token', token);
                     verifyAndInit();
                 } catch (ex) {
                     err.textContent = ex.message;
@@ -176,8 +178,8 @@
             });
 
             document.getElementById('audit-logout-btn').addEventListener('click', () => {
-                localStorage.removeItem('arunga_admin_token');
-                location.reload();
+                sessionStorage.removeItem('arunga_admin_token');
+                fetch(`${API}/admin/logout`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } }).catch(() => {}).finally(() => location.reload());
             });
 
             async function loadLogs(page) {
@@ -216,14 +218,15 @@
                     <tr class="hover:bg-slate-900/50">
                         <td class="px-4 py-3 font-mono text-xs">#${row.id}</td>
                         <td class="px-4 py-3 text-xs text-slate-400">${(row.created_at || '').replace('T', ' ').slice(0, 19)}</td>
-                        <td class="px-4 py-3 text-xs">${row.channel || 'web_form'}</td>
-                        <td class="px-4 py-3"><div class="font-semibold text-white">${row.name}</div><div class="text-xs text-slate-400">${row.email}</div></td>
+                        <td class="px-4 py-3 text-xs">${esc(row.channel || 'web_form')}</td>
+                        <td class="px-4 py-3"><div class="font-semibold text-white">${esc(row.name)}</div><div class="text-xs text-slate-400">${esc(row.email)}</div></td>
                         <td class="px-4 py-3"><span class="px-2.5 py-0.5 text-xs font-bold border rounded-full ${badgeClass(row.delivery_status)}">${row.delivery_status}</span></td>
-                        <td class="px-4 py-3 font-mono text-xs text-slate-300">${row.provider_reference || '—'}</td>
+                        <td class="px-4 py-3 font-mono text-xs text-slate-300">${esc(row.provider_reference || '—')}</td>
                         <td class="px-4 py-3 text-xs">${row.retry_count || 0}</td>
                         <td class="px-4 py-3 flex gap-2">
                             <button onclick="window.__viewAudit(${row.id})" class="px-2.5 py-1 text-xs rounded bg-slate-800 hover:bg-slate-700 text-blue-300">Details</button>
                             <button onclick="window.__retryAudit(${row.id})" class="px-2.5 py-1 text-xs rounded bg-blue-600/30 hover:bg-blue-600/50 text-blue-200">Retry</button>
+                            ${row.delivery_status === 'ACCEPTED' ? `<button onclick="window.__confirmAudit(${row.id})" class="px-2.5 py-1 text-xs rounded bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200" title="Use this after you have seen the email in your inbox">Confirm arrival</button>` : ''}
                         </td>
                     </tr>
                 `).join('');
@@ -235,11 +238,11 @@
                 document.getElementById('detail-body').innerHTML = `
                     <p><strong>Submission ID:</strong> #${row.id}</p>
                     <p><strong>Status:</strong> ${row.delivery_status}</p>
-                    <p><strong>Provider Reference:</strong> ${row.provider_reference || 'None'}</p>
-                    <p><strong>Error Reason:</strong> ${row.error_reason || 'None'}</p>
-                    <p><strong>Message:</strong><br><span class="text-slate-200 whitespace-pre-wrap">${row.message}</span></p>
+                    <p><strong>Provider Reference:</strong> ${esc(row.provider_reference || 'None')}</p>
+                    <p><strong>Error Reason:</strong> ${esc(row.error_reason || 'None')}</p>
+                    <p><strong>Message:</strong><br><span class="text-slate-200 whitespace-pre-wrap">${esc(row.message)}</span></p>
                     <p><strong>Retry History:</strong></p>
-                    <pre class="bg-slate-900 p-3 rounded-lg text-xs overflow-x-auto">${row.retry_history || '[]'}</pre>
+                    <pre class="bg-slate-900 p-3 rounded-lg text-xs overflow-x-auto">${esc(row.retry_history || '[]')}</pre>
                 `;
                 document.getElementById('detail-modal').classList.remove('hidden');
             };
@@ -252,12 +255,27 @@
                 loadLogs(currentPage);
             };
 
+            window.__confirmAudit = async (id) => {
+                await fetch(`${API}/admin/audit-logs/${id}/confirm`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+                loadLogs(currentPage);
+            };
+
             document.getElementById('apply-filters-btn').addEventListener('click', () => loadLogs(1));
             document.getElementById('prev-page').addEventListener('click', () => { if (currentPage > 1) loadLogs(currentPage - 1); });
             document.getElementById('next-page').addEventListener('click', () => { if (currentPage < totalPages) loadLogs(currentPage + 1); });
             document.getElementById('export-csv-btn').addEventListener('click', () => {
-                window.open(`${API}/admin/audit-logs/export?token=${encodeURIComponent(token)}`, '_blank');
+                downloadCSV('admin/audit-logs/export', 'contact_audit_logs.csv');
             });
+
+            async function downloadCSV(path, filename) {
+                const res = await fetch(`${API}/${path}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                if (!res.ok) return alert('The export failed. Sign in again and retry.');
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(await res.blob());
+                link.download = filename;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+            }
 
             verifyAndInit();
         })();

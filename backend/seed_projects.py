@@ -19,8 +19,8 @@ CREATE TABLE IF NOT EXISTS projects (
 )
 ''')
 
-# Clear existing projects to avoid duplicate seeds
-c.execute('DELETE FROM projects')
+# Existing rows are never removed: only titles that are missing are added.
+existing = {row[0] for row in c.execute('SELECT title FROM projects')}
 
 projects_data = [
     (
@@ -129,11 +129,12 @@ projects_data = [
     )
 ]
 
+new_projects = [p for p in projects_data if p[0] not in existing]
 c.executemany('''
 INSERT INTO projects (title, description, technologies, link, image_url, status)
 VALUES (?, ?, ?, ?, ?, ?)
-''', projects_data)
+''', new_projects)
 
 conn.commit()
-print(f"Successfully seeded {len(projects_data)} projects into {db_path}!")
+print(f"Added {len(new_projects)} missing projects to {db_path}.")
 conn.close()

@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin.html
+Disallow: /admin-console.html
 Disallow: /admin/audit-logs
 Disallow: /admin-audit-logs.html
 

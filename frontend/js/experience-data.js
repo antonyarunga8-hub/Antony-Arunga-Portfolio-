@@ -1,6 +1,7 @@
 /**
  * Centralized Professional Experience, Education & Training Data
- * Single source of truth for index.html, about.html, and chatbot.js.
+ * Single source of truth for every page, the Ynot assistant and the CMS seed.
+ * js/ui.js turns these records into HTML.
  */
 (function (global) {
     'use strict';
@@ -27,7 +28,7 @@
             verificationStatus: 'verified_active_studio',
             displayOrder: 1,
             featured: true,
-            logo: 'assets/images/arungastudio-logo.png',
+            logo: 'assets/images/opt/logo-96.webp',
             websiteUrl: 'https://arunga-studio.web.app/',
             contactEmail: 'arungacreative@gmail.com'
         },
@@ -363,196 +364,10 @@
         return { valid: errors.length === 0, errors };
     }
 
-    function escapeHtml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function renderExperienceTimeline(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        const sorted = [...PROFESSIONAL_EXPERIENCE].sort((a, b) => a.displayOrder - b.displayOrder);
-        container.innerHTML = sorted.map((exp) => {
-            const isStudio = exp.id === 'arungastudio';
-            const statusPill = exp.current
-                ? `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">${escapeHtml(exp.periodLabel)}</span>`
-                : `<span class="bg-blue-500/20 text-blue-300 border border-blue-500/40 text-xs font-bold px-3 py-1 rounded-full">${escapeHtml(exp.periodLabel)} · ${escapeHtml(exp.duration)}</span>`;
-
-            const extraBadges = (exp.badges || []).map((b) =>
-                `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(b)}</span>`
-            ).join('');
-
-            const techBadges = (exp.technologies || []).map((t) =>
-                `<span class="inline-block bg-blue-500/20 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full">${escapeHtml(t)}</span>`
-            ).join('');
-
-            const projectLinkHtml = exp.projectUrl
-                ? `<p class="mt-3 text-xs"><a href="${escapeHtml(exp.projectUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline"><i class="fas fa-external-link-alt mr-1"></i>View Program Project Showcase</a></p>`
-                : '';
-
-            const websiteLinkHtml = exp.websiteUrl
-                ? `<a href="${escapeHtml(exp.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline"><i class="fas fa-globe mr-1"></i>arunga-studio.web.app</a>`
-                : '';
-
-            if (isStudio) {
-                return `
-                <div class="experience-card cosmic-card p-8 rounded-2xl border-2 border-blue-500/80 shadow-2xl relative overflow-hidden">
-                    <div class="flex items-center gap-6 mb-6 flex-wrap md:flex-nowrap">
-                        <div class="w-24 h-24 rounded-2xl overflow-hidden shadow-lg border-2 border-blue-400 flex-shrink-0 bg-blue-950 p-1">
-                            <img src="${escapeHtml(exp.logo)}" alt="ArungaStudio Logo" class="w-full h-full object-cover rounded-xl" loading="lazy">
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center gap-3 mb-1 flex-wrap">
-                                <h4 class="text-3xl font-extrabold text-white">${escapeHtml(exp.organization)}</h4>
-                                <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                                    <i class="fas fa-check-circle"></i> Verified Studio
-                                </span>
-                                <span class="bg-purple-600/80 text-purple-200 text-xs font-bold px-3 py-1 rounded-full">Ynot.ai</span>
-                            </div>
-                            <p class="text-blue-400 font-semibold text-lg">${escapeHtml(exp.role)}</p>
-                            <p class="text-slate-400 text-sm flex items-center gap-2 mt-1">
-                                <span><i class="fas fa-tag text-blue-400 mr-1"></i> ${escapeHtml(exp.employmentType)} · Software &amp; Web Engineering</span>
-                            </p>
-                        </div>
-                        <div class="text-right flex-shrink-0">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 px-4 py-2 rounded-full font-bold text-sm inline-block shadow-md">
-                                Open for Projects
-                            </span>
-                        </div>
-                    </div>
-                    <div class="border-t border-slate-700/80 pt-4">
-                        <p class="text-slate-200 text-base font-medium mb-3">
-                            <i class="fas fa-quote-left text-blue-400 mr-2 opacity-60"></i>
-                            ${escapeHtml(exp.description)}
-                        </p>
-                        <ul class="list-disc list-inside text-slate-300 space-y-2 text-sm">
-                            ${exp.achievements.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
-                        </ul>
-                        <div class="mt-4 flex gap-6 text-xs font-semibold text-blue-400 flex-wrap pt-2">
-                            <span><i class="fas fa-envelope mr-1"></i> ${escapeHtml(exp.contactEmail)}</span>
-                            ${websiteLinkHtml}
-                        </div>
-                    </div>
-                </div>`;
-            }
-
-            return `
-            <div class="experience-card cosmic-card p-8 rounded-2xl border border-slate-700/60 shadow-xl">
-                <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap mb-1">
-                            <h4 class="text-2xl font-bold text-white">${escapeHtml(exp.role)}</h4>
-                            ${extraBadges}
-                        </div>
-                        <p class="text-blue-400 font-medium">${escapeHtml(exp.organization)} · ${escapeHtml(exp.employmentType)}</p>
-                    </div>
-                    <div class="text-right">${statusPill}</div>
-                </div>
-                <p class="text-slate-400 mb-3 text-sm"><i class="fas fa-map-marker-alt mr-1"></i>${escapeHtml(exp.location)}</p>
-                <p class="text-slate-300 text-sm mb-3">${escapeHtml(exp.description)}</p>
-                <ul class="list-disc list-inside text-slate-300 space-y-2 text-sm">
-                    ${exp.achievements.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
-                </ul>
-                ${projectLinkHtml}
-                <div class="flex flex-wrap gap-2 mt-4">${techBadges}</div>
-            </div>`;
-        }).join('');
-    }
-
-    function renderHomepageExperience(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        const featured = PROFESSIONAL_EXPERIENCE
-            .filter((e) => e.featured)
-            .sort((a, b) => a.displayOrder - b.displayOrder)
-            .slice(0, 4);
-
-        container.innerHTML = featured.map((exp) => `
-            <div class="cosmic-card p-6 rounded-2xl border border-slate-700/60 shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
-                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">${escapeHtml(exp.organization)}</span>
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${exp.current ? 'bg-emerald-500/20 text-emerald-300' : 'bg-blue-500/20 text-blue-300'}">${escapeHtml(exp.periodLabel)}</span>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-2">${escapeHtml(exp.role)}</h4>
-                    <p class="text-slate-300 text-sm mb-4">${escapeHtml(exp.description)}</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    ${(exp.technologies || []).slice(0, 3).map((t) => `<span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-0.5 rounded-full">${escapeHtml(t)}</span>`).join('')}
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function renderEducationSection(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        container.innerHTML = EDUCATION_RECORDS.map((edu) => `
-            <div class="experience-card cosmic-card p-6 rounded-2xl border border-slate-700/60 shadow-lg">
-                <div class="flex items-start gap-4">
-                    <div class="flex-shrink-0">
-                        <div class="w-14 h-14 bg-${edu.color}-500/20 border border-${edu.color}-500/40 rounded-xl flex items-center justify-center">
-                            <i class="fas ${edu.icon} text-${edu.color}-400 text-2xl"></i>
-                        </div>
-                    </div>
-                    <div class="flex-grow">
-                        <div class="flex justify-between items-start flex-wrap gap-2">
-                            <h4 class="text-xl font-bold text-white">${escapeHtml(edu.institution)}</h4>
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(edu.period)}</span>
-                        </div>
-                        <p class="text-blue-400 font-medium text-sm mt-1">${escapeHtml(edu.program)}</p>
-                        <p class="text-slate-400 text-xs mt-1">${escapeHtml(edu.status)} · ${escapeHtml(edu.location)}</p>
-                        <div class="flex flex-wrap gap-2 mt-3">
-                            ${edu.skills.map((s) => `<span class="inline-block bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-xs font-semibold">${escapeHtml(s)}</span>`).join('')}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function renderTrainingSection(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        container.innerHTML = TRAINING_RECORDS.map((tr) => `
-            <div class="cosmic-card p-6 rounded-2xl border border-slate-700/60 shadow-lg">
-                <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
-                    <div>
-                        <h4 class="text-xl font-bold text-white">${escapeHtml(tr.program)}</h4>
-                        <p class="text-blue-400 font-medium text-sm">${escapeHtml(tr.organization)}</p>
-                    </div>
-                    <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-3 py-1 rounded-full">Completed ${escapeHtml(tr.completedDate)}</span>
-                </div>
-                <p class="text-xs text-slate-400 mb-2"><i class="fas fa-info-circle mr-1 text-amber-400"></i>${escapeHtml(tr.classification)}</p>
-                <p class="text-slate-300 text-sm mb-3">${escapeHtml(tr.description)}</p>
-                <div class="flex flex-wrap gap-2">
-                    ${tr.skills.map((s) => `<span class="inline-block bg-slate-800 text-slate-300 px-3 py-1 rounded-full text-xs font-semibold">${escapeHtml(s)}</span>`).join('')}
-                </div>
-            </div>
-        `).join('');
-    }
-
-    const validation = validateExperienceData();
-    if (!validation.valid) {
-        console.warn('Experience data validation warnings:', validation.errors);
-    }
-
     global.PORTFOLIO_EXPERIENCE_DATA = {
         PROFESSIONAL_EXPERIENCE,
         EDUCATION_RECORDS,
         TRAINING_RECORDS,
-        validateExperienceData,
-        renderExperienceTimeline,
-        renderHomepageExperience,
-        renderEducationSection,
-        renderTrainingSection
+        validateExperienceData
     };
 })(window);

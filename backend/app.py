@@ -3,11 +3,16 @@ from flask import Flask, send_from_directory
 from flask_cors import CORS
 from config import Config
 from models import db
-from routes import api_bp
+from routes import api_bp, database_ok
+from admin_routes import admin_bp
+import content
+import migrations
+import security
 
-def create_app(config_class=Config):
+def create_app(config_class=Config, run_migrations=True):
     """Application factory pattern"""
     app = Flask(__name__)
+    app.json.sort_keys = False  # Stages, choices and form fields have a meaningful order.
     app.config.from_object(config_class)
     
     # Initialize extensions
@@ -16,15 +21,17 @@ def create_app(config_class=Config):
     # Configure CORS with specific origins
     CORS(app, resources={
         r"/api/*": {
-            "origins": app.config.get('CORS_ORIGINS', '*'),
+            "origins": app.config['CORS_ORIGINS'],
             "methods": ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization"],
-            "supports_credentials": True
+            "max_age": 600
         }
     })
     
     # Register blueprints
     app.register_blueprint(api_bp, url_prefix='/api')
+    app.register_blueprint(admin_bp, url_prefix='/api/admin')
+    security.init_app(app)
     
     # Root & Health Endpoints
     @app.route('/')
@@ -44,7 +51,9 @@ def create_app(config_class=Config):
 
     @app.route('/health')
     def health():
-        return {'status': 'healthy', 'database': 'connected'}, 200
+        if database_ok():
+            return {'status': 'healthy', 'database': 'connected'}, 200
+        return {'status': 'degraded', 'database': 'unavailable'}, 503
 
     @app.route('/admin')
     @app.route('/admin.html')
@@ -58,37 +67,24 @@ def create_app(config_class=Config):
         frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'frontend'))
         return send_from_directory(frontend_dir, 'admin-audit-logs.html')
     
-    # Create database tables & ensure new audit columns exist safely
-    with app.app_context():
-        db.create_all()
-        _ensure_contact_audit_columns()
-    
+    @app.route('/admin/console')
+    @app.route('/admin-console.html')
+    def admin_console():
+        frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'frontend'))
+        return send_from_directory(frontend_dir, 'admin-console.html')
+
+    # Additive schema changes, then any content that ships with the site.
+    if run_migrations:
+        with app.app_context():
+            migrations.upgrade()
+            content.seed()
+            content.import_legacy_projects()
+
     return app
 
-def _ensure_contact_audit_columns():
-    """Add audit/delivery columns to existing contacts table without dropping data."""
-    from sqlalchemy import inspect, text
-    inspector = inspect(db.engine)
-    if 'contacts' not in inspector.get_table_names():
-        return
-    existing = {col['name'] for col in inspector.get_columns('contacts')}
-    migrations = [
-        ("channel", "ALTER TABLE contacts ADD COLUMN channel VARCHAR(40) DEFAULT 'web_form'"),
-        ("delivery_status", "ALTER TABLE contacts ADD COLUMN delivery_status VARCHAR(20) DEFAULT 'PENDING'"),
-        ("provider_reference", "ALTER TABLE contacts ADD COLUMN provider_reference VARCHAR(160)"),
-        ("error_reason", "ALTER TABLE contacts ADD COLUMN error_reason TEXT"),
-        ("retry_count", "ALTER TABLE contacts ADD COLUMN retry_count INTEGER DEFAULT 0"),
-        ("retry_history", "ALTER TABLE contacts ADD COLUMN retry_history TEXT DEFAULT '[]'"),
-        ("ip_address", "ALTER TABLE contacts ADD COLUMN ip_address VARCHAR(64)"),
-        ("user_agent", "ALTER TABLE contacts ADD COLUMN user_agent VARCHAR(255)"),
-        ("updated_at", "ALTER TABLE contacts ADD COLUMN updated_at DATETIME"),
-    ]
-    for col_name, ddl in migrations:
-        if col_name not in existing:
-            db.session.execute(text(ddl))
-    db.session.commit()
-
-app = create_app()
+if os.environ.get('PORTFOLIO_NO_AUTOSTART') != '1':  # tests and the migration CLI build their own
+    app = create_app()
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='127.0.0.1', port=int(os.environ.get('PORT', '5000')),
+            debug=os.environ.get('FLASK_DEBUG', '').lower() in ('1', 'true'))

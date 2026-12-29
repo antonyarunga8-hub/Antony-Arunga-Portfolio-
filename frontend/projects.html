@@ -1,944 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- head -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore Antony Arunga's portfolio of web development projects.">
-    <title>Projects - Antony Arunga</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://my-portfolio-2026-1.onrender.com http://localhost:5000 http://127.0.0.1:5000; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Projects | Antony Arunga</title>
+    <meta name="description" content="Web, mobile, AI, POS and SaaS projects by Antony Arunga, with galleries, user guides, live demos and private walkthroughs.">
+    <meta name="author" content="Antony Arunga">
+    <meta name="theme-color" content="#060c1d">
     <link rel="canonical" href="https://myportfolio-202-6.netlify.app/projects">
-    <link rel="icon" type="image/jpeg" href="assets/images/favicon.jpg">
-    <link rel="apple-touch-icon" href="assets/images/favicon.jpg">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Antony Arunga">
+    <meta property="og:title" content="Projects | Antony Arunga">
+    <meta property="og:description" content="Web, mobile, AI, POS and SaaS projects by Antony Arunga, with galleries, user guides, live demos and private walkthroughs.">
+    <meta property="og:url" content="https://myportfolio-202-6.netlify.app/projects">
+    <meta property="og:image" content="https://myportfolio-202-6.netlify.app/assets/images/opt/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projects | Antony Arunga">
+    <meta name="twitter:description" content="Web, mobile, AI, POS and SaaS projects by Antony Arunga, with galleries, user guides, live demos and private walkthroughs.">
+    <meta name="twitter:image" content="https://myportfolio-202-6.netlify.app/assets/images/opt/og.jpg">
+    <link rel="icon" href="assets/images/opt/logo-96.webp" type="image/webp">
+    <link rel="apple-touch-icon" href="assets/images/opt/icon-192.png">
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="assets/css/space-theme.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","url":"https://myportfolio-202-6.netlify.app/projects","name":"Projects | Antony Arunga","about":{"@id":"https://myportfolio-202-6.netlify.app/#antony"}},{"@type":"Person","@id":"https://myportfolio-202-6.netlify.app/#antony","name":"Antony Arunga","url":"https://myportfolio-202-6.netlify.app/","image":"https://myportfolio-202-6.netlify.app/assets/images/opt/profile.webp","jobTitle":["Full-Stack Software Engineer","AI Software Engineer"],"email":"mailto:antonyarunga8@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"},"sameAs":["https://github.com/antonyarunga8-hub","https://www.linkedin.com/in/antony-arunga-b1935138a/","https://x.com/ArungaAnto79652"],"knowsAbout":["Frontend","Backend","Databases","Full-stack & mobile","API development","POS & enterprise systems","AI & machine learning","Automation","System architecture","Cloud","DevOps","Cybersecurity practice","Technical support","Project management","Communication & marketing"],"worksFor":{"@type":"Organization","name":"ArungaStudio","url":"https://arunga-studio.web.app/"}},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"ArungaStudio Web Platform","url":"https://myportfolio-202-6.netlify.app/projects#arungastudio-platform"},{"@type":"ListItem","position":2,"name":"Cheers Hotel Sales & Records POS","url":"https://myportfolio-202-6.netlify.app/projects#cheers-hotel-pos"},{"@type":"ListItem","position":3,"name":"Arunga Bar POS & Inventory","url":"https://myportfolio-202-6.netlify.app/projects#arunga-bar-pos"},{"@type":"ListItem","position":4,"name":"AI4SMEs Africa","url":"https://myportfolio-202-6.netlify.app/projects#ai4smes-africa"},{"@type":"ListItem","position":5,"name":"Wild Safari Tours","url":"https://myportfolio-202-6.netlify.app/projects#wild-safari-tours"},{"@type":"ListItem","position":6,"name":"Lmonde Cafe","url":"https://myportfolio-202-6.netlify.app/projects#lmonde-cafe"},{"@type":"ListItem","position":7,"name":"ArungaStudio Dev Studio IDE","url":"https://myportfolio-202-6.netlify.app/projects#arungastudio-dev-studio-ide"},{"@type":"ListItem","position":8,"name":"ArungaStudio Home Link","url":"https://myportfolio-202-6.netlify.app/projects#arungastudio-home-link"},{"@type":"ListItem","position":9,"name":"Dwell East","url":"https://myportfolio-202-6.netlify.app/projects#dwell-east"},{"@type":"ListItem","position":10,"name":"Ubbaga Foundation","url":"https://myportfolio-202-6.netlify.app/projects#ubbaga-foundation"},{"@type":"ListItem","position":11,"name":"Swipe Next Door","url":"https://myportfolio-202-6.netlify.app/projects#swipe-next-door"},{"@type":"ListItem","position":12,"name":"Marketplace (ApseShopping)","url":"https://myportfolio-202-6.netlify.app/projects#marketplace"},{"@type":"ListItem","position":13,"name":"Community Forum Platform","url":"https://myportfolio-202-6.netlify.app/projects#community-forum-platform"},{"@type":"ListItem","position":14,"name":"Global Education Platform","url":"https://myportfolio-202-6.netlify.app/projects#global-education-platform"},{"@type":"ListItem","position":15,"name":"GrowAI","url":"https://myportfolio-202-6.netlify.app/projects#growai"},{"@type":"ListItem","position":16,"name":"SecurePay Fintech","url":"https://myportfolio-202-6.netlify.app/projects#securepay-fintech"},{"@type":"ListItem","position":17,"name":"Mobile Learning App","url":"https://myportfolio-202-6.netlify.app/projects#mobile-learning-app"},{"@type":"ListItem","position":18,"name":"StudoCorp Transit","url":"https://myportfolio-202-6.netlify.app/projects#studocorp-transit"},{"@type":"ListItem","position":19,"name":"Kolman Grains","url":"https://myportfolio-202-6.netlify.app/projects#kolman-grains"},{"@type":"ListItem","position":20,"name":"TWC Email Signatures","url":"https://myportfolio-202-6.netlify.app/projects#twc-signatures"},{"@type":"ListItem","position":21,"name":"Portfolio Platform","url":"https://myportfolio-202-6.netlify.app/projects#portfolio-platform"}]}]}</script>
+<!-- /head -->
 </head>
-<body class="bg-gray-950 text-slate-100">
-    <!-- Image Gallery Modal -->
-    <div id="gallery-modal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
-        <button onclick="closeGallery()" class="absolute top-4 right-4 text-white hover:text-gray-300 transition z-50">
-            <i class="fas fa-times text-4xl"></i>
-        </button>
-        <div class="max-w-6xl w-full">
-            <div class="text-center mb-6">
-                <h3 id="gallery-title" class="text-white text-3xl font-bold mb-2"></h3>
-                <p class="text-gray-300"><span id="current-image">1</span> / <span id="total-images">1</span></p>
-            </div>
-            <div class="relative">
-                <img id="gallery-image" src="" alt="" class="w-full h-auto rounded-lg shadow-2xl max-h-[80vh] object-contain mx-auto">
-                <button onclick="previousImage()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-4 rounded-full backdrop-blur transition">
-                    <i class="fas fa-chevron-left text-2xl"></i>
-                </button>
-                <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-4 rounded-full backdrop-blur transition">
-                    <i class="fas fa-chevron-right text-2xl"></i>
-                </button>
-            </div>
-            <div class="flex justify-center gap-2 mt-6" id="gallery-thumbnails"></div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="bg-gray-900/95 text-white p-4 sticky top-0 z-50 shadow-lg backdrop-blur-md border-b border-gray-800">
-        <div class="container mx-auto flex justify-between items-center flex-wrap gap-3">
-            <div class="flex items-center gap-3">
-                <img src="assets/images/favicon.jpg" alt="Antony Arunga Logo" class="w-9 h-9 md:w-10 md:h-10 rounded-lg object-cover shadow-sm ring-1 ring-white/10">
-                <h1 class="text-xl md:text-2xl font-bold gradient-text">Antony Arunga</h1>
-            </div>
-            <div class="flex items-center gap-3 md:gap-6">
-                <ul class="flex space-x-3 md:space-x-6 text-sm md:text-base font-medium">
-                <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
-                <li><a href="about.html" class="hover:text-blue-400 transition">About</a></li>
-                <li><a href="projects.html" class="hover:text-blue-400 transition active-link">Projects</a></li>
-                <li><a href="walkthroughs.html" class="hover:text-blue-400 transition">Walkthroughs</a></li>
-                <li><a href="communications.html" class="hover:text-blue-400 transition">Communications</a></li>
-                <li><a href="support.html" class="hover:text-blue-400 transition">Support</a></li>
-                <li><a href="contact.html" class="hover:text-blue-400 transition">Contact</a></li>
-                </ul>
-                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-gray-800 transition" aria-label="Toggle theme">
-                    <i class="fas fa-sun text-lg md:text-xl" id="theme-icon"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Projects Hero -->
-    <section class="relative text-white py-20 overflow-hidden">
-        <div class="hero-background absolute inset-0">
-            <img src="assets/images/hero-banner.jpg" alt="Projects Background" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-br from-gray-900/90 via-blue-900/85 to-purple-900/90"></div>
-        </div>
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h2 class="text-5xl md:text-6xl font-bold mb-4 fade-in-up">My Projects</h2>
-            <p class="text-xl text-gray-300 max-w-2xl mx-auto fade-in-up delay-1">
-                Building solutions that matter. Each project represents real-world problem solving with modern technologies.
-            </p>
-        </div>
-    </section>
-
-    <!-- Cosmic Tech Space Theme Container -->
-    <div class="cosmic-bg relative overflow-hidden py-12">
-        <!-- Floating Ambient Tech Icons -->
-        <i class="fas fa-code ambient-tech-icon text-5xl" style="top: 8%; left: 5%;"></i>
-        <i class="fas fa-rocket ambient-tech-icon text-6xl" style="top: 25%; right: 7%;"></i>
-        <i class="fas fa-microchip ambient-tech-icon text-5xl" style="top: 45%; left: 3%;"></i>
-        <i class="fas fa-layer-group ambient-tech-icon text-5xl" style="top: 65%; right: 5%;"></i>
-        <i class="fas fa-robot ambient-tech-icon text-6xl" style="top: 85%; left: 6%;"></i>
-
-        <main class="container mx-auto px-4 mb-10">
-
-        <!-- Category Filter Pills Bar (Matching Image 5) -->
-        <div class="flex justify-center items-center gap-3 mb-14 flex-wrap max-w-4xl mx-auto">
-            <span class="text-slate-400 text-lg mr-2"><i class="fas fa-filter text-blue-400"></i></span>
-            <button class="filter-btn active" onclick="filterProjects('all', this)">
-                All
-            </button>
-            <button class="filter-btn" onclick="filterProjects('web', this)">
-                Web
-            </button>
-            <button class="filter-btn" onclick="filterProjects('mobile', this)">
-                Mobile
-            </button>
-            <button class="filter-btn" onclick="filterProjects('saas', this)">
-                SaaS
-            </button>
-            <button class="filter-btn" onclick="filterProjects('aiml', this)">
-                AI/ML
-            </button>
-            <button class="filter-btn" onclick="filterProjects('arungastudio', this)">
-                ArungaStudio
-            </button>
-        </div>
-
-        <!-- Featured Projects -->
-        <section class="project-section mb-16">
-            <div class="flex items-center mb-8">
-                <div class="flex-grow border-t border-slate-700"></div>
-                <h3 class="text-3xl font-bold mx-4 flex items-center text-white">
-                    <i class="fas fa-star text-yellow-400 mr-3"></i>Featured Work
-                </h3>
-                <div class="flex-grow border-t border-slate-700"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-                
-                <!-- Excelerate Platform -->
-                <div class="project-card cosmic-card rounded-2xl shadow-xl overflow-hidden group border border-slate-700/60" data-category="web">
-                    <div class="relative overflow-hidden h-64 cursor-pointer" onclick="openGallery('Excelerate - Global Education Platform', ['Global Education Platform 1 Home.jpg', 'Global Education Platform 2 About us.jpg'])">
-                        <img src="assets/images/Global Education Platform 1 Home.jpg" alt="Excelerate Global Education Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                            <div class="text-white text-center">
-                                <i class="fas fa-images text-5xl mb-2"></i>
-                                <p class="text-lg font-semibold">View Gallery (2 images)</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                            <span class="text-slate-400 text-sm">Educational Platform</span>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Global Education Platform</h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed">
-                            Comprehensive platform connecting students with global internship opportunities and workshops. 
-                            Features student registration, employer partnerships, educator collaboration, and complete pathway management.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="project-badge">HTML5</span>
-                            <span class="project-badge">CSS3</span>
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">Firebase</span>
-                            <span class="project-badge">Responsive Design</span>
-                        </div>
-                        <div class="flex gap-3">
-                            <a href="https://github.com/antonyarunga8-hub/global-education-platform" target="_blank" 
-                               class="flex-1 text-center bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all">
-                                <i class="fab fa-github mr-2"></i>View Code
-                            </a>
-                            <a href="https://github.com/antonyarunga8-hub/global-education-platform" target="_blank" class="flex-1 text-center border-2 border-blue-500 text-blue-400 px-6 py-3 rounded-xl font-semibold hover:bg-blue-600/20 transform hover:-translate-y-1 transition-all">
-                                <i class="fas fa-external-link-alt mr-2"></i>View Repo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lmonde Cafe Platform -->
-                <div class="project-card cosmic-card rounded-2xl shadow-xl overflow-hidden group border border-slate-700/60" data-category="web">
-                    <div class="relative overflow-hidden h-64 cursor-pointer" onclick="openGallery('Lmonde Cafe', ['Modern Cafe Commerce Platform1 Home.jpg', 'Modern Cafe Commerce Platform2 About us.jpg'])">
-                        <img src="assets/images/Modern Cafe Commerce Platform1 Home.jpg" alt="Lmonde Cafe Web Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                            <div class="text-white text-center">
-                                <i class="fas fa-images text-5xl mb-2"></i>
-                                <p class="text-lg font-semibold">View Gallery (2 images)</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                            <span class="text-slate-400 text-sm">Hospitality &amp; Commerce</span>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-3 text-white">Lmonde Cafe</h3>
-                        <p class="text-slate-300 mb-6 leading-relaxed">
-                            Full-stack brand website, frictionless online ordering system, delivery/pickup infrastructure, customer relationship tools, and restaurant admin dashboard working as one unified platform.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="project-badge">React</span>
-                            <span class="project-badge">Vite</span>
-                            <span class="project-badge">TypeScript</span>
-                            <span class="project-badge">Material-UI</span>
-                            <span class="project-badge">Tailwind</span>
-                        </div>
-                        <div class="flex gap-3">
-                            <a href="https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app" target="_blank" rel="noopener noreferrer"
-                               class="flex-1 text-center bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all">
-                                <i class="fab fa-github mr-2"></i>View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+<body data-page="projects">
+<!-- header -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="wrap site-nav" aria-label="Main">
+            <a class="brand" href="index.html"><img src="assets/images/opt/logo-96.webp" alt="" width="38" height="38">Antony Arunga</a>
+            <ul class="site-menu" id="site-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><div class="top"><a href="about.html">About</a><button type="button" aria-expanded="false" aria-controls="menu-about" aria-label="About menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+                <ul class="sub-menu" id="menu-about"><li><a href="about.html#experience">Experience</a></li><li><a href="about.html#education">Education &amp; learning</a></li><li><a href="about.html#skills">Skills</a></li><li><a href="certifications.html">Certifications</a></li></ul></li>
+            <li><div class="top"><a href="projects.html" aria-current="page">Projects</a><button type="button" aria-expanded="false" aria-controls="menu-projects" aria-label="Projects menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+                <ul class="sub-menu" id="menu-projects"><li><a href="projects.html" aria-current="page">All projects</a></li><li><a href="walkthroughs.html">Walkthroughs</a></li><li><a href="guides.html">User guides</a></li></ul></li>
+            <li><div class="top"><a href="support.html">Expertise</a><button type="button" aria-expanded="false" aria-controls="menu-support" aria-label="Expertise menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
+                <ul class="sub-menu" id="menu-support"><li><a href="support.html">Software support &amp; systems</a></li><li><a href="communications.html">Communications &amp; strategy</a></li></ul></li>
+            <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Change theme"><i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i></button>
+            <button type="button" class="icon-btn" id="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><i class="fas fa-bars" aria-hidden="true"></i></button>
+        </nav>
+    </header>
+<!-- /header -->
+    <main id="main" tabindex="-1">
+        <section class="page-head wrap">
+            <h1>Projects</h1>
+            <p class="lead">Live platforms, client systems and works in progress. Code is linked where the repository is public; private and commercial work is shown through walkthroughs.</p>
         </section>
-
-        <!-- Other Projects -->
-        <section class="project-section">
-            <div class="flex items-center mb-8">
-                <div class="flex-grow border-t border-slate-700"></div>
-                <h3 class="text-3xl font-bold mx-4 text-white">More Projects</h3>
-                <div class="flex-grow border-t border-slate-700"></div>
+        <section class="wrap" aria-label="Project catalogue">
+            <div class="toolbar">
+                <div class="filters" data-filters="projects" role="group" aria-label="Filter projects by category"></div>
+                <div class="search"><label class="visually-hidden" for="project-search">Search projects</label><input class="input" id="project-search" type="search" data-search="projects" placeholder="Search by name or technology"></div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-
-                <!-- Cheers Hotel Sales Records App (POS) -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-blue-500/80" data-category="mobile saas">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('Cheers Hotel POS (sensitive details blurred)', ['cheers-pos-login.webp', 'cheers-pos-dashboard.webp', 'cheers-pos-new-order.webp', 'cheers-pos-menu-management.webp', 'cheers-pos-analytics.webp'])">
-                        <img src="assets/images/cheers-pos-new-order.webp" alt="Cheers Hotel POS new order screen, sensitive details blurred" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
-                            <div class="text-white text-center">
-                                <i class="fas fa-search-plus text-4xl mb-1"></i>
-                                <p class="text-sm font-semibold">Click to Enlarge</p>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-2 right-2 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            ✓ Active POS App
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                            <span class="text-slate-400 text-xs">Mobile & SaaS</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Cheers Hotel Sales Records (POS)</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            A POS-style app replacing Cheers Hotel's manual receipt book. Orders can be recorded either at the desktop till or from a staff member's phone at tables.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Dart</span>
-                            <span class="project-badge">Flutter</span>
-                            <span class="project-badge">Firebase</span>
-                            <span class="project-badge">POS App</span>
-                        </div>
-                        <a href="walkthrough.html?slug=cheers-hotel-pos" class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
-                            <i class="fas fa-images mr-2"></i>View Walkthrough
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Cross-Platform Mobile Learning App -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-indigo-500/80" data-category="mobile">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 flex items-center justify-center">
-                        <i class="fas fa-mobile-alt text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            ✓ Mobile App
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Cross-Platform Mobile Learning App</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            A cross-platform mobile learning application built with Flutter, featuring interactive course lessons, progress tracking, and student assessments.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Flutter</span>
-                            <span class="project-badge">Dart</span>
-                            <span class="project-badge">Firebase</span>
-                            <span class="project-badge">Cross-Platform</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/mobile-learning-app" target="_blank"
-                           class="block text-center bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- AI4SMES SaaS Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-purple-500/80" data-category="aiml saas">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" style="background:#0d1520" onclick="openGallery('AI4SMEs Africa', ['ai4smes-africa-logo.webp'])">
-                        <img src="assets/images/ai4smes-africa-logo.webp" alt="AI4SMEs Africa logo: Building Africa's AI Business OS" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
-                            <div class="text-white text-center">
-                                <i class="fas fa-search-plus text-4xl mb-1"></i>
-                                <p class="text-sm font-semibold">Click to Enlarge</p>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-2 right-2 bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            AI Platform
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ ACTIVE</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">AI4SMEs Automation Platform</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            AI-powered SaaS platform enabling businesses to automate operations, improve productivity, increase revenue, and make smarter decisions with easy-to-use AI tools.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Python</span>
-                            <span class="project-badge">AI/ML</span>
-                            <span class="project-badge">PyTorch</span>
-                            <span class="project-badge">React</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/AI4SMES" target="_blank"
-                           class="block text-center bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- SecurePay Fintech -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="saas web">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-700 flex items-center justify-center">
-                        <i class="fas fa-shield-alt text-white text-7xl opacity-100" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">SecurePay Fintech</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Secure payment processing platform with multi-currency support, fraud detection algorithms, and real-time transaction tracking.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Python</span>
-                            <span class="project-badge">Flask</span>
-                            <span class="project-badge">MySQL</span>
-                            <span class="project-badge">Firebase</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/securepay-fintech" target="_blank"
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Kolman Grains Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-amber-500 via-orange-600 to-yellow-700 flex items-center justify-center">
-                        <i class="fas fa-seedling text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Kolman Grains Retail Platform</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            E-commerce and inventory tracking system for grain distribution, agricultural product management, and sales reporting.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">PHP</span>
-                            <span class="project-badge">MySQL</span>
-                            <span class="project-badge">HTML5</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/kolman-grains" target="_blank" 
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- TWC Signatures -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-teal-500 via-emerald-600 to-green-700 flex items-center justify-center">
-                        <i class="fas fa-file-signature text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">TWC Digital Signatures</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Digital signature generator and document management tool allowing users to capture, verify, and export digital signatures.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">HTML5</span>
-                            <span class="project-badge">CSS3</span>
-                            <span class="project-badge">Canvas API</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/twc-signatures" target="_blank" 
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Portfolio Website -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('Personal Portfolio Website', ['Personal Portfolio Website 1Home.jpg', 'Personal Portfolio Website 2About.jpg', 'Personal Portfolio Website 3 Projects.jpg', 'Personal Portfolio Website 4 Contact.jpg'])">
-                        <img src="assets/images/Personal Portfolio Website 1Home.jpg" alt="Personal Portfolio Website" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
-                            <div class="text-white text-center">
-                                <i class="fas fa-images text-4xl mb-1"></i>
-                                <p class="text-sm font-semibold">View Gallery (4 images)</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Personal Portfolio Website</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Modern portfolio with dynamic project loading, contact form, interactive Ynot AI Chatbot, and SEO optimization.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Python</span>
-                            <span class="project-badge">Flask</span>
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">Tailwind</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-" target="_blank" 
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Wild Safari Tours -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('Wild Safari Tours', ['wild-safari-tours-logo.webp'])">
-                        <img src="assets/images/wild-safari-tours-logo.webp" alt="Wild Safari Tours logo" class="w-full h-full object-contain bg-white p-2 group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
-                            <div class="text-white text-center">
-                                <i class="fas fa-search-plus text-4xl mb-1"></i>
-                                <p class="text-sm font-semibold">Click to Enlarge</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Wild Safari Tours</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Booking platform for safari tours with package management, gallery, and customer reviews.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">HTML5</span>
-                            <span class="project-badge">CSS3</span>
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">Firebase</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/Safari-tour-company-" target="_blank" 
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Grow AI -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-purple-500/80" data-category="aiml saas">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-purple-600 via-indigo-700 to-pink-600 flex items-center justify-center">
-                        <i class="fas fa-brain text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            AI & Growth
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ ACTIVE</span>
-                            <span class="text-slate-400 text-xs">AI/ML & SaaS</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Grow AI</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            AI-powered growth and intelligence platform providing automated customer insights, predictive modeling, and intelligent workflow optimization.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Python</span>
-                            <span class="project-badge">AI/ML</span>
-                            <span class="project-badge">FastAPI</span>
-                            <span class="project-badge">PyTorch</span>
-                            <span class="project-badge">OpenAI API</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/growai-saas" target="_blank" 
-                           class="block text-center bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Arunga Bar Sales Records (POS) -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-emerald-500/80" data-category="mobile saas">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('Arunga Bar POS (sensitive details blurred)', ['arunga-bar-pos-terminal-lock.webp', 'arunga-bar-pos-register.webp', 'arunga-bar-pos-analytics.webp'])">
-                        <img src="assets/images/arunga-bar-pos-register.webp" alt="Arunga Bar POS register screen, sensitive details blurred" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
-                            <div class="text-white text-center">
-                                <i class="fas fa-search-plus text-4xl mb-1"></i>
-                                <p class="text-sm font-semibold">Click to Enlarge</p>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-2 right-2 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            ✓ Active POS
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                            <span class="text-slate-400 text-xs">Mobile & SaaS</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Arunga Bar Sales Records (POS)</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Custom digital point-of-sale and sales records system for bar and hospitality operations, enabling rapid order logging, stock tracking, and revenue reporting across mobile & desktop.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Dart</span>
-                            <span class="project-badge">Flutter</span>
-                            <span class="project-badge">Firebase</span>
-                            <span class="project-badge">POS System</span>
-                        </div>
-                        <a href="walkthrough.html?slug=arunga-bar-pos" class="block text-center bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition font-semibold">
-                            <i class="fas fa-images mr-2"></i>View Walkthrough
-                        </a>
-                    </div>
-                </div>
-
-                <!-- ArungaStudio Web Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-blue-500/80" data-category="web saas">
-                    <div class="relative h-48 overflow-hidden cursor-pointer group" onclick="openGallery('ArungaStudio Web Platform', ['arungastudio-home-desktop.webp', 'arungastudio-home-mobile.webp'])">
-                        <img src="assets/images/arungastudio-home-desktop.webp" alt="ArungaStudio home page, desktop view" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/50">
-                            <div class="text-white text-center">
-                                <i class="fas fa-search-plus text-4xl mb-1"></i>
-                                <p class="text-sm font-semibold">Click to Enlarge</p>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-2 right-2 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            MERN Stack
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-blue-500/20 text-blue-300 border border-blue-500/40 text-xs font-bold px-3 py-1 rounded-full">★ OFFICIAL PLATFORM</span>
-                            <span class="text-slate-400 text-xs">Full-Stack Web</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">ArungaStudio Web Platform</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Full-stack web application built on the MERN stack (MongoDB, Express.js, React, Node.js). Serves as the official digital home for ArungaStudio, showcasing software and web products, case studies, and hosting a Global Learning Pathways portal that curates and tracks certifications, courses, and learning programs.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">MongoDB</span>
-                            <span class="project-badge">Express.js</span>
-                            <span class="project-badge">React</span>
-                            <span class="project-badge">Node.js</span>
-                            <span class="project-badge">MERN Stack</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-" target="_blank" 
-                           class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Ubbaga Foundation -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 border-b border-slate-700/60 flex flex-col items-center justify-center gap-3 px-4 text-center" role="img" aria-label="Ubbaga Foundation placeholder">
-                        <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shadow-inner">
-                            <i class="fas fa-hand-holding-heart text-emerald-400 text-3xl"></i>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold tracking-wide uppercase text-slate-200">Ubbaga Foundation</p>
-                            <p class="text-xs text-slate-400">Preview image removed</p>
-                        </div>
-                        <div class="absolute bottom-2 right-2 bg-emerald-500/90 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Non-Profit Portal
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ COMPLETED</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Ubbaga Foundation</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Non-profit foundation web platform supporting community education, youth empowerment, and ethical leadership with M-Pesa donation processing and admin portal.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">PHP 8</span>
-                            <span class="project-badge">MySQL</span>
-                            <span class="project-badge">M-Pesa API</span>
-                            <span class="project-badge">JavaScript</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/Kaisha-Ubbaga-Foundation-" target="_blank" rel="noopener noreferrer"
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- StudoCorp Transit Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web saas">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-700 to-cyan-800 flex items-center justify-center">
-                        <i class="fas fa-bus-alt text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Transit System
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ ACTIVE</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">StudoCorp Transit Platform</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Real-time student transit tracking platform for Kenyan high schools, connecting parents, schools, and transport operators with automated route alerts.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">HTML5/CSS3</span>
-                            <span class="project-badge">Netlify</span>
-                            <span class="project-badge">Transit GPS</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/studocorp" target="_blank" rel="noopener noreferrer"
-                           class="block text-center bg-slate-800 text-white px-4 py-2 rounded-lg hover:bg-slate-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Swipe Next Door (SND) -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-orange-500/70" data-category="mobile web">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-orange-500 via-pink-600 to-purple-700 flex items-center justify-center">
-                        <i class="fas fa-id-card text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Key-Card Gated
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ PUBLIC REPO</span>
-                            <span class="text-slate-400 text-xs">Community App</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Swipe Next Door (SND)</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Community-only swipe and matching app for residents of Qwetu and Qejani student housing, gated by Qwetu (orange) or Qejani (purple) key card scan verification.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Community Auth</span>
-                            <span class="project-badge">Key Card Scan</span>
-                            <span class="project-badge">Profile Matching</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/Swipe-Next-Door" target="_blank" rel="noopener noreferrer"
-                           class="block text-center bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Marketplace Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web saas">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-800 flex items-center justify-center">
-                        <i class="fas fa-store text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-cyan-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Commerce
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">✓ PUBLIC REPO</span>
-                            <span class="text-slate-400 text-xs">E-Commerce</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Marketplace Platform</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Multi-vendor React commerce platform built with Vite featuring product discovery, category filtering, retail and wholesale listings, and buyer/seller workflows.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">React</span>
-                            <span class="project-badge">Vite</span>
-                            <span class="project-badge">JavaScript</span>
-                            <span class="project-badge">Retail &amp; Wholesale</span>
-                        </div>
-                        <a href="https://github.com/antonyarunga8-hub/react-webapp" target="_blank" rel="noopener noreferrer"
-                           class="block text-center bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition font-semibold">
-                            <i class="fab fa-github mr-2"></i>View Code
-                        </a>
-                    </div>
-                </div>
-
-                <!-- ArungaStudio Dev Studio IDE -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-indigo-500/80" data-category="saas web arungastudio">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-indigo-700 via-blue-800 to-slate-900 flex items-center justify-center">
-                        <i class="fas fa-terminal text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-indigo-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Commercial Product
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-bold px-3 py-1 rounded-full">★ ARUNGASTUDIO</span>
-                            <span class="text-slate-400 text-xs">Developer Tool</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">ArungaStudio Dev Studio IDE</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Developer-oriented productivity environment in the ArungaStudio commercial software ecosystem, connecting project workflows, code tooling, and product licensing.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">ArungaStudio</span>
-                            <span class="project-badge">Developer IDE</span>
-                            <span class="project-badge">Commercial Product</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="https://arunga-studio.web.app/products" target="_blank" rel="noopener noreferrer"
-                               class="flex-1 text-center bg-indigo-600 text-white px-3 py-2 rounded-lg hover:bg-indigo-700 transition text-sm font-semibold">
-                                <i class="fas fa-cube mr-1"></i>Explore Product
-                            </a>
-                            <a href="https://arunga-studio.web.app/checkout" target="_blank" rel="noopener noreferrer"
-                               class="flex-1 text-center border border-indigo-400 text-indigo-300 px-3 py-2 rounded-lg hover:bg-indigo-600/20 transition text-sm font-semibold">
-                                <i class="fas fa-shopping-cart mr-1"></i>Purchase
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ArungaStudio Home Link -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-cyan-500/70" data-category="saas web arungastudio">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-cyan-700 via-teal-800 to-slate-900 flex items-center justify-center">
-                        <i class="fas fa-wifi text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-cyan-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Private Walkthrough
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold px-3 py-1 rounded-full">ARCHITECTURE &amp; MVP</span>
-                            <span class="text-slate-400 text-xs">Network Platform</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">ArungaStudio Home Link</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Remote home Wi-Fi connectivity and gateway management platform designed for authorized device visibility, network diagnostics, and secure gateway-mediated administration.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Gateway Architecture</span>
-                            <span class="project-badge">Network Diagnostics</span>
-                            <span class="project-badge">Secure Auth</span>
-                        </div>
-                        <a href="walkthrough.html?slug=arungastudio-home-link"
-                           class="block text-center bg-cyan-600 text-white px-4 py-2 rounded-lg hover:bg-cyan-700 transition font-semibold">
-                            <i class="fas fa-lock-open mr-2"></i>View Walkthrough
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Community Forum Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border border-slate-700/60" data-category="web saas">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-violet-600 via-purple-700 to-fuchsia-800 flex items-center justify-center">
-                        <i class="fas fa-comments text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Private Walkthrough
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-bold px-3 py-1 rounded-full">PRIVATE WALKTHROUGH</span>
-                            <span class="text-slate-400 text-xs">Community</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Community Forum Platform</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Structured discussion and community platform supporting topic categories, threaded replies, search, member profiles, moderation queues, and admin controls.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Threads &amp; Replies</span>
-                            <span class="project-badge">Moderation</span>
-                            <span class="project-badge">Search &amp; Auth</span>
-                        </div>
-                        <a href="walkthrough.html?slug=community-forum-platform"
-                           class="block text-center bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition font-semibold">
-                            <i class="fas fa-eye mr-2"></i>View Walkthrough
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Dwell East — Kenyan Real Estate Platform -->
-                <div class="project-card cosmic-card rounded-xl shadow-lg overflow-hidden border-2 border-emerald-500/70" data-category="web saas">
-                    <div class="h-48 relative overflow-hidden bg-gradient-to-br from-emerald-600 via-green-700 to-teal-900 flex items-center justify-center">
-                        <i class="fas fa-building text-white text-7xl opacity-90" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));"></i>
-                        <div class="absolute bottom-2 right-2 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold">
-                            Kenyan PropTech MVP
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="mb-3 flex items-center justify-between">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3 py-1 rounded-full">MVP · WALKTHROUGH</span>
-                            <span class="text-slate-400 text-xs">Real Estate</span>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Dwell East — Kenyan Real Estate</h3>
-                        <p class="text-slate-300 mb-4 text-sm">
-                            Kenyan real estate MVP featuring property listings, search/filtering, buyer &amp; tenant enquiries, landlord workflows, Daraja M-Pesa STK Push integration, and Twilio WhatsApp alerts.
-                        </p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="project-badge">Next.js &amp; React</span>
-                            <span class="project-badge">Firebase</span>
-                            <span class="project-badge">Daraja M-Pesa</span>
-                            <span class="project-badge">Twilio WhatsApp</span>
-                        </div>
-                        <a href="walkthrough.html?slug=dwell-east"
-                           class="block text-center bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition font-semibold">
-                            <i class="fas fa-eye mr-2"></i>View Walkthrough
-                        </a>
-                    </div>
-                </div>
-
+            <p class="small" data-status="projects" role="status" style="margin-bottom:1rem"></p>
+            <div class="grid cols-3" data-list="projects">
+<!-- list:projects -->
+<article class="card item" id="arungastudio-platform"><button type="button" class="media" data-gallery="arungastudio-platform"><img src="assets/images/arungastudio-home-desktop.webp" alt="ArungaStudio home page on desktop" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 2 images<span class="visually-hidden"> of ArungaStudio Web Platform</span></span></button><div class="item-top"><span>Full-stack web</span><span class="status good">Live</span></div>
+<h3 class="item-title"><img src="assets/images/arungastudio-logo.png" alt="" width="38" height="38" loading="lazy"><span>ArungaStudio Web Platform</span></h3>
+<p>The official home of ArungaStudio: software and web products, case studies, community, and a Global Learning Pathways portal for certifications and courses.</p><ul class="tags"><li class="tag">MongoDB</li><li class="tag">Express.js</li><li class="tag">React</li><li class="tag">Node.js</li></ul><div class="actions"><a class="btn btn-small" href="https://arunga-studio.web.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Visit platform<span class="visually-hidden">: ArungaStudio Web Platform</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card item" id="cheers-hotel-pos"><button type="button" class="media" data-gallery="cheers-hotel-pos"><img src="assets/images/cheers-pos-new-order.webp" alt="New order" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 5 images<span class="visually-hidden"> of Cheers Hotel Sales &amp; Records POS</span></span></button><div class="item-top"><span>POS &amp; operations</span><span class="status good">In daily use</span></div>
+<h3 class="item-title"><span>Cheers Hotel Sales &amp; Records POS</span></h3>
+<p>Replaced a hotel’s manual receipt book. Staff take orders at the Windows till or on Android phones, records sync in real time and receipts print over the LAN.</p><ul class="tags"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">Firebase</li><li class="tag">ESC/POS printing</li></ul><p class="note"><i class="fas fa-lock" aria-hidden="true"></i><span>Private client system. Sensitive details are blurred.</span></p><div class="actions"><a class="btn btn-small" href="walkthrough.html?slug=cheers-hotel-pos"><i class="fas fa-book-open" aria-hidden="true"></i>Walkthrough<span class="visually-hidden">: Cheers Hotel Sales &amp; Records POS</span></a><a class="btn btn-small" href="guides.html#cheers-hotel-pos"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Cheers Hotel Sales &amp; Records POS</span></a></div></article>
+<article class="card item" id="arunga-bar-pos"><button type="button" class="media" data-gallery="arunga-bar-pos"><img src="assets/images/arunga-bar-pos-register.webp" alt="Register with low-stock flags" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 3 images<span class="visually-hidden"> of Arunga Bar POS &amp; Inventory</span></span></button><div class="item-top"><span>POS &amp; operations</span><span class="status good">Delivered</span></div>
+<h3 class="item-title"><span>Arunga Bar POS &amp; Inventory</span></h3>
+<p>Point of sale, stock tracking, reservations and automated shift closeouts for a hospitality client, with a sealed daily ledger and CSV export.</p><ul class="tags"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">Firebase</li><li class="tag">Role-based access</li></ul><p class="note"><i class="fas fa-lock" aria-hidden="true"></i><span>Private client system. Sensitive details are blurred.</span></p><div class="actions"><a class="btn btn-small" href="walkthrough.html?slug=arunga-bar-pos"><i class="fas fa-book-open" aria-hidden="true"></i>Walkthrough<span class="visually-hidden">: Arunga Bar POS &amp; Inventory</span></a><a class="btn btn-small" href="guides.html#arunga-bar-pos"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Arunga Bar POS &amp; Inventory</span></a></div></article>
+<article class="card item" id="ai4smes-africa"><button type="button" class="media contain" style="background:#ffffff" data-gallery="ai4smes-africa"><img src="assets/images/ai4smes-africa-logo.webp" alt="AI4SMEs Africa" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> Enlarge<span class="visually-hidden"> of AI4SMEs Africa</span></span></button><div class="item-top"><span>AI &amp; business</span><span class="status warn">Early demo</span></div>
+<h3 class="item-title"><span>AI4SMEs Africa</span></h3>
+<p>An early browser demo of an operating system for small businesses: invoices, sales leads, marketing drafts and customer replies in one workspace. No AI model is connected yet. Antony is Co-Founder and CTO.</p><ul class="tags"><li class="tag">React 18</li><li class="tag">Vite</li><li class="tag">Tailwind CSS</li><li class="tag">Recharts</li><li class="tag">Playwright</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/AI4SMES" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: AI4SMEs Africa</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#ai4smes-africa"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: AI4SMEs Africa</span></a></div></article>
+<article class="card item" id="wild-safari-tours"><button type="button" class="media" data-gallery="wild-safari-tours"><img src="assets/images/opt/safari-platform.webp" alt="Safari tour company platform home page" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 2 images<span class="visually-hidden"> of Wild Safari Tours</span></span></button><div class="item-top"><span>Travel &amp; booking</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><img src="assets/images/wild-safari-tours-logo.webp" alt="" width="38" height="38" loading="lazy"><span>Wild Safari Tours</span></h3>
+<p>Safari tour company platform with tour packages and booking, a React staff portal and a serverless Firebase backend, covered by unit, emulator and browser tests.</p><ul class="tags"><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">Firebase</li><li class="tag">React staff portal</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/Safari-tour-company-" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Wild Safari Tours</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#wild-safari-tours"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Wild Safari Tours</span></a></div></article>
+<article class="card item" id="lmonde-cafe"><button type="button" class="media" data-gallery="lmonde-cafe"><img src="assets/images/opt/lmonde-cafe-1.webp" alt="Lmonde Cafe home page" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 2 images<span class="visually-hidden"> of Lmonde Cafe</span></span></button><div class="item-top"><span>Hospitality &amp; commerce</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><span>Lmonde Cafe</span></h3>
+<p>Restaurant website and ordering app with menu customisation, checkout, table reservations and a staff portal that includes a kitchen display.</p><ul class="tags"><li class="tag">Next.js 14</li><li class="tag">React 18</li><li class="tag">TypeScript</li><li class="tag">Tailwind CSS</li><li class="tag">Firebase</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Lmonde Cafe</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#lmonde-cafe"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Lmonde Cafe</span></a></div></article>
+<article class="card item" id="arungastudio-dev-studio-ide"><div class="media"><span class="placeholder"><i class="fas fa-code" aria-hidden="true"></i><span>ArungaStudio Dev Studio IDE</span></span></div><div class="item-top"><span>Developer tool</span><span class="status warn">In development</span></div>
+<h3 class="item-title"><span>ArungaStudio Dev Studio IDE</span></h3>
+<p>A developer workspace in the ArungaStudio range. Accounts, organisations, roles and projects work locally today; the code editor itself is still to be built.</p><ul class="tags"><li class="tag">React 19</li><li class="tag">Vite</li><li class="tag">Express 5</li><li class="tag">SQLite</li></ul><div class="actions"><a class="btn btn-small" href="walkthrough.html?slug=arungastudio-dev-studio-ide"><i class="fas fa-book-open" aria-hidden="true"></i>Walkthrough<span class="visually-hidden">: ArungaStudio Dev Studio IDE</span></a><a class="btn btn-small" href="https://arunga-studio.web.app/products" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Product page<span class="visually-hidden">: ArungaStudio Dev Studio IDE</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="https://arunga-studio.web.app/checkout" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Checkout<span class="visually-hidden">: ArungaStudio Dev Studio IDE</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card item" id="arungastudio-home-link"><div class="media"><span class="placeholder"><i class="fas fa-wifi" aria-hidden="true"></i><span>ArungaStudio Home Link</span></span></div><div class="item-top"><span>Network platform</span><span class="status warn">Working prototype</span></div>
+<h3 class="item-title"><span>ArungaStudio Home Link</span></h3>
+<p>Remote home Wi-Fi monitoring through an outbound gateway agent. The first slice works end to end against a simulated gateway; it is not deployed.</p><ul class="tags"><li class="tag">React</li><li class="tag">TypeScript</li><li class="tag">Express 5</li><li class="tag">MongoDB</li><li class="tag">Go agent</li></ul><p class="note"><i class="fas fa-lock" aria-hidden="true"></i><span>Shown as a private walkthrough.</span></p><div class="actions"><a class="btn btn-small" href="walkthrough.html?slug=arungastudio-home-link"><i class="fas fa-book-open" aria-hidden="true"></i>Walkthrough<span class="visually-hidden">: ArungaStudio Home Link</span></a></div></article>
+<article class="card item" id="dwell-east"><div class="media"><span class="placeholder"><i class="fas fa-house" aria-hidden="true"></i><span>Dwell East</span></span></div><div class="item-top"><span>Real estate</span><span class="status warn">Development build</span></div>
+<h3 class="item-title"><span>Dwell East</span></h3>
+<p>Property listings, search and enquiries for the Kenyan market, on web and mobile. It is a development build: not deployed, with payments switched off.</p><ul class="tags"><li class="tag">Next.js 16</li><li class="tag">Expo</li><li class="tag">Firebase</li><li class="tag">M-Pesa Daraja design</li></ul><p class="note"><i class="fas fa-lock" aria-hidden="true"></i><span>Shown as a private walkthrough.</span></p><div class="actions"><a class="btn btn-small" href="walkthrough.html?slug=dwell-east"><i class="fas fa-book-open" aria-hidden="true"></i>Walkthrough<span class="visually-hidden">: Dwell East</span></a></div></article>
+<article class="card item" id="ubbaga-foundation"><div class="media"><span class="placeholder"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i><span>Ubbaga Foundation</span></span></div><div class="item-top"><span>Non-profit</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><span>Ubbaga Foundation</span></h3>
+<p>Website for a foundation working in community education, youth empowerment and ethical leadership, with M-Pesa donations and an admin portal.</p><ul class="tags"><li class="tag">PHP 8</li><li class="tag">MySQL</li><li class="tag">M-Pesa API</li><li class="tag">JavaScript</li></ul><p class="note"><i class="fas fa-lock" aria-hidden="true"></i><span>The repository is private.</span></p><div class="actions"></div></article>
+<article class="card item" id="swipe-next-door"><div class="media"><span class="placeholder"><i class="fas fa-id-card" aria-hidden="true"></i><span>Swipe Next Door</span></span></div><div class="item-top"><span>Community app</span><span class="status ">Public repository</span></div>
+<h3 class="item-title"><span>Swipe Next Door</span></h3>
+<p>A residents-only matching app for Qwetu and Qejani student housing. A key card check gates access, and a FastAPI service ranks the feed.</p><ul class="tags"><li class="tag">Flutter</li><li class="tag">Firebase</li><li class="tag">TypeScript</li><li class="tag">FastAPI</li><li class="tag">Redis</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/Swipe-Next-Door" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Swipe Next Door</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#swipe-next-door"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Swipe Next Door</span></a></div></article>
+<article class="card item" id="marketplace"><div class="media"><span class="placeholder"><i class="fas fa-store" aria-hidden="true"></i><span>Marketplace (ApseShopping)</span></span></div><div class="item-top"><span>E-commerce</span><span class="status good">Live demo</span></div>
+<h3 class="item-title"><span>Marketplace (ApseShopping)</span></h3>
+<p>Multi-vendor shop with retail, wholesale and services pages, cart, wishlist, protected routes and an admin panel.</p><ul class="tags"><li class="tag">React</li><li class="tag">Vite</li><li class="tag">React Router</li><li class="tag">Context API</li><li class="tag">Web Crypto</li></ul><div class="actions"><a class="btn btn-small" href="https://apseshopping-react.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Live demo<span class="visually-hidden">: Marketplace (ApseShopping)</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/react-webapp" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Marketplace (ApseShopping)</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#marketplace"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Marketplace (ApseShopping)</span></a></div></article>
+<article class="card item" id="community-forum-platform"><div class="media"><span class="placeholder"><i class="fas fa-comments" aria-hidden="true"></i><span>Community Forum Platform</span></span></div><div class="item-top"><span>Community</span><span class="status ">Private walkthrough</span></div>
+<h3 class="item-title"><span>Community Forum Platform</span></h3>
+<p>Topic categories, threaded replies, search, member profiles, moderation queues and admin controls.</p><ul class="tags"><li class="tag">React</li><li class="tag">REST API</li><li class="tag">Role-based access</li><li class="tag">Moderation</li></ul><p class="note"><i class="fas fa-lock" aria-hidden="true"></i><span>Shown as a private walkthrough.</span></p><div class="actions"><a class="btn btn-small" href="walkthrough.html?slug=community-forum-platform"><i class="fas fa-book-open" aria-hidden="true"></i>Walkthrough<span class="visually-hidden">: Community Forum Platform</span></a></div></article>
+<article class="card item" id="global-education-platform"><button type="button" class="media" data-gallery="global-education-platform"><img src="assets/images/opt/global-education-1.webp" alt="Global Education Platform home page" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 2 images<span class="visually-hidden"> of Global Education Platform</span></span></button><div class="item-top"><span>Education</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><span>Global Education Platform</span></h3>
+<p>Connects students with internships, workshops and masterclasses, with registration, employer partnerships, educator tools and pathway tracking.</p><ul class="tags"><li class="tag">HTML5</li><li class="tag">JavaScript</li><li class="tag">Tailwind CSS</li><li class="tag">Firebase</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/global-education-platform" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Global Education Platform</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card item" id="growai"><div class="media"><span class="placeholder"><i class="fas fa-seedling" aria-hidden="true"></i><span>GrowAI</span></span></div><div class="item-top"><span>AI &amp; growth</span><span class="status good">Active</span></div>
+<h3 class="item-title"><span>GrowAI</span></h3>
+<p>Tools for content creators: captions, ideas, growth plans, scheduling, reply templates, link-in-bio pages and analytics, on web and Flutter mobile.</p><ul class="tags"><li class="tag">Next.js 14</li><li class="tag">TypeScript</li><li class="tag">Flutter</li><li class="tag">Prisma</li><li class="tag">GPT-4o</li><li class="tag">Stripe</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/growai-saas" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: GrowAI</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#growai"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: GrowAI</span></a></div></article>
+<article class="card item" id="securepay-fintech"><div class="media"><span class="placeholder"><i class="fas fa-shield-alt" aria-hidden="true"></i><span>SecurePay Fintech</span></span></div><div class="item-top"><span>Fintech</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><span>SecurePay Fintech</span></h3>
+<p>Money management for individuals and small businesses: multi-currency wallet, bill payments, invoicing, payroll and a developer API portal.</p><ul class="tags"><li class="tag">Flutter</li><li class="tag">Node.js functions</li><li class="tag">Firebase</li><li class="tag">M-Pesa Daraja</li></ul><div class="actions"><a class="btn btn-small" href="https://secure-pay-woad.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Live demo<span class="visually-hidden">: SecurePay Fintech</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/securepay-fintech" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: SecurePay Fintech</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#securepay-fintech"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: SecurePay Fintech</span></a></div></article>
+<article class="card item" id="mobile-learning-app"><div class="media"><span class="placeholder"><i class="fas fa-mobile-alt" aria-hidden="true"></i><span>Mobile Learning App</span></span></div><div class="item-top"><span>Education</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><span>Mobile Learning App</span></h3>
+<p>Course discovery, enrolment, progress tracking and achievements in Flutter. Built with Excelerate Team 4; Antony built the badges, certificates and edit-profile screens.</p><ul class="tags"><li class="tag">Flutter</li><li class="tag">Dart</li><li class="tag">Provider</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/mobile-learning-app" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Mobile Learning App</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#mobile-learning-app"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Mobile Learning App</span></a></div></article>
+<article class="card item" id="studocorp-transit"><div class="media"><span class="placeholder"><i class="fas fa-bus" aria-hidden="true"></i><span>StudoCorp Transit</span></span></div><div class="item-top"><span>Transport</span><span class="status good">Active</span></div>
+<h3 class="item-title"><span>StudoCorp Transit</span></h3>
+<p>School travel tracking for Kenyan high schools, keeping students, parents and administrators informed during term breaks.</p><ul class="tags"><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">Netlify</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/studocorp" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: StudoCorp Transit</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card item" id="kolman-grains"><div class="media"><span class="placeholder"><i class="fas fa-seedling" aria-hidden="true"></i><span>Kolman Grains</span></span></div><div class="item-top"><span>Corporate website</span><span class="status ">Client website</span></div>
+<h3 class="item-title"><span>Kolman Grains</span></h3>
+<p>Corporate website for a grain storage, monitoring and drying company, with a working enquiry form and automated browser tests.</p><ul class="tags"><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">Netlify</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/kolman-grains" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Kolman Grains</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card item" id="twc-signatures"><div class="media"><span class="placeholder"><i class="fas fa-signature" aria-hidden="true"></i><span>TWC Email Signatures</span></span></div><div class="item-top"><span>Brand tooling</span><span class="status good">Completed</span></div>
+<h3 class="item-title"><span>TWC Email Signatures</span></h3>
+<p>HTML email signature system with brand colours and image assets for The Wealth Concierge.</p><ul class="tags"><li class="tag">HTML email</li><li class="tag">CSS</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/twc-signatures" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: TWC Email Signatures</span><span class="visually-hidden"> (opens in a new tab)</span></a></div></article>
+<article class="card item" id="portfolio-platform"><button type="button" class="media" data-gallery="portfolio-platform"><img src="assets/images/opt/portfolio-1.webp" alt="Earlier version: home" width="800" height="500" loading="lazy" decoding="async"><span class="count"><i class="fas fa-expand" aria-hidden="true"></i> 4 images<span class="visually-hidden"> of Portfolio Platform</span></span></button><div class="item-top"><span>Full-stack web</span><span class="status good">Live</span></div>
+<h3 class="item-title"><span>Portfolio Platform</span></h3>
+<p>This site: a Flask API with content management, lead tracking and security monitoring behind a fast static frontend and the Ynot assistant.</p><ul class="tags"><li class="tag">Python</li><li class="tag">Flask</li><li class="tag">PostgreSQL</li><li class="tag">JavaScript</li><li class="tag">Tailwind CSS</li></ul><div class="actions"><a class="btn btn-small" href="https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>View code<span class="visually-hidden">: Portfolio Platform</span><span class="visually-hidden"> (opens in a new tab)</span></a><a class="btn btn-small" href="guides.html#portfolio-platform"><i class="fas fa-circle-info" aria-hidden="true"></i>User guide<span class="visually-hidden">: Portfolio Platform</span></a></div></article>
+<!-- /list:projects -->
             </div>
+            <div class="card empty stack" data-empty="projects" hidden><p>No project matches that search.</p><button type="button" class="btn" data-reset="projects">Show all projects</button></div>
         </section>
-
-        <!-- CTA Section -->
-        <section class="mt-20 text-center">
-            <div class="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-2xl p-12 max-w-4xl mx-auto shadow-2xl">
-                <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Let's Build Something Amazing</h3>
-                <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-                    Have a project in mind? I'm always excited to collaborate on new ideas and solve challenging problems.
-                </p>
-                <div class="flex gap-4 justify-center flex-wrap">
-                    <a href="contact.html" class="inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition transform hover:scale-105 shadow-lg">
-                        <i class="fas fa-paper-plane mr-2"></i>Start a Conversation
-                    </a>
-                    <a href="https://github.com/antonyarunga8-hub" target="_blank" class="inline-block bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition transform hover:scale-105">
-                        <i class="fab fa-github mr-2"></i>Browse GitHub
-                    </a>
-                </div>
-            </div>
+        <section class="section wrap" style="padding-top:clamp(3rem,2rem + 4vw,5.5rem)">
+            <div class="card stack"><h2>Have a project in mind?</h2><p>Tell me what you need and I will reply with questions, a suggested approach and next steps.</p>
+                <div class="actions"><a class="btn btn-primary" href="contact.html?topic=project">Start a conversation</a><a class="btn" href="https://github.com/antonyarunga8-hub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>Browse GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></div></div>
         </section>
     </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white text-center p-8">
-        <div class="container mx-auto">
-            <p class="mb-4">&copy; 2026 Antony Arunga. All rights reserved.</p>
-            <div class="flex justify-center gap-6 text-xl">
-                <a href="https://github.com/antonyarunga8-hub" target="_blank" class="hover:text-blue-400 transition">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/antony-arunga-b1935138a/" target="_blank" class="hover:text-blue-400 transition">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://x.com/ArungaAnto79652" target="_blank" class="hover:text-blue-400 transition">
-                    <i class="fab fa-twitter"></i>
-                </a>
-            </div>
+<!-- footer -->
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div><h2>Antony Arunga</h2><p class="small">Full-Stack Software Engineer | AI Software Engineer. Nairobi, Kenya, and remote.</p>
+                <div class="social"><a class="icon-btn" href="https://github.com/antonyarunga8-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i></a><a class="icon-btn" href="https://www.linkedin.com/in/antony-arunga-b1935138a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a><a class="icon-btn" href="https://x.com/ArungaAnto79652" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) (opens in a new tab)"><i class="fab fa-twitter" aria-hidden="true"></i></a></div></div>
+            <div><h2>Portfolio</h2><ul><li><a href="projects.html">Projects</a></li><li><a href="walkthroughs.html">Walkthroughs</a></li><li><a href="guides.html">User guides</a></li><li><a href="certifications.html">Certifications</a></li></ul></div>
+            <div><h2>About</h2><ul><li><a href="about.html">Experience</a></li><li><a href="support.html">Support &amp; systems</a></li><li><a href="communications.html">Communications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div><h2>ArungaStudio</h2><ul><li><a href="https://arunga-studio.web.app/" target="_blank" rel="noopener noreferrer">Website<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://arunga-studio.web.app/products" target="_blank" rel="noopener noreferrer">Products<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/@arungastudio" target="_blank" rel="noopener noreferrer">YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://arunga-studio.web.app/community" target="_blank" rel="noopener noreferrer">Community access<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></div>
         </div>
+        <div class="wrap footer-end"><p>&copy; 2026 Antony Arunga. All rights reserved.</p></div>
     </footer>
-
-    <script src="js/config.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/chatbot.js"></script>
-    <script>
-        // Project Gallery Functionality
-        let currentGallery = [];
-        let currentIndex = 0;
-        let currentTitle = '';
-
-        function openGallery(title, images) {
-            currentGallery = images;
-            currentIndex = 0;
-            currentTitle = title;
-            document.getElementById('gallery-modal').classList.remove('hidden');
-            document.getElementById('gallery-modal').classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            showImage(0);
-        }
-
-        function closeGallery() {
-            document.getElementById('gallery-modal').classList.add('hidden');
-            document.getElementById('gallery-modal').classList.remove('flex');
-            document.body.style.overflow = 'auto';
-        }
-
-        function showImage(index) {
-            currentIndex = index;
-            const img = document.getElementById('gallery-image');
-            img.src = 'assets/images/' + currentGallery[index];
-            document.getElementById('gallery-title').textContent = currentTitle;
-            document.getElementById('current-image').textContent = index + 1;
-            document.getElementById('total-images').textContent = currentGallery.length;
-            
-            // Update thumbnails
-            const thumbnailsContainer = document.getElementById('gallery-thumbnails');
-            thumbnailsContainer.innerHTML = currentGallery.map((image, i) => `
-                <button onclick="showImage(${i})" class="w-16 h-16 rounded-lg overflow-hidden border-2 ${i === index ? 'border-blue-500' : 'border-white/30'} hover:border-blue-400 transition">
-                    <img src="assets/images/${image}" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover">
-                </button>
-            `).join('');
-        }
-
-        function nextImage() {
-            const nextIndex = (currentIndex + 1) % currentGallery.length;
-            showImage(nextIndex);
-        }
-
-        function previousImage() {
-            const prevIndex = (currentIndex - 1 + currentGallery.length) % currentGallery.length;
-            showImage(prevIndex);
-        }
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            const modal = document.getElementById('gallery-modal');
-            if (!modal.classList.contains('hidden')) {
-                if (e.key === 'ArrowRight') nextImage();
-                if (e.key === 'ArrowLeft') previousImage();
-                if (e.key === 'Escape') closeGallery();
-            }
-        });
-
-        // Close on background click
-        document.getElementById('gallery-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'gallery-modal') {
-                closeGallery();
-            }
-        });
-
-        // Filter Projects Category Pills Functionality (Matching Image 5)
-        function filterProjects(category, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            const cards = document.querySelectorAll('.project-card');
-            cards.forEach(card => {
-                const cat = card.getAttribute('data-category') || '';
-                if (category === 'all' || cat.split(' ').includes(category)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-
-            // Hide empty sections gracefully
-            document.querySelectorAll('.project-section').forEach(section => {
-                const visibleCards = Array.from(section.querySelectorAll('.project-card')).filter(c => c.style.display !== 'none');
-                if (visibleCards.length === 0 && category !== 'all') {
-                    section.style.display = 'none';
-                } else {
-                    section.style.display = 'block';
-                }
-            });
-        }
-    </script>
-</div>
+<!-- /footer -->
+<!-- scripts -->
+    <script src="js/config.js" defer></script>
+    <script src="js/experience-data.js" defer></script>
+    <script src="js/catalog-data.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/content-store.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/portfolio.js" defer></script>
+    <script src="js/ynot-engine.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+<!-- /scripts -->
 </body>
 </html>
