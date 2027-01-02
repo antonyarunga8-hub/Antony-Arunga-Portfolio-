@@ -1,4 +1,4 @@
-# Antony Arunga's Portfolio 2026
+# Antony Arunga's Portfolio
 
 **Full-Stack Software Engineer | AI Software Engineer — 3+ Years of Professional Experience**
 
@@ -21,75 +21,46 @@ Recruiter-ready full-stack engineering portfolio connecting **Antony Arunga's** 
 
 ---
 
-## 🖼️ Application Navigation & Visual Showcase
+## 🖼️ The site
 
-### 📱 Portfolio App Navigation Pages
+| Home | Projects |
+| --- | --- |
+| ![Home page](frontend/assets/images/projects/portfolio-platform/home-desktop.jpg) | ![Project collection](frontend/assets/images/projects/portfolio-platform/projects-desktop.jpg) |
 
-<table width="100%">
+## 📂 Projects
+
+25 projects, each with its own page, real screenshots where they exist, and its honest status. Eight of them:
+
+<table>
   <tr>
-    <td width="50%" align="center">
-      <b>1. Home Page (`index.html`)</b><br><br>
-      <img src="frontend/assets/images/Personal%20Portfolio%20Website%201Home.jpg" alt="Home Page" width="100%">
-      <br><sub>Hero banner, bio profile, statistics counter & tech stack</sub>
-    </td>
-    <td width="50%" align="center">
-      <b>2. About Page (`about.html`)</b><br><br>
-      <img src="frontend/assets/images/Personal%20Portfolio%20Website%202About.jpg" alt="About Page" width="100%">
-      <br><sub>Experience timeline, AI/ML background & skills radar</sub>
-    </td>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/arungastudio-platform"><img src="frontend/assets/images/projects/arungastudio-platform/cover-sm.jpg" alt="ArungaStudio cover" width="100%"></a><br><b>ArungaStudio</b><br><sub>Live. Private Repository</sub></td>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/cheers-hotel-pos"><img src="frontend/assets/images/projects/cheers-hotel-pos/cover-sm.jpg" alt="Cheers Hotel POS cover" width="100%"></a><br><b>Cheers Hotel POS</b><br><sub>In daily use. Private Repository</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center">
-      <b>3. Projects Page (`projects.html`)</b><br><br>
-      <img src="frontend/assets/images/Personal%20Portfolio%20Website%203%20Projects.jpg" alt="Projects Page" width="100%">
-      <br><sub>Dynamic project grid, tech filter tags & gallery modal</sub>
-    </td>
-    <td width="50%" align="center">
-      <b>4. Contact Page (`contact.html`)</b><br><br>
-      <img src="frontend/assets/images/Personal%20Portfolio%20Website%204%20Contact.jpg" alt="Contact Page" width="100%">
-      <br><sub>Interactive contact form, backend validation & social links</sub>
-    </td>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/ai4smes-africa"><img src="frontend/assets/images/projects/ai4smes-africa/cover-sm.jpg" alt="AI4SMEs cover" width="100%"></a><br><b>AI4SMEs</b><br><sub>Public demo, app in development</sub></td>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/growai"><img src="frontend/assets/images/projects/growai/cover-sm.jpg" alt="GrowAI cover" width="100%"></a><br><b>GrowAI</b><br><sub>Tested, not deployed</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/ynot-trade-ai"><img src="frontend/assets/images/projects/ynot-trade-ai/cover-sm.jpg" alt="Ynot Trade AI cover" width="100%"></a><br><b>Ynot Trade AI</b><br><sub>Early development, simulated money</sub></td>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/search-it"><img src="frontend/assets/images/projects/search-it/cover-sm.jpg" alt="Search-it cover" width="100%"></a><br><b>Search-it</b><br><sub>Tested, not deployed</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/ynot-os"><img src="frontend/assets/images/projects/ynot-os/cover-sm.jpg" alt="Ynot OS cover" width="100%"></a><br><b>Ynot OS</b><br><sub>Early prototype</sub></td>
+    <td width="50%"><a href="https://myportfolio-202-6.netlify.app/projects/securepay-fintech"><img src="frontend/assets/images/projects/securepay-fintech/cover-sm.jpg" alt="SecurePay cover" width="100%"></a><br><b>SecurePay</b><br><sub>In development. Private Repository</sub></td>
   </tr>
 </table>
 
----
+**[Full project catalogue](docs/PROJECT_CATALOGUE.md)** · [Screenshots and covers](docs/ASSET_INDEX.md) · [How to add or update a project](docs/PROJECT_GUIDE.md)
 
-### 🚀 Featured Application Projects Gallery
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>🎓 Global Education Platform (Home)</b><br><br>
-      <img src="frontend/assets/images/Global%20Education%20Platform%201%20Home.jpg" alt="Global Education Platform Home" width="100%">
-    </td>
-    <td width="50%" align="center">
-      <b>🎓 Global Education Platform (About)</b><br><br>
-      <img src="frontend/assets/images/Global%20Education%20Platform%202%20About%20us.jpg" alt="Global Education Platform About" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <b>🦁 Wild Safari Tours</b><br><br>
-      <img src="frontend/assets/images/wild-safari-tours-logo.webp" alt="Wild Safari Tours" width="50%">
-    </td>
-    <td width="50%" align="center">
-      <b>☕ Lmonde Cafe</b><br><br>
-      <img src="frontend/assets/images/Modern%20Cafe%20Commerce%20Platform1%20Home.jpg" alt="Lmonde Cafe" width="100%">
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <b>🏛️ Ubbaga Foundation</b><br>
-      <sub>Non-profit foundation platform with M-Pesa donation processing and admin portal. Imagery removed from public preview.</sub>
-    </td>
-  </tr>
-</table>
+Projects marked *Private Repository* are real. Their source is not public, so they are shown through their project page only.
 
 ---
 
 ## 🚀 Features
 
 - **Public site**: home, about, projects, certifications, user guides, walkthroughs, communications, support and contact pages, in light and dark themes.
+- **Project pages**: one page per project with its logo, cover, gallery, capabilities, evidence and known limits. Search and 13 category filters on the collection.
+- **Private projects**: listed with their status and never with a repository address. The site check, the CMS and the API each enforce it.
 - **Featured slideshow**: autoplay, pause, swipe, keyboard and category filters. Pinned projects lead; featured projects are shuffled daily.
 - **Content management**: projects, experience, education, learning, certificates, skills, guides, SEO text and site settings, with drafts, ordering and restore.
 - **Leads (CRM)**: every enquiry joins a lead with stages, notes, follow-ups, history, matching projects and a suggested reply.
@@ -109,7 +80,10 @@ frontend/
   admin-audit-logs.html    Email delivery log (/admin/audit-logs)
   css/site.css             Design system
   css/tailwind.css         Compiled utilities; do not edit
-  js/catalog-data.js       Projects, certificates, skills, learning, guides and SEO text
+  projects/                One generated page per project
+  assets/images/brand/     Logos; assets/images/projects/ holds covers and screenshots
+  js/projects-data.js      Project registry: the one place project facts are written
+  js/catalog-data.js       Certificates, skills, learning, guides and SEO text
   js/experience-data.js    Employment and education records
   js/content-store.js      Shipped content first, then whatever the CMS has published
   js/ui.js                 Templates used by the pages and by the build script
@@ -124,9 +98,10 @@ backend/
   tests/                   pytest suite
 scripts/
   build_seed.mjs           Data files to backend/seed/content.json
-  build_site.mjs           Shared page parts, prerendered lists and sitemap
-  check_site.mjs           Links, assets, content policy and Ynot answers
-docs/                      Baseline, regression checklist and content corrections
+  build_site.mjs           Shared page parts, project pages, lists, sitemap and catalogue
+  build_media.mjs          Covers, screenshots and the asset index
+  check_site.mjs           Links, assets, private addresses, content policy and Ynot answers
+docs/                      Project guide and catalogue, asset index, baseline and corrections
 ```
 
 ## 🛠️ Tech Stack
@@ -160,8 +135,8 @@ Before you begin, ensure you have the following installed:
 
 ```bash
 # If using Git
-git clone <repository-url>
-cd "Antony arunga's portfolio 2026"
+git clone https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-.git
+cd Antony-Arunga-Portfolio-
 ```
 
 ### 2. Backend Setup
@@ -213,7 +188,7 @@ cd frontend
 
 # Open index.html in your browser
 # Option 1: Direct file access
-# Simply double-click index.html
+# Simply double-click index.html (project pages need Option 2)
 
 # Option 2: Use a local server (recommended)
 # If you have Python installed:
@@ -281,7 +256,7 @@ python migrations.py downgrade       # undo the latest one, including the data i
 ## 🎨 Customization
 
 Use `/admin/console` for everyday changes. To change what ships with the site, edit
-`frontend/js/catalog-data.js` or `experience-data.js`, then run:
+`frontend/js/projects-data.js`, `catalog-data.js` or `experience-data.js`, then run:
 
 ```bash
 node scripts/build_seed.mjs
@@ -307,7 +282,7 @@ Items edited in the console are never overwritten by a later deploy.
 
 ## 📝 License
 
-This project is licensed under the [MIT License](LICENSE) — feel free to use and adapt this project for your own portfolio!
+This project is licensed under the [MIT License](LICENSE) — feel free to use and adapt the code for your own portfolio. Names, logos and screenshots belong to their owners.
 
 ## 👤 Author
 
