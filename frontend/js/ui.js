@@ -33,47 +33,100 @@
     const mark = (name, logo) => `<span class="monogram" aria-hidden="true">${safeUrl(logo) ? `<img src="${href(logo)}" alt="" loading="lazy">` : esc(initials(name))}</span>`;
 
     function statusClass(status) {
-        if (/live|daily|complete|deliver|active/i.test(status)) return 'good';
-        return /demo|prototype|development/i.test(status) ? 'warn' : '';
+        if (/^(live|website live|in daily|completed$|deliver|active)/i.test(status)) return 'good';
+        return /demo|prototype|development|tested|earlier/i.test(status) ? 'warn' : '';
     }
 
-    function media(p, eager) {
-        const gallery = p.gallery || [];
-        if (!safeUrl(p.image)) {
-            return `<div class="media"><span class="placeholder">${icon(p.icon)}<span>${esc(p.title)}</span></span></div>`;
-        }
-        const bg = /^#[0-9a-f]{3,8}$/i.test(p.imageBg || '') ? ` style="background:${p.imageBg}"` : '';
-        const cls = `media${p.imageFit === 'contain' ? ' contain' : ''}`;
-        const img = `<img src="${href(p.image)}" alt="${esc((gallery.find((g) => g.src === p.image) || {}).caption || p.title)}" width="800" height="500"${eager ? '' : ' loading="lazy"'} decoding="async">`;
-        if (!gallery.length) return `<div class="${cls}"${bg}>${img}</div>`;
-        const count = gallery.length === 1 ? 'Enlarge' : `${gallery.length} images`;
-        return `<button type="button" class="${cls}"${bg} data-gallery="${esc(p.slug)}">${img}<span class="count">${icon('fa-expand')} ${count}<span class="visually-hidden"> of ${esc(p.title)}</span></span></button>`;
-    }
+    // --- Projects
 
-    function projectActions(p, primaryFirst) {
-        const items = [];
-        if (p.walkthrough) items.push([`walkthrough.html?slug=${encodeURIComponent(p.walkthrough)}`, 'Walkthrough', 'fa-book-open']);
-        (p.links || []).forEach((l) => items.push([l.url, l.label, /github\.com/.test(l.url) ? 'fa-github' : 'fa-arrow-up-right-from-square']));
-        if (p.guide) items.push([`guides.html#${p.guide}`, 'User guide', 'fa-circle-info']);
-        return items.map(([url, label, name], i) => anchor(url, label, {
-            cls: `btn btn-small${primaryFirst && i === 0 ? ' btn-primary' : ''}`, iconName: name, set: name === 'fa-github' ? 'fab' : 'fas', context: p.title
-        })).join('');
-    }
+    const VISIBILITY = {
+        public: ['Public repository', 'fa-github', 'fab'],
+        private: ['Private Repository', 'fa-lock', 'fas'],
+        none: ['Source not published', 'fa-eye-slash', 'fas']
+    };
+    const projectUrl = (slug) => `projects/${encodeURIComponent(slug)}.html`;
+    /** Prepared project images have a smaller copy; anything added in the CMS may not. */
+    const small = (src) => (/^assets\/images\/projects\/[\w-]+\/[\w-]+\.jpg$/.test(src) ? src.replace(/\.jpg$/, '-sm.jpg') : src);
+    const isCode = (url) => /^https?:\/\/(www\.)?github\.com\//i.test(url);
+    /** A private project never shows a repository address, whatever the record contains. */
+    const publicLinks = (p) => (p.links || []).filter((l) => safeUrl(l.url) && !(p.visibility === 'private' && isCode(l.url)));
 
-    const projectHead = (p) => `<div class="item-top"><span>${esc(p.category)}</span><span class="status ${statusClass(p.status)}">${esc(p.status)}</span></div>`;
-    const privacy = (p) => (p.privacy ? `<p class="note">${icon('fa-lock')}<span>${esc(p.privacy)}</span></p>` : '');
+    function picture(src, alt, { eager = false, sizes = '(min-width: 980px) 560px, 100vw' } = {}) {
+        const set = small(src) === src ? '' : ` srcset="${href(small(src))} 800w, ${href(src)} 1600w" sizes="${sizes}"`;
+        return `<img src="${href(src)}"${set} alt="${esc(alt)}" width="1600" height="1000"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+    }
+    function cover(p, options = {}) {
+        if (safeUrl(p.image)) return picture(p.image, options.alt || '', options);
+        return `<span class="placeholder">${safeUrl(p.mark) ? `<img src="${href(p.mark)}" alt="">` : icon(p.icon)}<span>${esc(p.title)}</span></span>`;
+    }
+    const badge = (p) => {
+        const [label, name, set] = VISIBILITY[p.visibility] || VISIBILITY.none;
+        return `<span class="source ${esc(p.visibility || 'none')}">${icon(name, set)}${label}</span>`;
+    };
+    const statusLabel = (p) => `<span class="status ${statusClass(p.status)}">${esc(p.status)}</span>`;
+    const linkButtons = (p, cls = 'btn btn-small') => publicLinks(p).map((l) => anchor(l.url, l.label, {
+        cls, iconName: isCode(l.url) ? 'fa-github' : 'fa-arrow-up-right-from-square', set: isCode(l.url) ? 'fab' : 'fas', context: p.title })).join('');
+    const markImage = (p, size) => (safeUrl(p.mark) ? `<img class="mark" src="${href(p.mark)}" alt="" width="${size}" height="${size}" loading="lazy">` : '');
 
     function projectCard(p) {
-        return `<article class="card item" id="${esc(p.slug)}">${media(p)}${projectHead(p)}
-<h3 class="item-title">${safeUrl(p.logo) ? `<img src="${href(p.logo)}" alt="" width="38" height="38" loading="lazy">` : ''}<span>${esc(p.title)}</span></h3>
-<p>${esc(p.summary)}</p>${tags(p.technologies)}${privacy(p)}<div class="actions">${projectActions(p)}</div></article>`;
+        return `<article class="card item project${p.pinned ? ' wide' : ''}" id="${esc(p.slug)}">
+<div class="media">${cover(p)}</div>
+<div class="item-title">${markImage(p, 44)}<div><h3><a href="${projectUrl(p.slug)}">${esc(p.title)}</a></h3><p class="small">${esc(p.category)}</p></div></div>
+<p>${esc(p.summary)}</p>
+<div class="item-top">${statusLabel(p)}${badge(p)}</div>${tags((p.technologies || []).slice(0, 4))}
+<div class="actions"><span class="btn btn-small" aria-hidden="true">View project${icon('fa-arrow-right')}</span>${linkButtons(p)}</div></article>`;
     }
 
     function slide(p, i, total) {
-        const actions = projectActions(p, true);
         return `<div class="slide${i === 0 ? ' active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(p.title)}">
-${media(p, i === 0)}<div class="slide-body">${projectHead(p)}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>${tags((p.technologies || []).slice(0, 5))}${privacy(p)}
-<div class="actions">${actions}${anchor(`projects.html#${p.slug}`, 'View project', { iconName: 'fa-arrow-right', cls: `btn btn-small${actions ? '' : ' btn-primary'}`, context: p.title })}</div></div></div>`;
+<div class="media">${cover(p, { eager: i === 0, sizes: '(min-width: 860px) 640px, 100vw' })}</div>
+<div class="slide-body"><div class="item-title">${markImage(p, 52)}<div><h3>${esc(p.title)}</h3><p class="small">${esc(p.category)}</p></div></div>
+<p>${esc(p.summary)}</p><div class="item-top">${statusLabel(p)}${badge(p)}</div>${tags((p.technologies || []).slice(0, 4))}
+<div class="actions">${anchor(projectUrl(p.slug), 'View project', { iconName: 'fa-arrow-right', cls: 'btn btn-small btn-primary', context: p.title })}${linkButtons(p)}</div></div></div>`;
+    }
+
+    const logoTile = (p) => `<li><a class="logo-tile" href="${projectUrl(p.slug)}">${markImage(p, 48)}<span>${esc(p.title)}<span>${esc(p.category)}</span></span></a></li>`;
+
+    /** Filter buttons. They are in the page from the start, so nothing moves when scripts load. */
+    const filterButtons = (options) => [['all', 'All'], ...options].map(([value, label], i) => `<button type="button" class="filter" data-value="${esc(value)}" aria-pressed="${i === 0}">${esc(label)}</button>`).join('');
+    const projectFilters = (projects, categories, only) => Object.entries(categories).filter(([key]) => (!only || only.includes(key)) && projects.some((p) => (p.filters || []).includes(key)));
+    const SLIDE_FILTERS = ['aiml', 'business', 'fintech', 'security', 'hospitality', 'mobile'];
+
+    /** The full logo in the version suited to the theme. */
+    function brandImage(p) {
+        if (!safeUrl(p.logo)) return '';
+        const image = (src, cls) => `<img class="brand-logo ${cls}" src="${href(src)}" alt="${esc(p.title)} logo" height="72">`;
+        return safeUrl(p.logoDark) ? image(p.logo, 'on-light') + image(p.logoDark, 'on-dark') : image(p.logo, '');
+    }
+
+    /** The main content of one project's page. `all` gives the previous and next projects. */
+    function projectDetail(p, all = []) {
+        const section = (title, body, cls = '') => (body ? `<section class="stack${cls}"><h2>${title}</h2>${body}</section>` : '');
+        const text = (value) => (value ? `<p>${esc(value)}</p>` : '');
+        const list = (items) => ((items || []).length ? bullets(items) : '');
+        const shots = (p.gallery || []).filter((g) => safeUrl(g.src));
+        const at = all.findIndex((x) => x.slug === p.slug);
+        const near = at < 0 || all.length < 2 ? [] : [[all[(at - 1 + all.length) % all.length], 'Previous project', 'fa-arrow-left'], [all[(at + 1) % all.length], 'Next project', 'fa-arrow-right']];
+        const more = [p.walkthrough && [`walkthrough.html?slug=${encodeURIComponent(p.walkthrough)}`, 'Read the walkthrough', 'fa-book-open'], p.guide && [`guides.html#${p.guide}`, 'User guide', 'fa-circle-info']].filter(Boolean);
+        const facts = [['Status', p.status], ['Category', p.category], ['Source', (VISIBILITY[p.visibility] || VISIBILITY.none)[0]], ['Runs on', (p.platforms || []).join(', ')], ['Last checked', p.checked]].filter(([, v]) => v);
+        return `<article class="wrap project-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">${icon('fa-arrow-left')}All projects</a></nav>
+<header class="project-head"><div class="stack"><div class="project-name">${markImage(p, 84)}<h1>${esc(p.title)}</h1></div><p class="lead">${esc(p.tagline || p.summary)}</p>
+<div class="item-top">${statusLabel(p)}${badge(p)}</div></div>
+<div class="actions">${linkButtons(p, 'btn')}${more.map(([url, label, name]) => anchor(url, label, { cls: 'btn', iconName: name, context: p.title })).join('')}</div></header>
+<div class="media project-cover${shots.length ? '' : ' short'}">${cover(p, { eager: true, alt: `${p.title} cover`, sizes: '(min-width: 1220px) 1180px, 100vw' })}</div>
+<div class="project-body"><div class="stack project-main">
+${section('Overview', text(p.summary))}
+${p.problem || p.solution ? `<div class="split even">${section('The problem', text(p.problem))}${section('The solution', text(p.solution))}</div>` : ''}
+${section('What it does', list(p.capabilities), ' two-up')}
+${section('How it is built', list(p.architecture) + tags(p.technologies))}
+${section('Security', list(p.security))}
+</div><aside class="card stack" aria-label="Project facts">${brandImage(p)}<h2>At a glance</h2><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+${p.visibility === 'private' ? `<p class="note">${icon('fa-lock')}<span>Source repository is private. Project overview and approved demonstrations are available for review.</span></p>` : ''}${p.privacy ? `<p class="small">${esc(p.privacy)}</p>` : ''}${p.logoSource === 'portfolio' ? '<p class="small">Logo drawn for this portfolio.</p>' : ''}</aside></div>
+${shots.length ? section('Gallery', `<p>Real screenshots of the software. Select one to enlarge it.</p><div class="gallery">${shots.map((g, i) => `<figure><button type="button" class="media${/-(mobile|home)\.jpg$|\/(ios|android)-/.test(g.src) && !/desktop/.test(g.src) ? ' phone' : ''}" data-gallery="${esc(p.slug)}" data-index="${i}"><img src="${href(small(g.src))}" alt="${esc(g.caption)}" width="560" height="350" loading="lazy" decoding="async"><span class="count">${icon('fa-expand')}Enlarge</span></button><figcaption class="small">${esc(g.caption)}</figcaption></figure>`).join('')}</div>`, ' project-gallery') : ''}
+${p.verification || (p.limitations || []).length ? `<div class="split even evidence">${section('How it was checked', text(p.verification))}${section('Known limits', list(p.limitations))}</div>` : ''}
+${near.length ? `<nav class="project-nav" aria-label="More projects">${near.map(([x, label, name], i) => `<a class="card ${i ? 'next' : ''}" href="${projectUrl(x.slug)}">${markImage(x, 48)}<span><span class="small">${label}</span><strong>${esc(x.title)}</strong></span>${icon(name)}</a>`).join('')}</nav>` : ''}
+</article>`;
     }
 
     function experienceCard(e, level = 'h3') {
@@ -131,11 +184,11 @@ ${tags(c.skills)}<div class="actions">${certificateActions(c)}${anchor(c.sourceU
 ${block('Try it', bullets(g.examples))}
 ${shots.length ? block('Screenshots', `<div class="shots">${shots.map((s, i) => `<button type="button" class="media" data-guide-shot="${esc(g.slug)}" data-index="${i}"><img src="${href(s.src)}" alt="${esc(s.caption)}" width="400" height="250" loading="lazy"></button>`).join('')}</div>`) : ''}
 <div class="split" style="align-items:start">${block('Troubleshooting', pairs(g.troubleshooting))}${block('Questions', pairs(g.faq))}</div>
-<div class="actions">${anchor(`projects.html#${g.project}`, 'View project', { iconName: 'fa-arrow-right', context: g.title })}</div></div></details>`;
+<div class="actions">${anchor(projectUrl(g.project), 'View project', { iconName: 'fa-arrow-right', context: g.title })}</div></div></details>`;
     }
 
     global.PortfolioUI = {
-        esc, safeUrl, href, icon, tags, bullets, anchor, projectCard, slide, experienceCard, experiencePreview, educationCard,
+        esc, safeUrl, href, icon, tags, bullets, anchor, projectCard, projectDetail, projectUrl, publicLinks, small, filterButtons, projectFilters, SLIDE_FILTERS, logoTile, slide, experienceCard, experiencePreview, educationCard,
         learningCard, skillCard, certificateCard, certificateDetail, certificateRow, guideArticle
     };
 })(window);

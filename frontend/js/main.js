@@ -187,6 +187,17 @@
         });
     }
 
+    /** Moves to the main content without a reload, whichever form of the address was opened. */
+    function initSkipLink() {
+        const main = document.getElementById('main');
+        document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+            if (!main) return;
+            event.preventDefault();
+            main.focus({ preventScroll: true });
+            main.scrollIntoView();
+        });
+    }
+
     function initFloatingActions() {
         const chat = document.createElement('a');
         chat.id = 'floating-whatsapp-btn';
@@ -203,7 +214,10 @@
         up.setAttribute('aria-label', 'Back to top');
         up.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
         up.addEventListener('click', () => window.scrollTo({ top: 0 }));
-        document.body.append(chat, up);
+        const quick = document.createElement('aside');
+        quick.setAttribute('aria-label', 'Quick actions');
+        quick.append(chat, up);
+        document.body.append(quick);
         const update = () => up.classList.toggle('show', window.scrollY > 500);
         window.addEventListener('scroll', update, { passive: true });
         update();
@@ -229,6 +243,7 @@
         applyResumeGate();
         initInPageLinks();
         initContactForm();
+        initSkipLink();
         initFloatingActions();
         initCommitCount();
         trackPageVisit();

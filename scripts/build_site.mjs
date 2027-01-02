@@ -1,8 +1,8 @@
 // Writes the shared head, navigation, footer, scripts and record lists into every public
-// page, plus sitemap.xml. The pages stay plain HTML and work without JavaScript.
+// page, one page per project in frontend/projects/, and sitemap.xml. The pages stay plain HTML and work without JavaScript.
 //   node scripts/build_site.mjs           update the pages
 //   node scripts/build_site.mjs --check   fail if a page is out of date
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -11,7 +11,7 @@ const front = join(dirname(fileURLToPath(import.meta.url)), '../frontend');
 const SITE = 'https://myportfolio-202-6.netlify.app';
 const window = { location: { hostname: 'build' } };
 const context = vm.createContext({ window, console });
-for (const file of ['config', 'experience-data', 'catalog-data', 'ui', 'walkthroughs-data']) {
+for (const file of ['config', 'experience-data', 'projects-data', 'catalog-data', 'ui', 'walkthroughs-data']) {
     vm.runInContext(readFileSync(join(front, 'js', `${file}.js`), 'utf8'), context);
 }
 const { PORTFOLIO_CATALOG: data, PortfolioUI: UI, PORTFOLIO_EXPERIENCE_DATA: records, PORTFOLIO_CONFIG: config } = window;
@@ -24,6 +24,10 @@ const PAGES = {
 };
 const LISTS = {
     projects: () => data.project.map(UI.projectCard),
+    'project-filters': () => [UI.filterButtons(UI.projectFilters(data.project, window.PORTFOLIO_PROJECTS.CATEGORIES))],
+    'slide-filters': () => [UI.filterButtons(UI.projectFilters(data.project, window.PORTFOLIO_PROJECTS.CATEGORIES, UI.SLIDE_FILTERS))],
+    'certificate-filters': () => [UI.filterButtons([...new Set(data.certification.map((c) => c.category))].map((c) => [c, c]))],
+    logos: () => data.project.map(UI.logoTile),
     certificates: () => data.certification.map(UI.certificateCard),
     'certificate-highlights': () => data.certification.filter((c) => c.featured).slice(0, 4).map(UI.certificateRow),
     experience: () => experience.map((e) => UI.experienceCard(e)),
@@ -46,7 +50,7 @@ const person = {
 function structured(page) {
     const graph = [{ '@type': page === 'about' ? 'ProfilePage' : page === 'contact' ? 'ContactPage' : 'WebPage', url: SITE + PAGES[page], name: seoFor(page).pageTitle, about: { '@id': person['@id'] } }, person];
     if (page === 'index') graph.push({ '@type': 'WebSite', url: `${SITE}/`, name: 'Antony Arunga', author: { '@id': person['@id'] } });
-    if (page === 'projects') graph.push({ '@type': 'ItemList', itemListElement: data.project.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE}/projects#${p.slug}` })) });
+    if (page === 'projects') graph.push({ '@type': 'ItemList', itemListElement: data.project.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: `${SITE}/projects/${p.slug}` })) });
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 const seoFor = (page) => data.seo.find((s) => s.slug === page);
@@ -58,39 +62,44 @@ const POLICY = [
     'frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com', "object-src 'none'", "base-uri 'self'", "form-action 'self'"
 ].join('; ');
 
-function head(page) {
-    const { pageTitle, description } = seoFor(page);
+/** `root` pages live at a deeper address, so they resolve every link from the site root. */
+function headTags({ title, description, path, image = '/assets/images/opt/og.jpg', size = [1200, 630], type = 'website', canonical = true, root = false, graph }) {
     const e = UI.esc;
-    // A walkthrough's address depends on its slug, so the page sets its own canonical link.
-    const canonical = page === 'walkthrough' ? '' : `\n    <link rel="canonical" href="${SITE}${PAGES[page]}">`;
     return `    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="${POLICY}">${page === 'walkthrough' ? '\n    <base href="/">' : ''}
-    <title>${e(pageTitle)}</title>
+    <meta http-equiv="Content-Security-Policy" content="${POLICY}">${root ? '\n    <base href="/">' : ''}
+    <title>${e(title)}</title>
     <meta name="description" content="${e(description)}">
     <meta name="author" content="Antony Arunga">
-    <meta name="theme-color" content="#060c1d">${canonical}
-    <meta property="og:type" content="${page === 'about' ? 'profile' : 'website'}">
+    <meta name="theme-color" content="#060c1d">${canonical ? `\n    <link rel="canonical" href="${SITE}${path}">` : ''}
+    <meta property="og:type" content="${type}">
     <meta property="og:site_name" content="Antony Arunga">
-    <meta property="og:title" content="${e(pageTitle)}">
+    <meta property="og:title" content="${e(title)}">
     <meta property="og:description" content="${e(description)}">
-    <meta property="og:url" content="${SITE}${PAGES[page]}">
-    <meta property="og:image" content="${SITE}/assets/images/opt/og.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="${SITE}${path}">
+    <meta property="og:image" content="${SITE}${image}">
+    <meta property="og:image:width" content="${size[0]}">
+    <meta property="og:image:height" content="${size[1]}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${e(pageTitle)}">
+    <meta name="twitter:title" content="${e(title)}">
     <meta name="twitter:description" content="${e(description)}">
-    <meta name="twitter:image" content="${SITE}/assets/images/opt/og.jpg">
-    <link rel="icon" href="assets/images/opt/logo-96.webp" type="image/webp">
-    <link rel="apple-touch-icon" href="assets/images/opt/icon-192.png">
+    <meta name="twitter:image" content="${SITE}${image}">
+    <link rel="icon" href="assets/images/brand/antony-arunga-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/images/brand/antony-arunga-icon-96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="assets/images/brand/antony-arunga-icon-192.png">
     <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/site.css">
     <link rel="stylesheet" href="css/chatbot.css">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
-    <script type="application/ld+json">${structured(page)}</script>`;
+    <script type="application/ld+json">${graph}</script>`;
+}
+function head(page) {
+    const { pageTitle, description } = seoFor(page);
+    // A walkthrough's address depends on its slug, so the page sets its own canonical link.
+    const walkthrough = page === 'walkthrough';
+    return headTags({ title: pageTitle, description, path: PAGES[page], type: page === 'about' ? 'profile' : 'website', canonical: !walkthrough, root: walkthrough, graph: structured(page) });
 }
 
 const MENU = [
@@ -109,7 +118,7 @@ function header(page) {
     return `    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <nav class="wrap site-nav" aria-label="Main">
-            <a class="brand" href="index.html"><img src="assets/images/opt/logo-96.webp" alt="" width="38" height="38">Antony Arunga</a>
+            <a class="brand" href="index.html"><img src="assets/images/brand/antony-arunga-icon.svg" alt="" width="38" height="38">Antony Arunga</a>
             <ul class="site-menu" id="site-menu">
 ${items}
             </ul>
@@ -131,11 +140,11 @@ function footer() {
             <div><h2>About</h2><ul><li><a href="about.html">Experience</a></li><li><a href="support.html">Support &amp; systems</a></li><li><a href="communications.html">Communications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
             <div><h2>ArungaStudio</h2><ul>${out(s.HOME, 'Website')}${out(s.PRODUCTS, 'Products')}${out(s.YOUTUBE, 'YouTube')}${out(s.COMMUNITY, 'Community access')}</ul></div>
         </div>
-        <div class="wrap footer-end"><p>&copy; 2026 Antony Arunga. All rights reserved.</p></div>
+        <div class="wrap footer-end"><p>&copy; 2027 Antony Arunga. All rights reserved.</p></div>
     </footer>`;
 }
 
-const SCRIPTS = ['config', 'experience-data', 'catalog-data', 'ui', 'content-store', 'main', 'portfolio', 'ynot-engine', 'chatbot'];
+const SCRIPTS = ['config', 'experience-data', 'projects-data', 'catalog-data', 'ui', 'content-store', 'main', 'portfolio', 'ynot-engine', 'chatbot'];
 const scripts = (extra) => [...SCRIPTS, ...extra].map((s) => `    <script src="js/${s}.js" defer></script>`).join('\n');
 const EXTRA = { communications: ['communications-data', 'communications'], walkthroughs: ['walkthroughs-data', 'walkthroughs'], walkthrough: ['walkthroughs-data', 'walkthroughs'] };
 
@@ -162,10 +171,58 @@ for (const page of Object.keys(PAGES)) {
     fill('footer', footer());
     fill('scripts', scripts(EXTRA[page] || []));
     for (const [, name] of html.matchAll(/<!-- list:([\w-]+) -->/g)) fill(`list:${name}`, LISTS[name]().join('\n'));
+    html = html.replace(/(data-status="(\w+)"[^>]*>)[^<]*/g, (_, open, list) => `${open}${list === 'projects' ? counts.project : counts.certification} shown`);
     html = html.replace(/(data-count="(\w+)">)[^<]*/g, (_, open, kind) => open + counts[kind]);
     put(`${page}.html`, html);
 }
-const urls = [...Object.entries(PAGES).filter(([p]) => p !== 'walkthrough').map(([, path]) => path), ...window.PORTFOLIO_WALKTHROUGHS.map((w) => `/walkthroughs/${w.slug}`)];
+
+// One page per project, made entirely from its record. They sit one folder down, so links
+// resolve from the site root and the skip link names the page it is on.
+const folder = join(front, 'projects');
+mkdirSync(folder, { recursive: true });
+for (const p of data.project) {
+    const path = `/projects/${p.slug}`;
+    const title = `${p.title} | Project by Antony Arunga`;
+    const code = UI.publicLinks(p).find((l) => /github\.com/.test(l.url));
+    const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+        { '@type': code ? 'SoftwareSourceCode' : 'CreativeWork', name: p.title, url: SITE + path, description: p.summary, image: `${SITE}/${p.image}`, creator: { '@id': person['@id'] }, keywords: p.technologies.join(', '), codeRepository: code && code.url },
+        { '@type': 'BreadcrumbList', itemListElement: [['Projects', `${SITE}/projects`], [p.title, SITE + path]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }, person
+    ] }).replace(/</g, '\\u003c');
+    put(`projects/${p.slug}.html`, `<!DOCTYPE html>
+<html lang="en">
+<head>
+${headTags({ title, description: p.summary, path, image: `/${p.image}`, size: [1600, 1000], type: 'article', root: true, graph })}
+</head>
+<body data-page="project">
+${header('').replace('href="#main"', `href="${path}#main"`)}
+    <main id="main" tabindex="-1" data-project="${p.slug}">${UI.projectDetail(p, data.project)}</main>
+${footer()}
+${scripts([])}
+</body>
+</html>
+`);
+}
+for (const file of readdirSync(folder)) {
+    if (data.project.some((p) => `${p.slug}.html` === file)) continue;
+    stale += 1;
+    if (check) console.error(`No project for frontend/projects/${file}`); else { rmSync(join(folder, file)); console.log(`Removed projects/${file}`); }
+}
+const cell = (text) => String(text).replace(/\|/g, '/');
+const SOURCE = { private: 'Private Repository', none: 'Not published' };
+put('../docs/PROJECT_CATALOGUE.md', `# Project catalogue
+
+Written by \`scripts/build_site.mjs\` from [\`projects-data.js\`](../frontend/js/projects-data.js). Facts last checked on ${data.project[0].checked}.
+
+| Project | Category | Status | Source | Public address |
+| --- | --- | --- | --- | --- |
+${data.project.map((p) => {
+    const links = UI.publicLinks(p);
+    const code = links.find((l) => /github\.com/.test(l.url));
+    const other = links.filter((l) => l !== code).map((l) => `[${l.label}](${l.url})`).join(', ');
+    return `| [${cell(p.title)}](${SITE}/projects/${p.slug}) | ${cell(p.category)} | ${cell(p.status)} | ${code ? `[Public](${code.url})` : SOURCE[p.visibility]} | ${other || 'None'} |`;
+}).join('\n')}
+`);
+const urls = [...Object.entries(PAGES).filter(([p]) => p !== 'walkthrough').map(([, path]) => path), ...data.project.map((p) => `/projects/${p.slug}`), ...window.PORTFOLIO_WALKTHROUGHS.map((w) => `/walkthroughs/${w.slug}`)];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 if (check && stale) process.exit(1);
 if (!stale) console.log('Every page is up to date.');

@@ -377,21 +377,27 @@
         let currentTab = 'visits';
 
         // Repositories List
+        // Public repositories only. This file is served to anyone, so never list a private one.
         const repositories = [
-            { name: "Antony-Arunga-Portfolio-", desc: "Full-Stack Portfolio website with Flask, Netlify & Tailwind.", tag: "Portfolio", repo: "https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-", live: "https://myportfolio-202-6.netlify.app/" },
-            { name: "global-education-platform", desc: "Student global internship and educator pathway platform.", tag: "EdTech", repo: "https://github.com/antonyarunga8-hub/global-education-platform", live: "https://myportfolio-202-6.netlify.app/projects" },
-            { name: "Safari-tour-company-", desc: "Wild Safari Tours booking platform with Firebase serverless.", tag: "Travel", repo: "https://github.com/antonyarunga8-hub/Safari-tour-company-", live: "" },
-            { name: "growai-saas", desc: "Full-stack AI SaaS & cross-platform Flutter creator app.", tag: "AI/ML SaaS", repo: "https://github.com/antonyarunga8-hub/growai-saas", live: "" },
-            { name: "securepay-fintech", desc: "Cybersecurity fintech wallet with Safaricom Daraja STK Push.", tag: "Fintech", repo: "https://github.com/antonyarunga8-hub/securepay-fintech", live: "https://securepay-fintech.web.app" },
-            { name: "AI4SMES", desc: "AI4SMEs Automation Platform — Pan-African AI business operating system.", tag: "AI/ML", repo: "https://github.com/antonyarunga8-hub/AI4SMES", live: "" },
-            { name: "Cheers-hotel-Sales-Records-app", desc: "Dual-platform POS app with ESC/POS thermal printing.", tag: "POS App", repo: "https://github.com/antonyarunga8-hub/Cheers-hotel-Sales-Records-app", live: "" },
-            { name: "studocorp", desc: "Kenyan high school student transit tracking platform.", tag: "Transit", repo: "https://github.com/antonyarunga8-hub/studocorp", live: "" },
-            { name: "kolman-grains", desc: "Corporate website & grain storage distribution catalog.", tag: "AgriTech", repo: "https://github.com/antonyarunga8-hub/kolman-grains", live: "" },
-            { name: "apseshopping-react", desc: "Multi-vendor e-commerce platform in React 18 & Web Crypto.", tag: "E-Commerce", repo: "https://github.com/antonyarunga8-hub/apseshopping-react", live: "" },
-            { name: "Kaisha-Ubbaga-Foundation-", desc: "Ubbaga Foundation — non-profit community foundation with M-Pesa donations.", tag: "Non-Profit", repo: "https://github.com/antonyarunga8-hub/Kaisha-Ubbaga-Foundation-", live: "" },
-            { name: "mobile-learning-app", desc: "Cross-platform mobile learning application in Flutter & Dart.", tag: "Mobile", repo: "https://github.com/antonyarunga8-hub/mobile-learning-app", live: "" },
-            { name: "twc-signatures", desc: "Digital corporate email signature generator suite.", tag: "Tool", repo: "https://github.com/antonyarunga8-hub/twc-signatures", live: "" },
-            { name: "antonyarunga8-hub", desc: "GitHub Special Profile README with TokyoNight theme.", tag: "Profile", repo: "https://github.com/antonyarunga8-hub/antonyarunga8-hub", live: "" }
+            { name: "Antony-Arunga-Portfolio-", desc: "Portfolio website and its API.", tag: "Portfolio", repo: "https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-", live: "https://myportfolio-202-6.netlify.app/" },
+            { name: "AI4SMES", desc: "Business operating system for small companies.", tag: "Business", repo: "https://github.com/antonyarunga8-hub/AI4SMES", live: "https://antonyarunga8-hub.github.io/AI4SMES/" },
+            { name: "growai-saas", desc: "Marketing planning with AI roles that need approval.", tag: "AI", repo: "https://github.com/antonyarunga8-hub/growai-saas", live: "" },
+            { name: "Ynot-Trade-ai-", desc: "Trading research with simulated money.", tag: "AI", repo: "https://github.com/antonyarunga8-hub/Ynot-Trade-ai-", live: "" },
+            { name: "Ynot-Os-", desc: "Operating system in Rust, early prototype.", tag: "Systems", repo: "https://github.com/antonyarunga8-hub/Ynot-Os-", live: "" },
+            { name: "Search-it-", desc: "Web address checks with evidence.", tag: "Security", repo: "https://github.com/antonyarunga8-hub/Search-it-", live: "" },
+            { name: "Same-set-", desc: "Concert wallet and verifiable autographs.", tag: "Music", repo: "https://github.com/antonyarunga8-hub/Same-set-", live: "" },
+            { name: "Arunga-Dev-studio", desc: "Security-first developer platform.", tag: "Developer tools", repo: "https://github.com/antonyarunga8-hub/Arunga-Dev-studio", live: "" },
+            { name: "Arunga-Studio-Homelink", desc: "Home network monitoring.", tag: "Network", repo: "https://github.com/antonyarunga8-hub/Arunga-Studio-Homelink", live: "" },
+            { name: "Dwell-East-", desc: "Property search for Nairobi.", tag: "Real estate", repo: "https://github.com/antonyarunga8-hub/Dwell-East-", live: "" },
+            { name: "Safari-tour-company-", desc: "Safari booking and staff portal.", tag: "Travel", repo: "https://github.com/antonyarunga8-hub/Safari-tour-company-", live: "https://safari-tour-701eb.web.app" },
+            { name: "Lemonde-cafe-web-app", desc: "Restaurant ordering, till and kitchen.", tag: "Hospitality", repo: "https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app", live: "" },
+            { name: "kolman-grains", desc: "Grain storage website and platform.", tag: "Agriculture", repo: "https://github.com/antonyarunga8-hub/kolman-grains", live: "https://kolmangrains.netlify.app" },
+            { name: "Swipe-Next-Door", desc: "Residents-only matching app.", tag: "Mobile", repo: "https://github.com/antonyarunga8-hub/Swipe-Next-Door", live: "" },
+            { name: "react-webapp", desc: "ApseShopping marketplace.", tag: "E-commerce", repo: "https://github.com/antonyarunga8-hub/react-webapp", live: "https://apseshopping-react.vercel.app" },
+            { name: "global-education-platform", desc: "Internships and workshops website.", tag: "Education", repo: "https://github.com/antonyarunga8-hub/global-education-platform", live: "" },
+            { name: "mobile-learning-app", desc: "Learning app in Flutter.", tag: "Mobile", repo: "https://github.com/antonyarunga8-hub/mobile-learning-app", live: "" },
+            { name: "studocorp", desc: "School travel concept website.", tag: "Education", repo: "https://github.com/antonyarunga8-hub/studocorp", live: "" },
+            { name: "twc-signatures", desc: "Email signature images and colours.", tag: "Brand", repo: "https://github.com/antonyarunga8-hub/twc-signatures", live: "" }
         ];
 
         // --- Sound Chime Synthesizer (Web Audio API) ---

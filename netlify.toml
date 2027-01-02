@@ -61,6 +61,37 @@
   to = "/support.html"
   status = 200
 
+# Shorter names people are likely to type.
+[[redirects]]
+  from = "/projects/lemonde-cafe"
+  to = "/projects/lmonde-cafe"
+  status = 301
+
+[[redirects]]
+  from = "/projects/apseshopping"
+  to = "/projects/marketplace"
+  status = 301
+
+[[redirects]]
+  from = "/projects/homelink"
+  to = "/projects/arungastudio-home-link"
+  status = 301
+
+[[redirects]]
+  from = "/projects/arunga-dev-studio"
+  to = "/projects/arungastudio-dev-studio-ide"
+  status = 301
+
+[[redirects]]
+  from = "/projects/arungastudio"
+  to = "/projects/arungastudio-platform"
+  status = 301
+
+[[redirects]]
+  from = "/projects/secure-pay"
+  to = "/projects/securepay-fintech"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

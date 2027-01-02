@@ -8,91 +8,106 @@
     const WALKTHROUGHS = [
         {
             slug: 'arungastudio-home-link',
-            title: 'ArungaStudio Home Link',
-            subtitle: 'Remote Home Wi-Fi Connectivity & Gateway Management Platform',
+            title: 'HomeLink',
+            subtitle: 'Home Network Monitoring Without Opening the Router',
             category: 'Network Platform',
             ctaType: 'PRIVATE_WALKTHROUGH',
-            status: 'Working prototype',
-            statusNote: 'The first slice (v0.1.0) works end to end against a simulated gateway and is not deployed. Live router control needs a gateway agent inside the home network, because browsers cannot reach private routers directly.',
-            videoUrl: null, // No verified YouTube URL yet — honest placeholder shown
-            screenshots: [],
-            introduction: 'ArungaStudio Home Link is a secure remote home Wi-Fi connectivity and management platform designed to help authorized homeowners and technicians monitor network health, view connected devices, and perform safe diagnostics through an authenticated cloud-to-gateway bridge.',
+            status: 'Tested, not deployed',
+            statusNote: 'The web app, API, gateway agent and both phone apps are built and tested. Nothing is deployed, the apps are in no store, and it has not been tried on a physical router or phone.',
+            videoUrl: null,
+            screenshots: [
+                { src: 'assets/images/projects/arungastudio-home-link/network-overview-desktop.jpg', caption: 'Network overview, from a real measurement on the test computer' },
+                { src: 'assets/images/projects/arungastudio-home-link/network-history-desktop.jpg', caption: 'Network history' },
+                { src: 'assets/images/projects/arungastudio-home-link/diagnostics-desktop.jpg', caption: 'Diagnostics' },
+                { src: 'assets/images/projects/arungastudio-home-link/gateways-desktop.jpg', caption: 'Gateways' }
+            ],
+            introduction: 'HomeLink shows people what their home network is doing. A small agent inside the home measures the connection and reports to the service, so nothing has to be opened towards the internet.',
             architecture: [
-                'Local Gateway Agent (planned/required) running inside the home network initiates an outbound encrypted tunnel to the cloud control plane.',
-                'Role-Based Access Control (RBAC) enforces authorized remote administration with short-lived session tokens and audit logging.',
-                'Web Dashboard consumes telemetry strictly through authenticated server APIs — never attempting direct browser-to-private-router access.',
-                'Diagnostic telemetry differentiates live readings, simulated test feeds, and planned remote actions.'
+                'A gateway agent written in Go runs on Linux or OpenWrt inside the home. It only makes outgoing connections.',
+                'An API receives the reports, applies roles and keeps an activity record.',
+                'Web, Android and iOS apps read the same API. None of them contacts a router directly.'
             ],
-            techStack: ['React', 'TypeScript', 'Node.js / REST API', 'Encrypted Gateway Agent', 'RBAC Auth'],
+            techStack: ['TypeScript', 'React', 'Express', 'MongoDB', 'Go', 'Kotlin', 'SwiftUI'],
             features: [
-                { name: 'Home network monitoring & connectivity status', state: 'Planned / Simulated UI' },
-                { name: 'Connected device visibility & labeling', state: 'Simulated UI' },
-                { name: 'Authorized remote administration via gateway', state: 'Architecture Defined' },
-                { name: 'Router diagnostics & uptime history', state: 'Planned' }
+                { name: 'Network health, delay and history', state: 'Tested' },
+                { name: 'Devices seen on the network', state: 'Tested' },
+                { name: 'Diagnostics started from the app', state: 'Tested' },
+                { name: 'Households, members and roles', state: 'Tested' },
+                { name: 'Use on a physical router', state: 'Not tried yet' }
             ],
-            challenges: 'Designing remote router management safely without exposing consumer routers to the public internet or violating browser security boundaries.',
-            decisions: 'Adopted an outbound gateway-agent model instead of port forwarding or insecure direct browser calls. All UI previews clearly mark simulated vs. live capabilities.',
-            lessons: 'Security boundaries must shape product UX from day one — honest status labels protect users and technical credibility.',
-            relatedSlugs: ['arungastudio-dev-studio-ide', 'community-forum-platform']
+            challenges: 'Helping people manage a network from outside the home without exposing their router to the internet.',
+            decisions: 'The agent calls out and nothing calls in. That rules out port forwarding and keeps browsers away from private routers.',
+            lessons: 'Security limits should shape the product from the first day, and honest status labels protect both users and credibility.',
+            relatedSlugs: ['arungastudio-dev-studio-ide', 'dwell-east']
         },
         {
             slug: 'arungastudio-dev-studio-ide',
-            title: 'ArungaStudio Dev Studio IDE',
-            subtitle: 'Commercial Developer Productivity Product in the ArungaStudio Ecosystem',
+            title: 'Arunga Dev Studio',
+            subtitle: 'Security-First Workspace for Development Teams',
             category: 'Developer Tool',
-            ctaType: 'COMMERCIAL_PRODUCT',
+            ctaType: 'PRIVATE_WALKTHROUGH',
             status: 'In development',
-            statusNote: 'Accounts, organisations, roles and projects work locally today; the code editor itself is still to be built. Check availability on ArungaStudio before you buy. No fabricated pricing or mock checkout flows are hosted on this portfolio.',
-            productUrl: 'https://arunga-studio.web.app/products',
-            checkoutUrl: 'https://arunga-studio.web.app/checkout',
+            statusNote: 'Accounts, organisations, roles, projects and the audit log work on a developer’s computer. The code editor, AI agents, code execution and Git integration are planned, not built. Nothing is deployed or for sale.',
             videoUrl: null,
-            screenshots: [],
-            introduction: 'ArungaStudio Dev Studio IDE is a developer-oriented product inside the ArungaStudio commercial software ecosystem, uniting modern project workflows, tooling, and structured learning pathways under one platform.',
+            screenshots: [
+                { src: 'assets/images/projects/arungastudio-dev-studio-ide/dashboard-desktop.jpg', caption: 'Dashboard' },
+                { src: 'assets/images/projects/arungastudio-dev-studio-ide/project-permissions-desktop.jpg', caption: 'Project and permissions' },
+                { src: 'assets/images/projects/arungastudio-dev-studio-ide/members-desktop.jpg', caption: 'Members and invitations' },
+                { src: 'assets/images/projects/arungastudio-dev-studio-ide/audit-log-desktop.jpg', caption: 'Audit log' }
+            ],
+            introduction: 'Arunga Dev Studio is the foundation of a browser workspace for development teams. It starts with the parts that are hardest to add later: isolation between organisations, permissions and records.',
             architecture: [
-                'Connected to the official ArungaStudio web platform (arunga-studio.web.app) for product discovery, cart, and checkout.',
-                'Supports clean handoff from portfolio discovery -> product details -> ArungaStudio cart -> checkout.',
-                'No duplicated payment processing on the personal portfolio site.'
+                'A React web app talks to a versioned Express API.',
+                'The same code runs on SQLite for local work or on MongoDB.',
+                'Every request passes security headers, limits and a session check before it reaches a feature.'
             ],
-            techStack: ['React', 'TypeScript', 'Tailwind CSS', 'ArungaStudio Platform API'],
+            techStack: ['React 19', 'Vite', 'Express 5', 'SQLite', 'MongoDB'],
             features: [
-                { name: 'Official product discovery on ArungaStudio', state: 'Live Route' },
-                { name: 'Integrated cart & checkout handoff', state: 'Live Route (arunga-studio.web.app/checkout)' },
-                { name: 'Ecosystem alignment with Global Learning Pathways', state: 'Active' }
+                { name: 'Accounts and sessions', state: 'Tested locally' },
+                { name: 'Organisations with five roles', state: 'Tested locally' },
+                { name: 'Projects with six roles', state: 'Tested locally' },
+                { name: 'Audit log', state: 'Tested locally' },
+                { name: 'Code editor, AI agents and code execution', state: 'Planned' }
             ],
-            challenges: 'Connecting personal portfolio discovery cleanly to an independent commercial platform without duplicating payment infrastructure.',
-            decisions: 'Pointed all exploration and purchase CTAs directly to verified ArungaStudio routes (/products and /checkout).',
-            lessons: 'Keeping commerce logic inside the primary product platform prevents drift, stale pricing, and broken payment callbacks.',
+            challenges: 'Running code written by users is the most dangerous part of a browser workspace.',
+            decisions: 'Code execution stays switched off until it can be properly isolated, and the platform under it came first.',
+            lessons: 'Permissions are easier to get right before there is anything to protect.',
             relatedSlugs: ['arungastudio-home-link', 'dwell-east']
         },
         {
             slug: 'dwell-east',
-            title: 'Dwell East — Kenyan Real Estate Platform',
-            subtitle: 'Localized Kenyan Property Listings, Enquiries & M-Pesa-Ready MVP',
+            title: 'Dwell East',
+            subtitle: 'Reviewed Property Listings for Nairobi, on Web and Phones',
             category: 'Real Estate (PropTech)',
             ctaType: 'PRIVATE_WALKTHROUGH',
-            status: 'Development build',
-            statusNote: 'A development build for the Kenyan real estate market: not deployed, with payments switched off. Where M-Pesa STK Push is integrated, an initiated push never counts as a completed payment until a verified Daraja callback confirms settlement with idempotency checks.',
+            status: 'In development',
+            statusNote: 'Automated tests pass with test accounts and a temporary database. It is not live, no real homes are listed, and payments and AI are switched off.',
             videoUrl: null,
-            screenshots: [],
-            introduction: 'Dwell East is a mobile-responsive real estate platform MVP tailored to Kenya, streamlining property discovery, search and filtering, buyer/tenant enquiries, and agent/landlord listing workflows.',
+            screenshots: [
+                { src: 'assets/images/projects/dwell-east/home-desktop.jpg', caption: 'Home page' },
+                { src: 'assets/images/projects/dwell-east/property-search-desktop.jpg', caption: 'Property search, with no listings yet' },
+                { src: 'assets/images/projects/dwell-east/agent-workspace-desktop.jpg', caption: 'Agent workspace' },
+                { src: 'assets/images/projects/dwell-east/automation-desktop.jpg', caption: 'Automation rules' }
+            ],
+            introduction: 'Dwell East helps people find a home in Nairobi. Each listing is reviewed before it goes live, and a verified badge needs recorded evidence.',
             architecture: [
-                'Frontend built around Next.js / React and Tailwind CSS patterns for fast mobile-first browsing across Kenya.',
-                'Firebase provides authentication, property listing persistence, and real-time enquiry state.',
-                'Safaricom Daraja API (M-Pesa STK Push) integration design requires server-side callback verification, transaction reference tracking, and idempotent status updates.',
-                'WhatsApp Business API via Twilio handles structured buyer/agent alerts when configured with live credentials.'
+                'A Next.js web app and REST API, with Firestore for data.',
+                'An Expo app for Android and iOS on the same API.',
+                'Database and file rules refuse everything by default, and tests check them.',
+                'M-Pesa is designed so that a payment counts only after Safaricom confirms it. It is switched off.'
             ],
-            techStack: ['Next.js', 'React', 'Tailwind CSS', 'Firebase', 'Safaricom Daraja API', 'Twilio WhatsApp API'],
+            techStack: ['Next.js', 'TypeScript', 'Expo', 'Firebase'],
             features: [
-                { name: 'Property listings, search & multi-filter discovery', state: 'MVP' },
-                { name: 'Property details & buyer/tenant enquiries', state: 'MVP' },
-                { name: 'Agent & landlord listing workflows', state: 'MVP / Planned Enhancements' },
-                { name: 'M-Pesa STK Push with callback verification', state: 'Planned / Requires Live Daraja Keys' },
-                { name: 'WhatsApp Business notifications via Twilio', state: 'Planned / Requires Twilio Keys' }
+                { name: 'Search, filters and saved searches', state: 'Tested' },
+                { name: 'Listing review and verified badge', state: 'Tested' },
+                { name: 'Enquiries, leads and viewings', state: 'Tested' },
+                { name: 'Automation with 31 rules', state: 'Tested, not scheduled' },
+                { name: 'M-Pesa payments', state: 'Switched off' }
             ],
-            challenges: 'Handling asynchronous mobile money payments accurately so UI states never report success prematurely before Safaricom confirms the transaction.',
-            decisions: 'Separated payment states into INITIATED, PENDING_CALLBACK, CONFIRMED, and FAILED with strict server-side idempotency by CheckoutRequestID.',
-            lessons: 'Localized trust in Kenyan PropTech depends equally on accurate payment states, fast mobile performance, and responsive WhatsApp enquiry flows.',
-            relatedSlugs: ['arungastudio-dev-studio-ide', 'community-forum-platform']
+            challenges: 'Mobile money confirms later than it starts, so a screen can easily report success too early.',
+            decisions: 'Starting a payment and confirming it are separate states, and only the confirmed state changes a record.',
+            lessons: 'An empty page that says it is empty earns more trust than one filled with examples.',
+            relatedSlugs: ['arungastudio-home-link', 'community-forum-platform']
         },
         {
             slug: 'community-forum-platform',
@@ -100,8 +115,8 @@
             subtitle: 'Structured Discussions, Moderation & Member Collaboration',
             category: 'Community',
             ctaType: 'PRIVATE_WALKTHROUGH',
-            status: 'Private Walkthrough',
-            statusNote: 'Showcased via private architecture walkthrough to protect repository internals and moderation logic.',
+            status: 'Design walkthrough',
+            statusNote: 'This page describes the design. The source is not published, and there is no demo.',
             videoUrl: null,
             screenshots: [],
             introduction: 'A standalone community forum platform enabling topic-based discussions, threaded replies, search, member profiles, moderation queues, and administrative governance.',

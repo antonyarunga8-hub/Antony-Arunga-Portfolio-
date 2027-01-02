@@ -22,8 +22,9 @@
     <meta name="twitter:title" content="Certifications | Antony Arunga">
     <meta name="twitter:description" content="Certificates earned by Antony Arunga in AI, digital marketing, digital strategy, remote work and professional skills.">
     <meta name="twitter:image" content="https://myportfolio-202-6.netlify.app/assets/images/opt/og.jpg">
-    <link rel="icon" href="assets/images/opt/logo-96.webp" type="image/webp">
-    <link rel="apple-touch-icon" href="assets/images/opt/icon-192.png">
+    <link rel="icon" href="assets/images/brand/antony-arunga-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/images/brand/antony-arunga-icon-96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="assets/images/brand/antony-arunga-icon-192.png">
     <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/tailwind.css">
@@ -38,7 +39,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <nav class="wrap site-nav" aria-label="Main">
-            <a class="brand" href="index.html"><img src="assets/images/opt/logo-96.webp" alt="" width="38" height="38">Antony Arunga</a>
+            <a class="brand" href="index.html"><img src="assets/images/brand/antony-arunga-icon.svg" alt="" width="38" height="38">Antony Arunga</a>
             <ul class="site-menu" id="site-menu">
             <li><a href="index.html">Home</a></li>
             <li><div class="top"><a href="about.html">About</a><button type="button" aria-expanded="false" aria-controls="menu-about" aria-label="About menu"><i class="fas fa-chevron-down" aria-hidden="true"></i></button></div>
@@ -61,10 +62,15 @@
         </section>
         <section class="wrap" aria-label="Certificate library">
             <div class="toolbar">
-                <div class="filters" data-filters="certificates" role="group" aria-label="Filter certificates by category"></div>
+                <div class="filters" data-filters="certificates" role="group" aria-label="Filter certificates by category">
+<!-- list:certificate-filters -->
+<button type="button" class="filter" data-value="all" aria-pressed="true">All</button><button type="button" class="filter" data-value="Digital marketing" aria-pressed="false">Digital marketing</button><button type="button" class="filter" data-value="AI &amp; engineering" aria-pressed="false">AI &amp; engineering</button><button type="button" class="filter" data-value="Digital strategy" aria-pressed="false">Digital strategy</button><button type="button" class="filter" data-value="Remote work &amp; careers" aria-pressed="false">Remote work &amp; careers</button><button type="button" class="filter" data-value="Professional skills" aria-pressed="false">Professional skills</button>
+<!-- /list:certificate-filters -->
+</div>
                 <div class="search"><label class="visually-hidden" for="certificate-search">Search certificates</label><input class="input" id="certificate-search" type="search" data-search="certificates" placeholder="Search certificates"></div>
             </div>
-            <p class="small" data-status="certificates" role="status" style="margin-bottom:1rem"></p>
+            <p class="small" data-status="certificates" role="status" style="margin-bottom:1rem">13 shown</p>
+            <h2 class="visually-hidden">Certificate list</h2>
             <div class="grid cols-3" data-list="certificates">
 <!-- list:certificates -->
 <article class="card item" id="uniathena-digital-marketing">
@@ -146,12 +152,13 @@
             <div><h2>About</h2><ul><li><a href="about.html">Experience</a></li><li><a href="support.html">Support &amp; systems</a></li><li><a href="communications.html">Communications</a></li><li><a href="contact.html">Contact</a></li></ul></div>
             <div><h2>ArungaStudio</h2><ul><li><a href="https://arunga-studio.web.app/" target="_blank" rel="noopener noreferrer">Website<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://arunga-studio.web.app/products" target="_blank" rel="noopener noreferrer">Products<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/@arungastudio" target="_blank" rel="noopener noreferrer">YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="https://arunga-studio.web.app/community" target="_blank" rel="noopener noreferrer">Community access<span class="visually-hidden"> (opens in a new tab)</span></a></li></ul></div>
         </div>
-        <div class="wrap footer-end"><p>&copy; 2026 Antony Arunga. All rights reserved.</p></div>
+        <div class="wrap footer-end"><p>&copy; 2027 Antony Arunga. All rights reserved.</p></div>
     </footer>
 <!-- /footer -->
 <!-- scripts -->
     <script src="js/config.js" defer></script>
     <script src="js/experience-data.js" defer></script>
+    <script src="js/projects-data.js" defer></script>
     <script src="js/catalog-data.js" defer></script>
     <script src="js/ui.js" defer></script>
     <script src="js/content-store.js" defer></script>

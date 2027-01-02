@@ -170,6 +170,12 @@
         return /\b(what|who|how|which|show|tell|does|do|the|you|is|are|he|his|can|for|with|my|any)\b/.test(t) ? 'en' : fallback;
     }
 
+    // Words people use for each project category, beyond its key in the registry.
+    const FILTER_WORDS = {
+        aiml: 'ai ml machine learning', fullstack: 'full stack web', business: 'business', security: 'security cybersecurity cyber', ecommerce: 'ecommerce shop commerce',
+        hospitality: 'hospitality restaurant hotel bar', devtools: 'developer tools', os: 'operating os', cloud: 'cloud devops'
+    };
+
     function createYnot({ get, config = {} }) {
         const studio = config.ARUNGASTUDIO || {};
 
@@ -181,7 +187,7 @@
                 fields.forEach(([text, weight]) => tokens(Array.isArray(text) ? text.join(' ') : text).map(stem).forEach((t) => terms.set(t, Math.max(terms.get(t) || 0, weight))));
                 docs.push({ kind, row, terms });
             };
-            get('project').forEach((r) => add('project', r, [[r.title, 6], [r.slug.replace(/-/g, ' '), 5], [r.technologies, 3], [r.category, 3], [(r.filters || []).map((f) => (f === 'aiml' ? 'ai ml machine learning' : f)), 2], [r.summary, 1]]));
+            get('project').forEach((r) => add('project', r, [[r.title, 6], [r.slug.replace(/-/g, ' '), 5], [r.technologies, 3], [r.category, 3], [(r.filters || []).map((f) => FILTER_WORDS[f] || f), 2], [r.summary, 1]]));
             get('experience').forEach((r) => add('experience', r, [[r.organization, 6], [r.role, 3], [r.technologies, 2], [r.description, 1], [r.achievements, 1]]));
             get('certification').forEach((r) => add('certification', r, [[r.provider, 5], [r.title, 5], [r.category, 3], [r.skills, 2]]));
             get('education').forEach((r) => add('education', r, [[r.institution, 6], [r.program, 3], [r.skills, 2]]));
@@ -214,10 +220,10 @@
         }
 
         const projectLinks = (p, t) => [
-            { label: `${t.view}: ${p.title}`, url: `projects.html#${p.slug}` },
+            { label: `${t.view}: ${p.title}`, url: `projects/${p.slug}.html` },
             ...(p.walkthrough ? [{ label: 'Walkthrough', url: `walkthrough.html?slug=${p.walkthrough}` }] : []),
             ...(p.guide ? [{ label: 'User guide', url: `guides.html#${p.guide}` }] : []),
-            ...(p.links || []).map((l) => ({ label: l.label, url: l.url }))];
+            ...(p.links || []).filter((l) => p.visibility !== 'private' || !/github\.com/i.test(l.url)).map((l) => ({ label: l.label, url: l.url }))];
 
         const LINKS = {
             contact: () => [{ label: 'Contact form', url: 'contact.html' }, { label: 'WhatsApp', url: `https://wa.me/${config.WHATSAPP_PHONE}` }, { label: 'Email', url: `mailto:${config.EMAIL}` }],
@@ -252,7 +258,7 @@
             const list = (heading, rows, extra = {}) => {
                 const slice = rows.slice(0, 4);
                 return reply(heading, {
-                    items: slice.map((p) => ({ title: p.title, text: p.summary, url: `projects.html#${p.slug}` })),
+                    items: slice.map((p) => ({ title: p.title, text: p.summary, url: `projects/${p.slug}.html` })),
                     chips: [...(rows.length > 4 ? t.follow.list : []), ...t.chips.slice(1)], ...extra,
                     context: { list: rows.map((r) => r.slug), shown: slice.length, project: slice.length === 1 ? slice[0].slug : undefined }
                 });
