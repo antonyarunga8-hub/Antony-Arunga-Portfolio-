@@ -243,7 +243,7 @@ def test_seed_refreshes_untouched_items_but_keeps_edits(app, client, auth):
 def test_seed_matches_the_catalogue(client):
     published = client.get('/api/content').get_json()
     assert len(published['experience']) == 12 and len(published['certification']) == 13
-    assert len(published['project']) == 21 and len(published['education']) == 3
+    assert len(published['project']) == 25 and len(published['education']) == 3
 
 
 # --- CRM ---

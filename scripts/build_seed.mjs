@@ -8,7 +8,7 @@ import vm from 'node:vm';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const window = {};
 const context = vm.createContext({ window, document: {}, console });
-for (const file of ['experience-data.js', 'catalog-data.js']) {
+for (const file of ['experience-data.js', 'projects-data.js', 'catalog-data.js']) {
     vm.runInContext(readFileSync(join(root, 'frontend/js', file), 'utf8'), context);
 }
 const records = window.PORTFOLIO_EXPERIENCE_DATA;

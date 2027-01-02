@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS projects (
 # Existing rows are never removed: only titles that are missing are added.
 existing = {row[0] for row in c.execute('SELECT title FROM projects')}
 
+# Private projects have no link: their repositories are not public.
 projects_data = [
     (
         "Global Education Platform",
@@ -51,7 +52,7 @@ projects_data = [
         "SecurePay Fintech Platform",
         "AI-driven cybersecurity fintech platform and mobile Flutter wallet featuring Safaricom Daraja M-Pesa STK push, utility bill payments, and biometric authentication.",
         "Flutter,Dart,Node.js,Firebase,Daraja M-Pesa API",
-        "https://github.com/antonyarunga8-hub/securepay-fintech",
+        "",
         "",
         "completed"
     ),
@@ -67,7 +68,7 @@ projects_data = [
         "Cheers Hotel Sales Records (POS)",
         "Dual-platform POS sales records app built for Cheers Hotel replacing manual receipt books with synchronized desktop till and mobile phone ordering with ESC/POS thermal printing.",
         "Flutter,Dart,Firebase Firestore,ESC/POS Driver",
-        "https://github.com/antonyarunga8-hub/Cheers-hotel-Sales-Records-app",
+        "",
         "assets/images/cheers-pos-new-order.webp",
         "completed"
     ),
@@ -83,7 +84,7 @@ projects_data = [
         "Ubbaga Foundation",
         "Official non-profit foundation web platform supporting ethical leadership and community empowerment in Vihiga County with M-Pesa donation processing and admin portal.",
         "PHP 8,MySQL,M-Pesa API,JavaScript,HTML5",
-        "https://github.com/antonyarunga8-hub/Kaisha-Ubbaga-Foundation-",
+        "",
         "",
         "completed"
     ),

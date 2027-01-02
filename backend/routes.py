@@ -156,12 +156,16 @@ def get_github_stats():
 
 # --- Projects Endpoints ---
 
+def public_project(project):
+    return {**project.to_dict(), 'link': content.public_link(project.link)}
+
+
 @api_bp.route('/projects', methods=['GET'])
 def get_projects():
     """Get all projects"""
     try:
         projects = Project.query.order_by(Project.created_at.desc()).all()
-        return jsonify([project.to_dict() for project in projects]), 200
+        return jsonify([public_project(project) for project in projects]), 200
     except Exception:
         return jsonify({'error': 'Failed to retrieve projects'}), 500
 
@@ -172,7 +176,7 @@ def get_project(project_id):
         project = db.session.get(Project, project_id)
         if project is None:
             return jsonify({'error': 'Project not found'}), 404
-        return jsonify(project.to_dict()), 200
+        return jsonify(public_project(project)), 200
     except Exception:
         return jsonify({'error': 'Failed to retrieve project'}), 500
 

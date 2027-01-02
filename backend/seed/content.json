@@ -2,41 +2,81 @@
  "project": [
   {
    "slug": "arungastudio-platform",
-   "title": "ArungaStudio Web Platform",
+   "title": "ArungaStudio",
    "featured": true,
    "pinned": true,
    "data": {
-    "category": "Full-stack web",
-    "filters": [
-     "web",
-     "saas",
-     "arungastudio"
-    ],
-    "status": "Live",
-    "summary": "The official home of ArungaStudio: software and web products, case studies, community, and a Global Learning Pathways portal for certifications and courses.",
-    "technologies": [
-     "MongoDB",
-     "Express.js",
-     "React",
-     "Node.js"
-    ],
-    "image": "assets/images/arungastudio-home-desktop.webp",
-    "logo": "assets/images/arungastudio-logo.png",
-    "icon": "fa-cubes",
-    "gallery": [
-     {
-      "src": "assets/images/arungastudio-home-desktop.webp",
-      "caption": "ArungaStudio home page on desktop"
-     },
-     {
-      "src": "assets/images/arungastudio-home-mobile.webp",
-      "caption": "ArungaStudio home page on mobile"
-     }
-    ],
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "Visit platform",
       "url": "https://arunga-studio.web.app/"
+     }
+    ],
+    "tagline": "The public home of the software studio Antony founded.",
+    "category": "Company platform",
+    "filters": [
+     "fullstack",
+     "saas",
+     "business",
+     "education",
+     "cloud"
+    ],
+    "status": "Live",
+    "visibility": "private",
+    "summary": "The website of ArungaStudio: products, services, learning programmes, community access and client enquiries in one platform.",
+    "problem": "A new studio needs one trustworthy place where clients can see its work, learners can find programmes and enquiries reach the right person.",
+    "solution": "A company platform that puts products, services, a learning directory and contact routes behind one clear navigation, in light and dark themes.",
+    "capabilities": [
+     "Product pages with galleries for the studio’s own systems",
+     "Services and project enquiry routes",
+     "Learning directory of courses, scholarships and fellowships from other providers",
+     "Community page that issues the current Discord invitation",
+     "Accounts and sign-in"
+    ],
+    "technologies": [
+     "MongoDB",
+     "Express.js",
+     "React",
+     "Node.js",
+     "Firebase Hosting"
+    ],
+    "architecture": [
+     "React web app on Firebase Hosting",
+     "Express API with a MongoDB database"
+    ],
+    "platforms": [
+     "Web, desktop and mobile"
+    ],
+    "verification": "The public site was opened and photographed on 2 January 2027.",
+    "limitations": [
+     "The source repository is private, so the code is not shown."
+    ],
+    "image": "assets/images/projects/arungastudio-platform/cover.jpg",
+    "mark": "assets/images/brand/arungastudio-icon.png",
+    "logo": "",
+    "logoDark": "",
+    "gallery": [
+     {
+      "src": "assets/images/projects/arungastudio-platform/home-desktop.jpg",
+      "caption": "Home page"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-platform/products-desktop.jpg",
+      "caption": "Products and case studies"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-platform/services-desktop.jpg",
+      "caption": "Services"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-platform/learning-desktop.jpg",
+      "caption": "Learning directory"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-platform/home-mobile.jpg",
+      "caption": "Home page on a phone"
      }
     ]
    }
@@ -47,48 +87,287 @@
    "featured": true,
    "pinned": true,
    "data": {
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "Product page",
+      "url": "https://arunga-studio.web.app/products/hotel-sales-records-app"
+     }
+    ],
+    "tagline": "A point of sale that replaced a hotel’s paper receipt book.",
     "category": "POS & operations",
     "filters": [
+     "hospitality",
+     "business",
      "mobile",
-     "saas",
-     "pos"
+     "cloud"
     ],
     "status": "In daily use",
-    "summary": "Replaced a hotel’s manual receipt book. Staff take orders at the Windows till or on Android phones, records sync in real time and receipts print over the LAN.",
+    "visibility": "private",
+    "summary": "Staff take orders at the Windows till or on Android phones, records sync in real time and receipts print over the local network.",
+    "problem": "Orders and payments were written by hand, which was slow at busy times and hard to check at the end of a day.",
+    "solution": "One app for the till and for phones. Every order is recorded once, seen on every device and printed to the network receipt printer.",
+    "capabilities": [
+     "Orders at the till or at the table, in sync across devices",
+     "Payment status per order: paid or pending, cash or M-Pesa",
+     "Receipt printing to a network thermal printer",
+     "Kitchen display and transaction history",
+     "Menu, stock status, analytics and expenses for administrators"
+    ],
     "technologies": [
      "Flutter",
      "Dart",
      "Firebase",
      "ESC/POS printing"
     ],
-    "image": "assets/images/cheers-pos-new-order.webp",
-    "icon": "fa-receipt",
-    "gallery": [
-     {
-      "src": "assets/images/cheers-pos-login.webp",
-      "caption": "Sign-in with shift PIN"
-     },
-     {
-      "src": "assets/images/cheers-pos-dashboard.webp",
-      "caption": "Dashboard and live orders"
-     },
-     {
-      "src": "assets/images/cheers-pos-new-order.webp",
-      "caption": "New order"
-     },
-     {
-      "src": "assets/images/cheers-pos-menu-management.webp",
-      "caption": "Menu management"
-     },
-     {
-      "src": "assets/images/cheers-pos-analytics.webp",
-      "caption": "Sales analytics"
-     }
+    "architecture": [
+     "One Flutter app for Windows and Android",
+     "Firebase for shared records",
+     "Direct network connection to the receipt printer"
+    ],
+    "platforms": [
+     "Windows",
+     "Android"
+    ],
+    "security": [
+     "Staff and administrators sign in with a shift PIN",
+     "Menu and sales analytics open only for administrators"
+    ],
+    "verification": "Used in the hotel’s daily service and supported by Antony on site.",
+    "limitations": [
+     "Shown through cleaned screenshots only. There is no public demo."
     ],
     "walkthrough": "cheers-hotel-pos",
     "guide": "cheers-hotel-pos",
-    "links": [],
-    "privacy": "Private client system. Sensitive details are blurred."
+    "privacy": "Client system. Names, prices and sales are blurred in every picture.",
+    "image": "assets/images/projects/cheers-hotel-pos/cover.jpg",
+    "mark": "assets/images/brand/cheers-hotel-icon.svg",
+    "logo": "assets/images/brand/cheers-hotel-logo.svg",
+    "logoDark": "assets/images/brand/cheers-hotel-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/cheers-hotel-pos/dashboard.jpg",
+      "caption": "Dashboard and live orders, with details blurred"
+     },
+     {
+      "src": "assets/images/projects/cheers-hotel-pos/new-order.jpg",
+      "caption": "New order"
+     },
+     {
+      "src": "assets/images/projects/cheers-hotel-pos/menu-management.jpg",
+      "caption": "Menu management"
+     },
+     {
+      "src": "assets/images/projects/cheers-hotel-pos/analytics.jpg",
+      "caption": "Sales analytics, with figures blurred"
+     },
+     {
+      "src": "assets/images/projects/cheers-hotel-pos/sign-in.jpg",
+      "caption": "Sign-in with a shift PIN"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ai4smes-africa",
+   "title": "AI4SMEs",
+   "featured": true,
+   "pinned": true,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "Demo",
+      "url": "https://antonyarunga8-hub.github.io/AI4SMES/"
+     },
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/AI4SMES"
+     }
+    ],
+    "tagline": "A business operating system for small and medium companies.",
+    "category": "Business software",
+    "filters": [
+     "business",
+     "saas",
+     "aiml",
+     "fullstack",
+     "cloud"
+    ],
+    "status": "Public demo, app in development",
+    "visibility": "public",
+    "summary": "Customers, sales, invoices, purchasing, marketing and a website editor in one workspace. Antony is Co-Founder and CTO.",
+    "problem": "Small companies often run on notebooks, chat messages and separate apps, so nobody sees the whole business.",
+    "solution": "One workspace where a lead becomes a deal, a deal becomes an invoice and the same records feed marketing and reports.",
+    "capabilities": [
+     "Contacts, leads and a deal pipeline",
+     "Quotations, invoices and recorded payments",
+     "Suppliers, purchase approval and orders",
+     "Marketing campaigns and a content calendar",
+     "Website pages with a content editor",
+     "Members with eight roles, and an audit log"
+    ],
+    "technologies": [
+     "React 18",
+     "Tailwind CSS",
+     "NestJS",
+     "TypeScript",
+     "PostgreSQL",
+     "Prisma"
+    ],
+    "architecture": [
+     "React web app",
+     "NestJS server with separate data for each business",
+     "A smaller demo that runs fully in the browser"
+    ],
+    "platforms": [
+     "Web, desktop and mobile"
+    ],
+    "security": [
+     "Passwords are stored only as hashes and login attempts are limited",
+     "Eight roles decide what each member can see and change"
+    ],
+    "verification": "On 1 January 2027 the repository recorded 150 server tests, 41 demo tests and 84 browser tests passing.",
+    "limitations": [
+     "Only the browser demo is online. The full app runs on a developer’s computer.",
+     "No AI model is connected yet.",
+     "No outside security test or accountant review has been done."
+    ],
+    "guide": "ai4smes-africa",
+    "image": "assets/images/projects/ai4smes-africa/cover.jpg",
+    "mark": "assets/images/brand/ai4smes-icon.svg",
+    "logo": "assets/images/brand/ai4smes-logo.svg",
+    "logoDark": "assets/images/brand/ai4smes-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/ai4smes-africa/app-home-desktop.jpg",
+      "caption": "Home of the full app, on a test business"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/new-invoice-desktop.jpg",
+      "caption": "Creating an invoice"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/marketing-calendar-desktop.jpg",
+      "caption": "Marketing calendar"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/members-and-roles-desktop.jpg",
+      "caption": "Members and roles"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/demo-website-desktop.jpg",
+      "caption": "The public demo"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/app-home-mobile.jpg",
+      "caption": "Home on a phone"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "growai",
+   "title": "GrowAI",
+   "featured": true,
+   "pinned": true,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/growai-saas"
+     }
+    ],
+    "tagline": "Marketing planning that says what to post next, and why.",
+    "category": "AI & marketing",
+    "filters": [
+     "aiml",
+     "saas",
+     "mobile",
+     "fullstack",
+     "cloud"
+    ],
+    "status": "Tested, not deployed",
+    "visibility": "public",
+    "summary": "A 90-day marketing plan, content calendar, customer records and analytics, with AI roles that propose work for a person to approve.",
+    "problem": "Small teams post when they remember to, and cannot tell which posts brought customers.",
+    "solution": "GrowAI plans, drafts and measures in one place. Its AI roles suggest, and nothing goes out without approval.",
+    "capabilities": [
+     "90-day plan and content calendar",
+     "Eleven AI marketing roles whose proposals need approval",
+     "Customer records and campaigns",
+     "Website content editor",
+     "Automations",
+     "Analytics from typed or imported figures"
+    ],
+    "technologies": [
+     "Next.js",
+     "TypeScript",
+     "PostgreSQL",
+     "Prisma",
+     "Flutter",
+     "Vitest",
+     "Playwright",
+     "Docker"
+    ],
+    "architecture": [
+     "One versioned API for the web app, the phone apps and API keys",
+     "PostgreSQL for records, job queue and rate limits"
+    ],
+    "platforms": [
+     "Web",
+     "Android",
+     "iOS"
+    ],
+    "security": [
+     "Two-step sign-in, and sessions that can be ended at once",
+     "Social tokens are encrypted",
+     "People can export their data and delete their account"
+    ],
+    "verification": "Run end to end by automated tests against a real database. The phone apps have run on an emulator and a simulator.",
+    "limitations": [
+     "Nothing is deployed and the phone apps are in no store.",
+     "AI features have been answered only by a stand-in, not a live provider."
+    ],
+    "guide": "growai",
+    "image": "assets/images/projects/growai/cover.jpg",
+    "mark": "assets/images/brand/growai-icon.svg",
+    "logo": "assets/images/brand/growai-logo.svg",
+    "logoDark": "assets/images/brand/growai-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/growai/landing-desktop.jpg",
+      "caption": "Public landing page"
+     },
+     {
+      "src": "assets/images/projects/growai/ninety-day-plan-desktop.jpg",
+      "caption": "90-day plan, with example records"
+     },
+     {
+      "src": "assets/images/projects/growai/proposal-approval-desktop.jpg",
+      "caption": "Approving a proposal, with example records"
+     },
+     {
+      "src": "assets/images/projects/growai/crm-desktop.jpg",
+      "caption": "Customer records, with example records"
+     },
+     {
+      "src": "assets/images/projects/growai/analytics-desktop.jpg",
+      "caption": "Analytics, with example figures"
+     },
+     {
+      "src": "assets/images/projects/growai/android-home.jpg",
+      "caption": "Android app"
+     },
+     {
+      "src": "assets/images/projects/growai/ios-home.jpg",
+      "caption": "iOS app"
+     }
+    ]
    }
   },
   {
@@ -97,78 +376,805 @@
    "featured": true,
    "pinned": false,
    "data": {
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "Product page",
+      "url": "https://arunga-studio.web.app/products/arunga-bar"
+     }
+    ],
+    "tagline": "Register, stock and a sealed daily ledger for a bar.",
     "category": "POS & operations",
     "filters": [
+     "hospitality",
+     "business",
      "mobile",
-     "saas",
-     "pos"
+     "cloud"
     ],
     "status": "Delivered",
-    "summary": "Point of sale, stock tracking, reservations and automated shift closeouts for a hospitality client, with a sealed daily ledger and CSV export.",
+    "visibility": "private",
+    "summary": "Point of sale, stock tracking, reservations and shift closeouts for a hospitality client, with CSV export for accounting.",
+    "problem": "Stock and sales were reconciled by hand at the end of each shift, and the two did not always agree.",
+    "solution": "Stock falls as items sell, and each day is closed into a ledger that cannot be edited afterwards.",
+    "capabilities": [
+     "Register for dine-in and delivery, with cash, M-Pesa or card",
+     "Low-stock flags on the register",
+     "Reservations and a delivery queue",
+     "Automatic shift closeout with a sealed daily ledger",
+     "Monthly analytics and CSV export"
+    ],
     "technologies": [
      "Flutter",
      "Dart",
      "Firebase",
      "Role-based access"
     ],
-    "image": "assets/images/arunga-bar-pos-register.webp",
-    "icon": "fa-cash-register",
-    "gallery": [
-     {
-      "src": "assets/images/arunga-bar-pos-terminal-lock.webp",
-      "caption": "PIN-locked terminal"
-     },
-     {
-      "src": "assets/images/arunga-bar-pos-register.webp",
-      "caption": "Register with low-stock flags"
-     },
-     {
-      "src": "assets/images/arunga-bar-pos-analytics.webp",
-      "caption": "Monthly analytics and sealed ledger"
-     }
+    "architecture": [
+     "One Flutter app for several platforms",
+     "Firebase for live sales and stock"
+    ],
+    "platforms": [
+     "Cross-platform Flutter app"
+    ],
+    "security": [
+     "Terminal locks with a PIN",
+     "Roles decide which screens open",
+     "Staff changes are recorded"
+    ],
+    "verification": "Delivered to the client and maintained remotely.",
+    "limitations": [
+     "Shown through cleaned screenshots only. There is no public demo."
     ],
     "walkthrough": "arunga-bar-pos",
     "guide": "arunga-bar-pos",
-    "links": [],
-    "privacy": "Private client system. Sensitive details are blurred."
+    "privacy": "Client system. Names, prices and sales are blurred in every picture.",
+    "image": "assets/images/projects/arunga-bar-pos/cover.jpg",
+    "mark": "assets/images/brand/arunga-bar-icon.svg",
+    "logo": "assets/images/brand/arunga-bar-logo.svg",
+    "logoDark": "assets/images/brand/arunga-bar-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/arunga-bar-pos/register.jpg",
+      "caption": "Register with low-stock flags, with details blurred"
+     },
+     {
+      "src": "assets/images/projects/arunga-bar-pos/analytics.jpg",
+      "caption": "Monthly analytics and sealed ledger, with figures blurred"
+     },
+     {
+      "src": "assets/images/projects/arunga-bar-pos/terminal-lock.jpg",
+      "caption": "PIN-locked terminal"
+     }
+    ]
    }
   },
   {
-   "slug": "ai4smes-africa",
-   "title": "AI4SMEs Africa",
+   "slug": "ynot-trade-ai",
+   "title": "Ynot Trade AI",
    "featured": true,
-   "pinned": true,
+   "pinned": false,
    "data": {
-    "category": "AI & business",
-    "filters": [
-     "aiml",
-     "saas",
-     "web"
-    ],
-    "status": "Early demo",
-    "summary": "An early browser demo of an operating system for small businesses: invoices, sales leads, marketing drafts and customer replies in one workspace. No AI model is connected yet. Antony is Co-Founder and CTO.",
-    "technologies": [
-     "React 18",
-     "Vite",
-     "Tailwind CSS",
-     "Recharts",
-     "Playwright"
-    ],
-    "image": "assets/images/ai4smes-africa-logo.webp",
-    "imageFit": "contain",
-    "imageBg": "#ffffff",
-    "icon": "fa-robot",
-    "gallery": [
-     {
-      "src": "assets/images/ai4smes-africa-logo.webp",
-      "caption": "AI4SMEs Africa"
-     }
-    ],
-    "guide": "ai4smes-africa",
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
-      "url": "https://github.com/antonyarunga8-hub/AI4SMES"
+      "url": "https://github.com/antonyarunga8-hub/Ynot-Trade-ai-"
+     }
+    ],
+    "tagline": "Honest testing for trading ideas, with simulated money only.",
+    "category": "AI & fintech",
+    "filters": [
+     "aiml",
+     "fintech",
+     "fullstack",
+     "education"
+    ],
+    "status": "Early development",
+    "visibility": "public",
+    "summary": "Real market prices, paper trading, strategy tests with costs, and a risk engine that checks every order. It cannot place real orders.",
+    "problem": "Trading ideas often look good until costs, luck and hindsight are taken out.",
+    "solution": "Every idea is tested on real prices, with fees, on periods it has never seen. What survives may run as a bot with simulated money.",
+    "capabilities": [
+     "Live prices and charts",
+     "Paper trading with positions and fees",
+     "Backtests with costs and an out-of-sample part",
+     "Paper bots with their own limits and activity log",
+     "Two AI model types with six approval checks",
+     "Academy with a first course"
+    ],
+    "technologies": [
+     ".NET 10",
+     "Next.js",
+     "TypeScript",
+     "Python",
+     "scikit-learn",
+     "PostgreSQL"
+    ],
+    "architecture": [
+     ".NET API and risk engine",
+     "Python service that trains and scores models",
+     "Next.js web app"
+    ],
+    "platforms": [
+     "Web, desktop and mobile"
+    ],
+    "security": [
+     "Eight risk limits and a kill switch checked on every order",
+     "Row-level security in the database",
+     "Live trading is blocked on purpose"
+    ],
+    "verification": "Version 0.7, covered by .NET, Python and browser tests in the repository.",
+    "limitations": [
+     "Not deployed. All money is simulated.",
+     "No AI model has passed its checks yet, so none may trade.",
+     "It is a research tool, not financial advice."
+    ],
+    "image": "assets/images/projects/ynot-trade-ai/cover.jpg",
+    "mark": "assets/images/brand/ynot-trade-ai-icon.svg",
+    "logo": "assets/images/brand/ynot-trade-ai-logo.svg",
+    "logoDark": "assets/images/brand/ynot-trade-ai-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/ynot-trade-ai/markets-desktop.jpg",
+      "caption": "Markets, with real prices"
+     },
+     {
+      "src": "assets/images/projects/ynot-trade-ai/paper-trading-desktop.jpg",
+      "caption": "Paper trading on a test account"
+     },
+     {
+      "src": "assets/images/projects/ynot-trade-ai/risk-limits-desktop.jpg",
+      "caption": "Risk limits and kill switch"
+     },
+     {
+      "src": "assets/images/projects/ynot-trade-ai/model-checks-desktop.jpg",
+      "caption": "AI model checks"
+     },
+     {
+      "src": "assets/images/projects/ynot-trade-ai/paper-bots-desktop.jpg",
+      "caption": "Paper bots"
+     },
+     {
+      "src": "assets/images/projects/ynot-trade-ai/academy-lesson-desktop.jpg",
+      "caption": "Academy lesson"
+     },
+     {
+      "src": "assets/images/projects/ynot-trade-ai/markets-mobile.jpg",
+      "caption": "Markets on a phone"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "securepay-fintech",
+   "title": "SecurePay",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [],
+    "tagline": "A shilling wallet built around a ledger that always balances.",
+    "category": "Fintech",
+    "filters": [
+     "fintech",
+     "security",
+     "mobile",
+     "fullstack"
+    ],
+    "status": "In development",
+    "visibility": "private",
+    "summary": "A digital wallet for Kenyan shillings with a web app, a mobile app and staff tools. It is not open to the public.",
+    "problem": "A wallet is only as good as its records. If a payment is counted twice or lost, trust goes with it.",
+    "solution": "SecurePay records money with double-entry bookkeeping, and treats a payment as complete only when it has been confirmed.",
+    "capabilities": [
+     "Wallet in Kenyan shillings",
+     "Double-entry ledger behind every movement",
+     "Web app and mobile app on the same service",
+     "Separate pages for authorised staff"
+    ],
+    "technologies": [
+     "Flutter",
+     "Node.js",
+     "Firebase"
+    ],
+    "platforms": [
+     "Web",
+     "Android"
+    ],
+    "security": [
+     "Security details are not published for this project"
+    ],
+    "verification": "Automated tests pass on a developer’s computer with emulators. M-Pesa has been tested against a simulator only.",
+    "limitations": [
+     "Not deployed, and payments are switched off.",
+     "No licence to offer payment services has been granted.",
+     "No screenshots are published."
+    ],
+    "privacy": "Source, screens and security design stay private.",
+    "image": "assets/images/projects/securepay-fintech/cover.jpg",
+    "mark": "assets/images/brand/secure-pay-icon.svg",
+    "logo": "assets/images/brand/secure-pay-logo.svg",
+    "logoDark": "assets/images/brand/secure-pay-logo-dark.svg",
+    "gallery": []
+   }
+  },
+  {
+   "slug": "search-it",
+   "title": "Search-it",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Search-it-"
+     }
+    ],
+    "tagline": "See who is really behind a web address.",
+    "category": "Cybersecurity",
+    "filters": [
+     "security",
+     "fullstack",
+     "saas",
+     "mobile",
+     "aiml",
+     "cloud"
+    ],
+    "status": "Tested, not deployed",
+    "visibility": "public",
+    "summary": "Checks a link before you pay, sign in or share details, and shows the evidence for its result and what could not be checked.",
+    "problem": "Scam links copy the names of real companies, and most people cannot tell which part of an address matters.",
+    "solution": "Search-it marks the real domain, checks several independent sources and explains each finding. It never calls a site safe.",
+    "capabilities": [
+     "Checks of domain records, registration, certificates and threat lists",
+     "Report with a source for every statement",
+     "Proof of domain ownership",
+     "Watch list with alerts",
+     "Staff tools for reports, customers and content"
+    ],
+    "technologies": [
+     "Next.js",
+     "NestJS",
+     "TypeScript",
+     "PostgreSQL",
+     "Prisma",
+     "BullMQ",
+     "Tauri",
+     "Expo"
+    ],
+    "architecture": [
+     "Next.js web app and NestJS API",
+     "Queue workers that run the checks",
+     "Desktop app in Tauri and mobile app in Expo"
+    ],
+    "platforms": [
+     "Web",
+     "Desktop",
+     "Mobile"
+    ],
+    "security": [
+     "AI may explain a finished report, but cannot set the result",
+     "Mass email, campaigns and published content need a person’s approval"
+    ],
+    "verification": "Version 0.1.0 is built and tested with unit, integration, browser and accessibility tests.",
+    "limitations": [
+     "Not running in public yet.",
+     "AI, email and payments are built but not connected.",
+     "New scam sites may not be listed anywhere yet, so a clean report is not a guarantee."
+    ],
+    "image": "assets/images/projects/search-it/cover.jpg",
+    "mark": "assets/images/brand/search-it-icon.svg",
+    "logo": "assets/images/brand/search-it-logo.svg",
+    "logoDark": "assets/images/brand/search-it-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/search-it/address-check-desktop.jpg",
+      "caption": "Checking an address"
+     },
+     {
+      "src": "assets/images/projects/search-it/high-risk-report-desktop.jpg",
+      "caption": "High-risk result for a public test domain"
+     },
+     {
+      "src": "assets/images/projects/search-it/domain-report-desktop.jpg",
+      "caption": "Proof of domain ownership"
+     },
+     {
+      "src": "assets/images/projects/search-it/dashboard-desktop.jpg",
+      "caption": "User dashboard"
+     },
+     {
+      "src": "assets/images/projects/search-it/monitoring-desktop.jpg",
+      "caption": "Watch list"
+     },
+     {
+      "src": "assets/images/projects/search-it/staff-overview-desktop.jpg",
+      "caption": "Staff overview"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ynot-os",
+   "title": "Ynot OS",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Ynot-Os-"
+     }
+    ],
+    "tagline": "An operating system written from the boot loader up.",
+    "category": "Operating system",
+    "filters": [
+     "os",
+     "security",
+     "devtools"
+    ],
+    "status": "Early prototype",
+    "visibility": "public",
+    "summary": "A 64-bit operating system in Rust with its own boot loader, kernel, windows and network programs. It runs in an emulator.",
+    "problem": "Most systems are trusted because they are old and large. Ynot OS explores a small one, where each protection is tested by attacking it.",
+    "solution": "A small kernel keeps programs apart, and services such as files, network and display run as ordinary programs.",
+    "capabilities": [
+     "Own UEFI boot loader and kernel",
+     "Desktop with windows and a pointer",
+     "Console with commands",
+     "Read-only file service",
+     "Network address, ping and UDP",
+     "Boot tests that try to break each protection"
+    ],
+    "technologies": [
+     "Rust",
+     "UEFI",
+     "x86-64",
+     "QEMU",
+     "Python tooling"
+    ],
+    "architecture": [
+     "Boot loader, small kernel and separate user programs",
+     "Each program has its own address space"
+    ],
+    "platforms": [
+     "x86-64, in the QEMU emulator"
+    ],
+    "security": [
+     "Memory is never both writable and executable",
+     "Programs hold only the access they were given"
+    ],
+    "verification": "Starts in QEMU, where boot tests start the system repeatedly and attack its protections.",
+    "limitations": [
+     "Never tested on a physical computer.",
+     "No writable storage, no TCP and no login yet.",
+     "Verified boot and encryption are planned, not built."
+    ],
+    "image": "assets/images/projects/ynot-os/cover.jpg",
+    "mark": "assets/images/brand/ynot-os-icon.svg",
+    "logo": "assets/images/brand/ynot-os-logo.svg",
+    "logoDark": "assets/images/brand/ynot-os-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/ynot-os/desktop-and-windows.jpg",
+      "caption": "Desktop with a console, a fractal and a paint program"
+     },
+     {
+      "src": "assets/images/projects/ynot-os/console-session.jpg",
+      "caption": "Console session"
+     },
+     {
+      "src": "assets/images/projects/ynot-os/network-and-ping.jpg",
+      "caption": "Network address and ping"
+     },
+     {
+      "src": "assets/images/projects/ynot-os/isolation-test.jpg",
+      "caption": "Test that attacks memory isolation"
+     },
+     {
+      "src": "assets/images/projects/ynot-os/file-service.jpg",
+      "caption": "File service"
+     },
+     {
+      "src": "assets/images/projects/ynot-os/first-boot.jpg",
+      "caption": "Boot messages"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "same-set",
+   "title": "Same Set",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Same-set-"
+     }
+    ],
+    "tagline": "Concert memories and digital autographs you can verify.",
+    "category": "Music & community",
+    "filters": [
+     "fullstack",
+     "saas",
+     "security",
+     "cloud"
+    ],
+    "status": "Tested, not deployed",
+    "visibility": "public",
+    "summary": "A music network where fans keep a concert wallet, collect signed digital autographs and meet people who go to the same shows.",
+    "problem": "Fans have tickets in old emails and autographs nobody can check, and artists have no simple way to sign for people online.",
+    "solution": "A wallet for concerts, and autographs signed so that anyone can verify them. The app always says what kind of signature it is.",
+    "capabilities": [
+     "Concert wallet with cards for each show",
+     "Verifiable autographs and limited editions",
+     "Matching by shared shows and artists",
+     "Artist studio",
+     "Customer, content and marketing tools for staff"
+    ],
+    "technologies": [
+     "TypeScript",
+     "React",
+     "Firebase",
+     "Vitest",
+     "Playwright",
+     "Ed25519 signatures"
+    ],
+    "architecture": [
+     "Web app and API in one TypeScript workspace",
+     "Firebase emulators for local data"
+    ],
+    "platforms": [
+     "Web, installable from the browser"
+    ],
+    "security": [
+     "Autographs use SHA-256 hashes and Ed25519 signatures",
+     "Nine roles, checked by rules on the server"
+    ],
+    "verification": "Version 0.1 passes its automated tests, including whole journeys in Chromium.",
+    "limitations": [
+     "Not deployed, with no members or artists yet.",
+     "Live AI output has not been tested.",
+     "It is not a blockchain and does not claim to be."
+    ],
+    "image": "assets/images/projects/same-set/cover.jpg",
+    "mark": "assets/images/brand/same-set-icon.svg",
+    "logo": "assets/images/brand/same-set-logo.svg",
+    "logoDark": "assets/images/brand/same-set-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/same-set/home-desktop.jpg",
+      "caption": "Home page, in a test environment"
+     },
+     {
+      "src": "assets/images/projects/same-set/concert-card-desktop.jpg",
+      "caption": "Concert card"
+     },
+     {
+      "src": "assets/images/projects/same-set/autograph-studio-desktop.jpg",
+      "caption": "Autograph studio"
+     },
+     {
+      "src": "assets/images/projects/same-set/artist-studio-desktop.jpg",
+      "caption": "Artist studio"
+     },
+     {
+      "src": "assets/images/projects/same-set/fan-dashboard-desktop.jpg",
+      "caption": "Fan dashboard"
+     },
+     {
+      "src": "assets/images/projects/same-set/matching-desktop.jpg",
+      "caption": "Matching"
+     },
+     {
+      "src": "assets/images/projects/same-set/artist-studio-mobile.jpg",
+      "caption": "Artist studio on a phone"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "arungastudio-dev-studio-ide",
+   "title": "Arunga Dev Studio",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Arunga-Dev-studio"
+     }
+    ],
+    "tagline": "A security-first workspace for development teams.",
+    "category": "Developer tool",
+    "filters": [
+     "devtools",
+     "fullstack",
+     "saas",
+     "security"
+    ],
+    "status": "In development",
+    "visibility": "public",
+    "summary": "Organisations, projects, roles and an audit log are working locally. The code editor, AI agents and code execution are planned.",
+    "problem": "Developer tools often add permissions and audit last, when they are hardest to get right.",
+    "solution": "The platform starts with accounts, isolation between organisations, permissions and records, before any code is allowed to run.",
+    "capabilities": [
+     "Accounts and secure sessions",
+     "Organisations with five roles",
+     "Projects with six roles",
+     "Invitations and notifications",
+     "Audit log and operations page"
+    ],
+    "technologies": [
+     "React 19",
+     "Vite",
+     "Express 5",
+     "SQLite",
+     "MongoDB"
+    ],
+    "architecture": [
+     "React web app and a versioned Express API",
+     "Runs on SQLite or MongoDB"
+    ],
+    "platforms": [
+     "Web"
+    ],
+    "security": [
+     "Organisations are isolated from each other, and tests check it",
+     "Changes are validated, rate-limited and protected against forged requests",
+     "Running user code stays off until it can be isolated"
+    ],
+    "verification": "API, permissions and the web client are covered by automated tests on a developer’s computer.",
+    "limitations": [
+     "Not deployed.",
+     "The editor, AI agents, code execution and Git integration are not built yet.",
+     "Email verification, password reset and two-step sign-in are still missing."
+    ],
+    "walkthrough": "arungastudio-dev-studio-ide",
+    "image": "assets/images/projects/arungastudio-dev-studio-ide/cover.jpg",
+    "mark": "assets/images/brand/arunga-dev-studio-icon.png",
+    "logo": "",
+    "logoDark": "",
+    "gallery": [
+     {
+      "src": "assets/images/projects/arungastudio-dev-studio-ide/dashboard-desktop.jpg",
+      "caption": "Dashboard"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-dev-studio-ide/project-permissions-desktop.jpg",
+      "caption": "Project and permissions"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-dev-studio-ide/operations-desktop.jpg",
+      "caption": "Operations page"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-dev-studio-ide/members-desktop.jpg",
+      "caption": "Members and invitations"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-dev-studio-ide/audit-log-desktop.jpg",
+      "caption": "Audit log"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-dev-studio-ide/sign-in-desktop.jpg",
+      "caption": "Sign-in"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "arungastudio-home-link",
+   "title": "HomeLink",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Arunga-Studio-Homelink"
+     }
+    ],
+    "tagline": "See what your home network is doing, without opening it to the internet.",
+    "category": "Network platform",
+    "filters": [
+     "security",
+     "mobile",
+     "fullstack",
+     "cloud"
+    ],
+    "status": "Tested, not deployed",
+    "visibility": "public",
+    "summary": "Home network monitoring through a small agent that only makes outgoing connections, with web, Android and iOS apps.",
+    "problem": "People cannot tell whether slow internet comes from their provider, their router or one device, and remote access often means opening the router.",
+    "solution": "A gateway agent inside the home measures the network and reports out. Nothing has to be opened towards the internet.",
+    "capabilities": [
+     "Network health, delay and history",
+     "Devices seen on the network",
+     "Diagnostics that can be started remotely",
+     "Households with members and roles",
+     "Notifications and an activity record"
+    ],
+    "technologies": [
+     "TypeScript",
+     "React",
+     "Express",
+     "MongoDB",
+     "Go",
+     "Kotlin",
+     "SwiftUI"
+    ],
+    "architecture": [
+     "Go agent for OpenWrt and Linux",
+     "API that receives its reports",
+     "Web, Android and iOS clients on the same API"
+    ],
+    "platforms": [
+     "Web",
+     "Android",
+     "iOS",
+     "Linux and OpenWrt agent"
+    ],
+    "security": [
+     "The agent only makes outgoing connections",
+     "Device addresses are limited by role, and data expires",
+     "People can export or delete their account"
+    ],
+    "verification": "Measured with the real agent on a Linux computer. Required checks run on every pull request.",
+    "limitations": [
+     "Not deployed, and the apps are in no store.",
+     "Not yet tried on a physical router or phone."
+    ],
+    "walkthrough": "arungastudio-home-link",
+    "image": "assets/images/projects/arungastudio-home-link/cover.jpg",
+    "mark": "assets/images/brand/homelink-icon.svg",
+    "logo": "assets/images/brand/homelink-logo.svg",
+    "logoDark": "assets/images/brand/homelink-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/arungastudio-home-link/network-overview-desktop.jpg",
+      "caption": "Network overview, from a real measurement"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/network-history-desktop.jpg",
+      "caption": "Network history"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/diagnostics-desktop.jpg",
+      "caption": "Diagnostics"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/gateways-desktop.jpg",
+      "caption": "Gateways"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/members-desktop.jpg",
+      "caption": "Household members"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/administration-desktop.jpg",
+      "caption": "Administration"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/android-home.jpg",
+      "caption": "Android app"
+     },
+     {
+      "src": "assets/images/projects/arungastudio-home-link/ios-home.jpg",
+      "caption": "iOS app"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dwell-east",
+   "title": "Dwell East",
+   "featured": true,
+   "pinned": false,
+   "data": {
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Dwell-East-"
+     }
+    ],
+    "tagline": "Homes in Nairobi, reviewed before they are listed.",
+    "category": "Real estate",
+    "filters": [
+     "fullstack",
+     "mobile",
+     "business",
+     "saas",
+     "cloud"
+    ],
+    "status": "In development",
+    "visibility": "public",
+    "summary": "Property search, enquiries and viewings, with a workspace for agents and tools for the team that reviews each listing.",
+    "problem": "House hunters in Nairobi meet duplicate, outdated and false listings, and lose time and viewing fees.",
+    "solution": "Every listing is reviewed before it goes live, and a verified badge needs recorded evidence. An empty page says so instead of showing examples.",
+    "capabilities": [
+     "Search, filters, area pages and saved searches",
+     "Listing review with an evidence-based badge",
+     "Enquiries that become leads, and viewings in free times only",
+     "Agent workspace with leads, tasks and commission records",
+     "Content, campaigns and 31 automation rules"
+    ],
+    "technologies": [
+     "Next.js",
+     "TypeScript",
+     "Expo",
+     "Firebase"
+    ],
+    "architecture": [
+     "Next.js web app and REST API",
+     "Firestore data",
+     "Expo app for Android and iOS"
+    ],
+    "platforms": [
+     "Web",
+     "Android",
+     "iOS"
+    ],
+    "security": [
+     "Database and file rules refuse everything by default",
+     "Roles separate the public, agents and administrators"
+    ],
+    "verification": "Automated tests pass with test accounts and a temporary database. Public app tabs run on an iPhone simulator and an Android emulator.",
+    "limitations": [
+     "Not live, with no real homes listed.",
+     "Payments and AI are switched off.",
+     "Not yet run against a real Firebase project or phone."
+    ],
+    "walkthrough": "dwell-east",
+    "image": "assets/images/projects/dwell-east/cover.jpg",
+    "mark": "assets/images/brand/dwell-east-icon.svg",
+    "logo": "assets/images/brand/dwell-east-logo.svg",
+    "logoDark": "assets/images/brand/dwell-east-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/dwell-east/home-desktop.jpg",
+      "caption": "Home page"
+     },
+     {
+      "src": "assets/images/projects/dwell-east/property-search-desktop.jpg",
+      "caption": "Property search, with no listings yet"
+     },
+     {
+      "src": "assets/images/projects/dwell-east/agent-workspace-desktop.jpg",
+      "caption": "Agent workspace"
+     },
+     {
+      "src": "assets/images/projects/dwell-east/automation-desktop.jpg",
+      "caption": "Automation rules"
+     },
+     {
+      "src": "assets/images/projects/dwell-east/marketing-plan-desktop.jpg",
+      "caption": "Marketing plan"
+     },
+     {
+      "src": "assets/images/projects/dwell-east/ios-discover.jpg",
+      "caption": "iOS app"
+     },
+     {
+      "src": "assets/images/projects/dwell-east/android-search.jpg",
+      "caption": "Android app"
      }
     ]
    }
@@ -179,194 +1185,304 @@
    "featured": true,
    "pinned": false,
    "data": {
-    "category": "Travel & booking",
-    "filters": [
-     "web"
-    ],
-    "status": "Completed",
-    "summary": "Safari tour company platform with tour packages and booking, a React staff portal and a serverless Firebase backend, covered by unit, emulator and browser tests.",
-    "technologies": [
-     "HTML5",
-     "CSS3",
-     "JavaScript",
-     "Firebase",
-     "React staff portal"
-    ],
-    "image": "assets/images/opt/safari-platform.webp",
-    "logo": "assets/images/wild-safari-tours-logo.webp",
-    "icon": "fa-compass",
-    "gallery": [
-     {
-      "src": "assets/images/opt/safari-platform.webp",
-      "caption": "Safari tour company platform home page"
-     },
-     {
-      "src": "assets/images/wild-safari-tours-logo.webp",
-      "caption": "Wild Safari Tours logo"
-     }
-    ],
-    "guide": "wild-safari-tours",
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
+     {
+      "label": "Earlier version",
+      "url": "https://safari-tour-701eb.web.app"
+     },
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/Safari-tour-company-"
+     }
+    ],
+    "tagline": "From the first enquiry to a confirmed safari.",
+    "category": "Travel & booking",
+    "filters": [
+     "hospitality",
+     "ecommerce",
+     "business",
+     "fullstack",
+     "cloud"
+    ],
+    "status": "Earlier version live, new version tested",
+    "visibility": "public",
+    "summary": "A safari company’s website, booking requests, quotations, supplier records and staff portal. The new version is not deployed yet.",
+    "problem": "A tailor-made safari involves many messages, suppliers and price changes, and details get lost between them.",
+    "solution": "A request becomes a quotation, a booking and a set of supplier tasks in one system, and the customer can follow it.",
+    "capabilities": [
+     "Safari packages and booking requests",
+     "Quotations the customer can accept",
+     "Supplier onboarding with private documents",
+     "Website content editor",
+     "Staff dashboard with seven roles",
+     "Marketing calendar"
+    ],
+    "technologies": [
+     "JavaScript",
+     "React staff portal",
+     "Firebase",
+     "Cloud Functions",
+     "Playwright"
+    ],
+    "architecture": [
+     "Static website with a React staff portal",
+     "Cloud Functions and security rules decide access"
+    ],
+    "platforms": [
+     "Web, desktop and mobile"
+    ],
+    "security": [
+     "Allowed and refused access is tested for every role",
+     "Supplier documents are private"
+    ],
+    "verification": "The new version passes unit, emulator, browser and accessibility tests.",
+    "limitations": [
+     "The public address still shows an earlier version.",
+     "Online payment is not available.",
+     "Email and WhatsApp are built but not connected."
+    ],
+    "guide": "wild-safari-tours",
+    "image": "assets/images/projects/wild-safari-tours/cover.jpg",
+    "mark": "assets/images/brand/wild-safari-tours-icon.svg",
+    "logo": "assets/images/brand/wild-safari-tours-logo.svg",
+    "logoDark": "assets/images/brand/wild-safari-tours-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/wild-safari-tours/home-desktop.jpg",
+      "caption": "Home page of the new version"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/safari-page-desktop.jpg",
+      "caption": "Safari package"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/booking-request-desktop.jpg",
+      "caption": "Booking request"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/customer-quote-desktop.jpg",
+      "caption": "Quotation, with a demo customer"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/staff-dashboard-desktop.jpg",
+      "caption": "Staff dashboard, with demo records"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/page-editor-desktop.jpg",
+      "caption": "Page editor"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/supplier-onboarding-desktop.jpg",
+      "caption": "Supplier onboarding"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/booking-summary-mobile.jpg",
+      "caption": "Booking summary on a phone"
      }
     ]
    }
   },
   {
    "slug": "lmonde-cafe",
-   "title": "Lmonde Cafe",
+   "title": "Lemonde Cafe",
    "featured": true,
    "pinned": false,
    "data": {
-    "category": "Hospitality & commerce",
-    "filters": [
-     "web",
-     "pos"
-    ],
-    "status": "Completed",
-    "summary": "Restaurant website and ordering app with menu customisation, checkout, table reservations and a staff portal that includes a kitchen display.",
-    "technologies": [
-     "Next.js 14",
-     "React 18",
-     "TypeScript",
-     "Tailwind CSS",
-     "Firebase"
-    ],
-    "image": "assets/images/opt/lmonde-cafe-1.webp",
-    "icon": "fa-mug-hot",
-    "gallery": [
-     {
-      "src": "assets/images/opt/lmonde-cafe-1.webp",
-      "caption": "Lmonde Cafe home page"
-     },
-     {
-      "src": "assets/images/opt/lmonde-cafe-2.webp",
-      "caption": "About Lmonde Cafe"
-     }
-    ],
-    "guide": "lmonde-cafe",
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/Lemonde-cafe-web-app"
      }
-    ]
-   }
-  },
-  {
-   "slug": "arungastudio-dev-studio-ide",
-   "title": "ArungaStudio Dev Studio IDE",
-   "featured": true,
-   "pinned": false,
-   "data": {
-    "category": "Developer tool",
+    ],
+    "tagline": "One system from the menu to the kitchen.",
+    "category": "Hospitality & commerce",
     "filters": [
-     "web",
-     "saas",
-     "arungastudio"
+     "hospitality",
+     "ecommerce",
+     "business",
+     "fullstack"
     ],
     "status": "In development",
-    "summary": "A developer workspace in the ArungaStudio range. Accounts, organisations, roles and projects work locally today; the code editor itself is still to be built.",
-    "technologies": [
-     "React 19",
-     "Vite",
-     "Express 5",
-     "SQLite"
+    "visibility": "public",
+    "summary": "Restaurant website, online ordering, till, kitchen display, stock and marketing, sharing one menu and one set of records.",
+    "problem": "Restaurants often keep the website menu, the till and the stock sheet apart, so prices and availability disagree.",
+    "solution": "The website, the till and the kitchen read the same records, so a dish marked as sold out disappears everywhere.",
+    "capabilities": [
+     "Menu with options and extras",
+     "Online orders and table reservations",
+     "Till and kitchen display",
+     "Stock and purchasing",
+     "Team with nine roles and 45 permissions",
+     "Six-month marketing calendar"
     ],
-    "icon": "fa-code",
-    "gallery": [],
-    "walkthrough": "arungastudio-dev-studio-ide",
-    "links": [
+    "technologies": [
+     "Next.js 16",
+     "React 19",
+     "TypeScript",
+     "Tailwind CSS",
+     "PostgreSQL",
+     "Drizzle ORM"
+    ],
+    "architecture": [
+     "Next.js app with a declared permission, validation and limit for every endpoint",
+     "PostgreSQL with 51 tables"
+    ],
+    "platforms": [
+     "Web, desktop, tablet and mobile"
+    ],
+    "security": [
+     "Permission, validation and rate limit are applied before an endpoint runs",
+     "Staff actions are recorded"
+    ],
+    "verification": "Cash orders work from start to finish, covered by unit, integration, browser and accessibility tests.",
+    "limitations": [
+     "Not deployed, with no live customers.",
+     "M-Pesa, cards, SMS and email need provider accounts before a real test."
+    ],
+    "guide": "lmonde-cafe",
+    "image": "assets/images/projects/lmonde-cafe/cover.jpg",
+    "mark": "assets/images/brand/lemonde-cafe-icon.png",
+    "logo": "assets/images/brand/lemonde-cafe-logo.svg",
+    "logoDark": "assets/images/brand/lemonde-cafe-logo-dark.svg",
+    "gallery": [
      {
-      "label": "Product page",
-      "url": "https://arunga-studio.web.app/products"
+      "src": "assets/images/projects/lmonde-cafe/menu-desktop.jpg",
+      "caption": "Menu"
      },
      {
-      "label": "Checkout",
-      "url": "https://arunga-studio.web.app/checkout"
+      "src": "assets/images/projects/lmonde-cafe/home-desktop.jpg",
+      "caption": "Home page"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/dish-options-desktop.jpg",
+      "caption": "Dish with options"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/till-desktop.jpg",
+      "caption": "Till"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/kitchen-desktop.jpg",
+      "caption": "Kitchen display, with one test order"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/inventory-desktop.jpg",
+      "caption": "Inventory"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/marketing-calendar-desktop.jpg",
+      "caption": "Marketing calendar, with test entries"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/home-mobile.jpg",
+      "caption": "Home page on a phone"
      }
     ]
    }
   },
   {
-   "slug": "arungastudio-home-link",
-   "title": "ArungaStudio Home Link",
+   "slug": "kolman-grains",
+   "title": "Kolman Grains",
    "featured": true,
    "pinned": false,
    "data": {
-    "category": "Network platform",
-    "filters": [
-     "web",
-     "saas",
-     "arungastudio"
+    "logoSource": "official",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "Visit website",
+      "url": "https://kolmangrains.netlify.app"
+     },
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/kolman-grains"
+     }
     ],
-    "status": "Working prototype",
-    "summary": "Remote home Wi-Fi monitoring through an outbound gateway agent. The first slice works end to end against a simulated gateway; it is not deployed.",
-    "technologies": [
-     "React",
-     "TypeScript",
-     "Express 5",
-     "MongoDB",
-     "Go agent"
-    ],
-    "icon": "fa-wifi",
-    "gallery": [],
-    "walkthrough": "arungastudio-home-link",
-    "links": [],
-    "privacy": "Shown as a private walkthrough."
-   }
-  },
-  {
-   "slug": "dwell-east",
-   "title": "Dwell East",
-   "featured": true,
-   "pinned": false,
-   "data": {
-    "category": "Real estate",
+    "tagline": "Keeping grain good after the harvest.",
+    "category": "Agriculture & engineering",
     "filters": [
-     "web",
+     "business",
+     "fullstack",
      "mobile",
-     "saas"
+     "cloud"
     ],
-    "status": "Development build",
-    "summary": "Property listings, search and enquiries for the Kenyan market, on web and mobile. It is a development build: not deployed, with payments switched off.",
+    "status": "Website live, platform tested",
+    "visibility": "public",
+    "summary": "Website and enquiry form for a grain storage, drying and monitoring company, plus a management platform that is not online yet.",
+    "problem": "Farmers and traders lose grain to moisture and pests, and need clear advice before they buy equipment.",
+    "solution": "A website that explains the options and takes enquiries, with a platform that carries an enquiry through to quotation and delivery.",
+    "capabilities": [
+     "Guides and product pages with an enquiry form",
+     "Enquiries, customers and sales pipeline",
+     "Quotations with PDF, orders and shipments",
+     "Suppliers, purchasing and stock",
+     "Content editor and marketing calendar"
+    ],
     "technologies": [
-     "Next.js 16",
-     "Expo",
-     "Firebase",
-     "M-Pesa Daraja design"
+     "HTML5",
+     "CSS3",
+     "JavaScript",
+     "Node.js",
+     "Kotlin",
+     "Playwright",
+     "Netlify"
     ],
-    "icon": "fa-house",
-    "gallery": [],
-    "walkthrough": "dwell-east",
-    "links": [],
-    "privacy": "Shown as a private walkthrough."
-   }
-  },
-  {
-   "slug": "ubbaga-foundation",
-   "title": "Ubbaga Foundation",
-   "featured": true,
-   "pinned": false,
-   "data": {
-    "category": "Non-profit",
-    "filters": [
-     "web"
+    "architecture": [
+     "Static website on Netlify",
+     "Separate API, admin and customer area",
+     "Android app for guides, customers and staff"
     ],
-    "status": "Completed",
-    "summary": "Website for a foundation working in community education, youth empowerment and ethical leadership, with M-Pesa donations and an admin portal.",
-    "technologies": [
-     "PHP 8",
-     "MySQL",
-     "M-Pesa API",
-     "JavaScript"
+    "platforms": [
+     "Web",
+     "Android"
     ],
-    "icon": "fa-hand-holding-heart",
-    "gallery": [],
-    "links": [],
-    "privacy": "The repository is private."
+    "security": [
+     "Twelve staff roles and an audit log",
+     "Purchase orders need approval"
+    ],
+    "verification": "The website is online. The platform and the Android app pass their automated tests.",
+    "limitations": [
+     "Only the website and its enquiry form are online.",
+     "The Android app has not been run on a phone, and the iOS app has not been compiled."
+    ],
+    "image": "assets/images/projects/kolman-grains/cover.jpg",
+    "mark": "assets/images/brand/kolman-grains-icon.png",
+    "logo": "assets/images/brand/kolman-grains-logo.svg",
+    "logoDark": "assets/images/brand/kolman-grains-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/kolman-grains/home-desktop.jpg",
+      "caption": "Website home page"
+     },
+     {
+      "src": "assets/images/projects/kolman-grains/grain-storage-desktop.jpg",
+      "caption": "Grain storage page"
+     },
+     {
+      "src": "assets/images/projects/kolman-grains/staff-dashboard-desktop.jpg",
+      "caption": "Staff dashboard, tested locally"
+     },
+     {
+      "src": "assets/images/projects/kolman-grains/quotation-desktop.jpg",
+      "caption": "Quotation form"
+     },
+     {
+      "src": "assets/images/projects/kolman-grains/page-editor-desktop.jpg",
+      "caption": "Page editor"
+     },
+     {
+      "src": "assets/images/projects/kolman-grains/marketing-calendar-desktop.jpg",
+      "caption": "Marketing calendar"
+     },
+     {
+      "src": "assets/images/projects/kolman-grains/android-home.jpg",
+      "caption": "Android app"
+     }
+    ]
    }
   },
   {
@@ -375,62 +1491,175 @@
    "featured": true,
    "pinned": false,
    "data": {
-    "category": "Community app",
-    "filters": [
-     "mobile",
-     "community"
-    ],
-    "status": "Public repository",
-    "summary": "A residents-only matching app for Qwetu and Qejani student housing. A key card check gates access, and a FastAPI service ranks the feed.",
-    "technologies": [
-     "Flutter",
-     "Firebase",
-     "TypeScript",
-     "FastAPI",
-     "Redis"
-    ],
-    "icon": "fa-id-card",
-    "gallery": [],
-    "guide": "swipe-next-door",
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/Swipe-Next-Door"
+     }
+    ],
+    "tagline": "Meet neighbours who are really your neighbours.",
+    "category": "Community app",
+    "filters": [
+     "mobile",
+     "fullstack",
+     "security"
+    ],
+    "status": "In development",
+    "visibility": "public",
+    "summary": "A matching app for residents of student housing. A key card check comes before anyone can join, and staff handle safety reports.",
+    "problem": "Students in large residences live close together and rarely meet, and open dating apps cannot confirm who lives there.",
+    "solution": "Only people whose key card has been checked can join. Reports and blocks go to a staff console.",
+    "capabilities": [
+     "Key card check before joining",
+     "Discovery, matches and chat",
+     "Reports, blocks and support",
+     "Staff console for residents, safety and content",
+     "Campaigns and a planning calendar"
+    ],
+    "technologies": [
+     "Flutter",
+     "Dart",
+     "TypeScript",
+     "Firebase",
+     "Cloud Functions"
+    ],
+    "architecture": [
+     "One Flutter app for phones and a Flutter web console",
+     "Cloud Functions check every request"
+    ],
+    "platforms": [
+     "Android",
+     "iOS",
+     "Web console"
+    ],
+    "security": [
+     "Apps never write to the database directly",
+     "Requests are checked, validated and limited, and staff actions are recorded"
+    ],
+    "verification": "The app and the console work on local emulators, with automated tests.",
+    "limitations": [
+     "Not deployed and in no app store. Nobody can be charged.",
+     "Not yet run on a phone, and iOS has not been compiled.",
+     "No partnership with any residence has been confirmed."
+    ],
+    "guide": "swipe-next-door",
+    "image": "assets/images/projects/swipe-next-door/cover.jpg",
+    "mark": "assets/images/brand/swipe-next-door-icon.svg",
+    "logo": "assets/images/brand/swipe-next-door-logo.svg",
+    "logoDark": "assets/images/brand/swipe-next-door-logo-dark.svg",
+    "gallery": [
+     {
+      "src": "assets/images/projects/swipe-next-door/discover-mobile.jpg",
+      "caption": "Discovery, with a test resident"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/key-card-mobile.jpg",
+      "caption": "Key card check"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/chat-mobile.jpg",
+      "caption": "Chat between test residents"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/staff-dashboard-desktop.jpg",
+      "caption": "Staff dashboard, with test records"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/safety-reports-desktop.jpg",
+      "caption": "Safety reports, with a test report"
      }
     ]
    }
   },
   {
    "slug": "marketplace",
-   "title": "Marketplace (ApseShopping)",
+   "title": "ApseShopping",
    "featured": true,
    "pinned": false,
    "data": {
-    "category": "E-commerce",
-    "filters": [
-     "web",
-     "saas"
-    ],
-    "status": "Live demo",
-    "summary": "Multi-vendor shop with retail, wholesale and services pages, cart, wishlist, protected routes and an admin panel.",
-    "technologies": [
-     "React",
-     "Vite",
-     "React Router",
-     "Context API",
-     "Web Crypto"
-    ],
-    "icon": "fa-store",
-    "gallery": [],
-    "guide": "marketplace",
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
-      "label": "Live demo",
+      "label": "Visit shop",
       "url": "https://apseshopping-react.vercel.app"
      },
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/react-webapp"
+     }
+    ],
+    "tagline": "Retail, wholesale and services in one local shop.",
+    "category": "E-commerce",
+    "filters": [
+     "ecommerce",
+     "fullstack",
+     "mobile",
+     "business"
+    ],
+    "status": "Earlier version live, new version in development",
+    "visibility": "public",
+    "summary": "A marketplace for retail, wholesale, quotations and service bookings. The public site is an earlier version with ordering switched off.",
+    "problem": "Local buyers and sellers need more than a cart: trade prices, quotations and services are arranged by phone and get lost.",
+    "solution": "One shop with separate routes for retail, wholesale, quotations and services, and an API that keeps the records.",
+    "capabilities": [
+     "Retail and wholesale catalogue",
+     "Quotation requests",
+     "Services and pre-owned goods",
+     "Import and export enquiries",
+     "Cart, wishlist and accounts"
+    ],
+    "technologies": [
+     "React 18",
+     "Node.js 22",
+     "Express 5",
+     "PostgreSQL 16",
+     "Kotlin",
+     "SwiftUI"
+    ],
+    "architecture": [
+     "React shop",
+     "Express API with PostgreSQL",
+     "Android and iOS projects on the same API"
+    ],
+    "platforms": [
+     "Web",
+     "Android",
+     "iOS project"
+    ],
+    "security": [
+     "Sign-in and permissions are checked by the API",
+     "Test accounts cannot be created on a production database"
+    ],
+    "verification": "The new version runs end to end on a local machine with browser tests. The public site was opened on 2 January 2027.",
+    "limitations": [
+     "Online ordering is switched off.",
+     "Most products on the public site are placeholders.",
+     "The iOS app has not been compiled."
+    ],
+    "guide": "marketplace",
+    "image": "assets/images/projects/marketplace/cover.jpg",
+    "mark": "assets/images/brand/apseshopping-icon.svg",
+    "logo": "",
+    "logoDark": "",
+    "gallery": [
+     {
+      "src": "assets/images/projects/marketplace/home-desktop.jpg",
+      "caption": "Home page of the public site"
+     },
+     {
+      "src": "assets/images/projects/marketplace/quotation-request-desktop.jpg",
+      "caption": "Quotation request"
+     },
+     {
+      "src": "assets/images/projects/marketplace/import-export-desktop.jpg",
+      "caption": "Import and export"
+     },
+     {
+      "src": "assets/images/projects/marketplace/home-mobile.jpg",
+      "caption": "Home page on a phone"
      }
     ]
    }
@@ -438,28 +1667,88 @@
   {
    "slug": "community-forum-platform",
    "title": "Community Forum Platform",
-   "featured": true,
+   "featured": false,
    "pinned": false,
    "data": {
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
+    "links": [],
+    "tagline": "Structured discussion with moderation built in.",
     "category": "Community",
     "filters": [
-     "web",
-     "saas",
-     "community"
+     "fullstack",
+     "saas"
     ],
-    "status": "Private walkthrough",
-    "summary": "Topic categories, threaded replies, search, member profiles, moderation queues and admin controls.",
+    "status": "Design walkthrough",
+    "visibility": "none",
+    "summary": "Design for topic categories, threaded replies, search, member profiles, moderation queues and administration.",
+    "problem": "Busy chat groups bury good answers, and moderators have no record of what they did.",
+    "solution": "Discussions stay in threads under clear topics, and moderation actions are stored apart from the posts.",
+    "capabilities": [
+     "Topics and threaded replies",
+     "Search",
+     "Member profiles",
+     "Moderation queue and administration"
+    ],
     "technologies": [
      "React",
      "REST API",
-     "Role-based access",
-     "Moderation"
+     "Role-based access"
     ],
-    "icon": "fa-comments",
-    "gallery": [],
+    "verification": "Described through a walkthrough only.",
+    "limitations": [
+     "The source is not published, and there is no demo or screenshot to show."
+    ],
     "walkthrough": "community-forum-platform",
+    "image": "assets/images/projects/community-forum-platform/cover.jpg",
+    "mark": "assets/images/brand/community-forum-icon.svg",
+    "logo": "assets/images/brand/community-forum-logo.svg",
+    "logoDark": "assets/images/brand/community-forum-logo-dark.svg",
+    "gallery": []
+   }
+  },
+  {
+   "slug": "ubbaga-foundation",
+   "title": "Ubbaga Foundation",
+   "featured": false,
+   "pinned": false,
+   "data": {
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
     "links": [],
-    "privacy": "Shown as a private walkthrough."
+    "tagline": "A website for education, youth empowerment and ethical leadership.",
+    "category": "Non-profit",
+    "filters": [
+     "business",
+     "fullstack"
+    ],
+    "status": "Completed",
+    "visibility": "private",
+    "summary": "Website for a foundation working in community education, youth empowerment and ethical leadership, with M-Pesa donations and an admin portal.",
+    "problem": "A foundation needs to explain its work and accept support without depending on a third-party page.",
+    "solution": "A website that presents the programmes, accepts donations and lets the team manage the content.",
+    "capabilities": [
+     "Programme and information pages",
+     "Donations through M-Pesa",
+     "Admin portal"
+    ],
+    "technologies": [
+     "PHP 8",
+     "MySQL",
+     "M-Pesa API",
+     "JavaScript"
+    ],
+    "platforms": [
+     "Web"
+    ],
+    "limitations": [
+     "No approved screenshots are published."
+    ],
+    "image": "assets/images/projects/ubbaga-foundation/cover.jpg",
+    "mark": "assets/images/brand/ubbaga-foundation-icon.svg",
+    "logo": "assets/images/brand/ubbaga-foundation-logo.svg",
+    "logoDark": "assets/images/brand/ubbaga-foundation-logo-dark.svg",
+    "gallery": []
    }
   },
   {
@@ -468,103 +1757,56 @@
    "featured": false,
    "pinned": false,
    "data": {
-    "category": "Education",
-    "filters": [
-     "web"
-    ],
-    "status": "Completed",
-    "summary": "Connects students with internships, workshops and masterclasses, with registration, employer partnerships, educator tools and pathway tracking.",
-    "technologies": [
-     "HTML5",
-     "JavaScript",
-     "Tailwind CSS",
-     "Firebase"
-    ],
-    "image": "assets/images/opt/global-education-1.webp",
-    "icon": "fa-graduation-cap",
-    "gallery": [
-     {
-      "src": "assets/images/opt/global-education-1.webp",
-      "caption": "Global Education Platform home page"
-     },
-     {
-      "src": "assets/images/opt/global-education-2.webp",
-      "caption": "About the platform"
-     }
-    ],
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/global-education-platform"
      }
-    ]
-   }
-  },
-  {
-   "slug": "growai",
-   "title": "GrowAI",
-   "featured": false,
-   "pinned": false,
-   "data": {
-    "category": "AI & growth",
+    ],
+    "tagline": "Internships, workshops and masterclasses for students.",
+    "category": "Education",
     "filters": [
-     "aiml",
-     "saas",
-     "web",
-     "mobile"
+     "education",
+     "fullstack"
     ],
-    "status": "Active",
-    "summary": "Tools for content creators: captions, ideas, growth plans, scheduling, reply templates, link-in-bio pages and analytics, on web and Flutter mobile.",
+    "status": "Completed prototype",
+    "visibility": "public",
+    "summary": "A website that introduces students, employers and educators to internships, workshops and masterclasses, made for an Excelerate project.",
+    "problem": "Students finish courses without work experience, and do not know where to find a first opportunity.",
+    "solution": "One page with separate routes for students, employers and educators.",
+    "capabilities": [
+     "Routes for students, employers and educators",
+     "Responsive single-page design"
+    ],
     "technologies": [
-     "Next.js 14",
-     "TypeScript",
-     "Flutter",
-     "Prisma",
-     "GPT-4o",
-     "Stripe"
+     "HTML5",
+     "CSS3",
+     "JavaScript"
     ],
-    "icon": "fa-seedling",
-    "gallery": [],
-    "guide": "growai",
-    "links": [
+    "architecture": [
+     "One static page without a server"
+    ],
+    "platforms": [
+     "Web"
+    ],
+    "limitations": [
+     "A prototype: numbers shown on the page are sample text, not results.",
+     "There is no hosted version."
+    ],
+    "image": "assets/images/projects/global-education-platform/cover.jpg",
+    "mark": "assets/images/brand/global-education-platform-icon.svg",
+    "logo": "assets/images/brand/global-education-platform-logo.svg",
+    "logoDark": "assets/images/brand/global-education-platform-logo-dark.svg",
+    "gallery": [
      {
-      "label": "View code",
-      "url": "https://github.com/antonyarunga8-hub/growai-saas"
-     }
-    ]
-   }
-  },
-  {
-   "slug": "securepay-fintech",
-   "title": "SecurePay Fintech",
-   "featured": false,
-   "pinned": false,
-   "data": {
-    "category": "Fintech",
-    "filters": [
-     "web",
-     "mobile",
-     "saas"
-    ],
-    "status": "Completed",
-    "summary": "Money management for individuals and small businesses: multi-currency wallet, bill payments, invoicing, payroll and a developer API portal.",
-    "technologies": [
-     "Flutter",
-     "Node.js functions",
-     "Firebase",
-     "M-Pesa Daraja"
-    ],
-    "icon": "fa-shield-alt",
-    "gallery": [],
-    "guide": "securepay-fintech",
-    "links": [
-     {
-      "label": "Live demo",
-      "url": "https://secure-pay-woad.vercel.app"
+      "src": "assets/images/projects/global-education-platform/home-desktop.jpg",
+      "caption": "Home page"
      },
      {
-      "label": "View code",
-      "url": "https://github.com/antonyarunga8-hub/securepay-fintech"
+      "src": "assets/images/projects/global-education-platform/about-desktop.jpg",
+      "caption": "About section"
      }
     ]
    }
@@ -575,83 +1817,107 @@
    "featured": false,
    "pinned": false,
    "data": {
-    "category": "Education",
-    "filters": [
-     "mobile"
-    ],
-    "status": "Completed",
-    "summary": "Course discovery, enrolment, progress tracking and achievements in Flutter. Built with Excelerate Team 4; Antony built the badges, certificates and edit-profile screens.",
-    "technologies": [
-     "Flutter",
-     "Dart",
-     "Provider"
-    ],
-    "icon": "fa-mobile-alt",
-    "gallery": [],
-    "guide": "mobile-learning-app",
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/mobile-learning-app"
      }
-    ]
+    ],
+    "tagline": "Courses, progress and certificates in Flutter.",
+    "category": "Education",
+    "filters": [
+     "education",
+     "mobile"
+    ],
+    "status": "Completed prototype",
+    "visibility": "public",
+    "summary": "Course discovery, progress and achievements. Built with Excelerate Team 4; Antony built the badges, certificates and edit-profile screens.",
+    "problem": "Learners lose their place between programmes and have nothing to show for small steps.",
+    "solution": "An app that keeps courses, progress and achievements together and lets a learner continue where they stopped.",
+    "capabilities": [
+     "Course lists by progress",
+     "Profile and settings",
+     "Badges and certificates",
+     "Onboarding and sign-in flow"
+    ],
+    "technologies": [
+     "Flutter",
+     "Dart",
+     "Provider"
+    ],
+    "architecture": [
+     "Flutter app with sample data and no server"
+    ],
+    "platforms": [
+     "Android",
+     "iOS project"
+    ],
+    "limitations": [
+     "Sign-in and course data are samples.",
+     "No screenshots are published in the repository."
+    ],
+    "guide": "mobile-learning-app",
+    "image": "assets/images/projects/mobile-learning-app/cover.jpg",
+    "mark": "assets/images/brand/mobile-learning-app-icon.png",
+    "logo": "",
+    "logoDark": "",
+    "gallery": []
    }
   },
   {
    "slug": "studocorp-transit",
-   "title": "StudoCorp Transit",
+   "title": "StudoCorp",
    "featured": false,
    "pinned": false,
    "data": {
-    "category": "Transport",
-    "filters": [
-     "web",
-     "saas"
-    ],
-    "status": "Active",
-    "summary": "School travel tracking for Kenyan high schools, keeping students, parents and administrators informed during term breaks.",
-    "technologies": [
-     "HTML5",
-     "CSS3",
-     "JavaScript",
-     "Netlify"
-    ],
-    "icon": "fa-bus",
-    "gallery": [],
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/studocorp"
      }
-    ]
-   }
-  },
-  {
-   "slug": "kolman-grains",
-   "title": "Kolman Grains",
-   "featured": false,
-   "pinned": false,
-   "data": {
-    "category": "Corporate website",
-    "filters": [
-     "web"
     ],
-    "status": "Client website",
-    "summary": "Corporate website for a grain storage, monitoring and drying company, with a working enquiry form and automated browser tests.",
+    "tagline": "School travel, followed from the bus to the gate.",
+    "category": "Transport",
+    "filters": [
+     "education",
+     "business"
+    ],
+    "status": "Website prototype",
+    "visibility": "public",
+    "summary": "A concept website for following students on school buses during term breaks, with views for students, schools and parents.",
+    "problem": "When schools close for a break, parents often do not know which bus their child is on or when it will arrive.",
+    "solution": "A shared view of each journey: who boarded, when, and when they arrived.",
+    "capabilities": [
+     "Student tracker page",
+     "Separate explanations for students, schools and parents",
+     "Plans and contact routes",
+     "Responsive single-page design"
+    ],
     "technologies": [
      "HTML5",
      "CSS3",
      "JavaScript",
-     "Netlify"
+     "Netlify configuration"
     ],
-    "icon": "fa-seedling",
-    "gallery": [],
-    "links": [
-     {
-      "label": "View code",
-      "url": "https://github.com/antonyarunga8-hub/kolman-grains"
-     }
-    ]
+    "architecture": [
+     "One static page without a server"
+    ],
+    "platforms": [
+     "Web"
+    ],
+    "limitations": [
+     "The tracker shows example journeys, not live buses.",
+     "Figures and names on the page are sample text, so no screenshot is shown here."
+    ],
+    "image": "assets/images/projects/studocorp-transit/cover.jpg",
+    "mark": "assets/images/brand/studocorp-icon.svg",
+    "logo": "assets/images/brand/studocorp-logo.svg",
+    "logoDark": "assets/images/brand/studocorp-logo-dark.svg",
+    "gallery": []
    }
   },
   {
@@ -660,24 +1926,40 @@
    "featured": false,
    "pinned": false,
    "data": {
-    "category": "Brand tooling",
-    "filters": [
-     "web"
-    ],
-    "status": "Completed",
-    "summary": "HTML email signature system with brand colours and image assets for The Wealth Concierge.",
-    "technologies": [
-     "HTML email",
-     "CSS"
-    ],
-    "icon": "fa-signature",
-    "gallery": [],
+    "logoSource": "official",
+    "checked": "2 January 2027",
     "links": [
      {
       "label": "View code",
       "url": "https://github.com/antonyarunga8-hub/twc-signatures"
      }
-    ]
+    ],
+    "tagline": "One consistent email signature for a whole team.",
+    "category": "Brand tooling",
+    "filters": [
+     "business"
+    ],
+    "status": "Completed",
+    "visibility": "public",
+    "summary": "Brand colours, icons and instructions for the HTML email signatures of The Wealth Concierge.",
+    "problem": "Email signatures drift apart when every person builds their own.",
+    "solution": "One set of hosted images and exact brand colours that every signature uses.",
+    "capabilities": [
+     "Logo and contact icons sized for email",
+     "Documented brand colours"
+    ],
+    "technologies": [
+     "HTML email",
+     "CSS"
+    ],
+    "limitations": [
+     "The repository holds the image set and colours, not the finished signatures."
+    ],
+    "image": "assets/images/projects/twc-signatures/cover.jpg",
+    "mark": "assets/images/brand/the-wealth-concierge-icon.png",
+    "logo": "",
+    "logoDark": "",
+    "gallery": []
    }
   },
   {
@@ -686,45 +1968,82 @@
    "featured": false,
    "pinned": false,
    "data": {
+    "logoSource": "portfolio",
+    "checked": "2 January 2027",
+    "links": [
+     {
+      "label": "View code",
+      "url": "https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-"
+     }
+    ],
+    "tagline": "This website, and the system that runs it.",
     "category": "Full-stack web",
     "filters": [
-     "web",
-     "aiml"
+     "fullstack",
+     "security",
+     "cloud"
     ],
     "status": "Live",
-    "summary": "This site: a Flask API with content management, lead tracking and security monitoring behind a fast static frontend and the Ynot assistant.",
+    "visibility": "public",
+    "summary": "A fast static website with a Flask API for content, enquiries, visit statistics and security monitoring, and the Ynot assistant.",
+    "problem": "A portfolio goes out of date when every change needs a developer, and it says little if nothing behind it works.",
+    "solution": "Pages are plain HTML that load quickly. An API adds editing, enquiries and monitoring, and the site keeps working if the API is asleep.",
+    "capabilities": [
+     "Project registry with galleries and project pages",
+     "Content editor with drafts and history",
+     "Enquiry tracking with follow-up dates",
+     "Security event log and visit statistics",
+     "Ynot, a search assistant in four languages"
+    ],
     "technologies": [
      "Python",
      "Flask",
      "PostgreSQL",
      "JavaScript",
-     "Tailwind CSS"
+     "Tailwind CSS",
+     "Netlify",
+     "Render"
     ],
-    "image": "assets/images/opt/portfolio-1.webp",
-    "icon": "fa-user-tie",
-    "gallery": [
-     {
-      "src": "assets/images/opt/portfolio-1.webp",
-      "caption": "Earlier version: home"
-     },
-     {
-      "src": "assets/images/opt/portfolio-2.webp",
-      "caption": "Earlier version: about"
-     },
-     {
-      "src": "assets/images/opt/portfolio-3.webp",
-      "caption": "Earlier version: projects"
-     },
-     {
-      "src": "assets/images/opt/portfolio-4.webp",
-      "caption": "Earlier version: contact"
-     }
+    "architecture": [
+     "Static pages on Netlify",
+     "Flask API and PostgreSQL on Render"
+    ],
+    "platforms": [
+     "Web, desktop and mobile"
+    ],
+    "security": [
+     "Administrator sign-in is checked on the server",
+     "A content policy allows only this site’s own scripts"
+    ],
+    "verification": "Checked with Python tests, a link and content checker, and browser and accessibility tests.",
+    "limitations": [
+     "Ynot searches published content. It is not a language model."
     ],
     "guide": "portfolio-platform",
-    "links": [
+    "image": "assets/images/projects/portfolio-platform/cover.jpg",
+    "mark": "assets/images/brand/antony-arunga-icon.svg",
+    "logo": "assets/images/brand/antony-arunga-logo.svg",
+    "logoDark": "assets/images/brand/antony-arunga-logo-dark.svg",
+    "gallery": [
      {
-      "label": "View code",
-      "url": "https://github.com/antonyarunga8-hub/Antony-Arunga-Portfolio-"
+      "src": "assets/images/projects/portfolio-platform/home-desktop.jpg",
+      "caption": "Home page"
+     },
+     {
+      "src": "assets/images/projects/portfolio-platform/projects-desktop.jpg",
+      "caption": "Project collection"
+     },
+     {
+      "src": "assets/images/projects/portfolio-platform/project-page-desktop.jpg",
+      "caption": "Project page"
+     },
+     {
+      "src": "assets/images/projects/portfolio-platform/light-theme-desktop.jpg",
+      "caption": "Light theme"
+     },
+     {
+      "src": "assets/images/projects/portfolio-platform/home-mobile.jpg",
+      "caption": "Home page on a phone"
      }
     ]
    }
@@ -1402,24 +2721,24 @@
     ],
     "screenshots": [
      {
-      "src": "assets/images/cheers-pos-login.webp",
-      "caption": "Sign-in with shift PIN"
+      "src": "assets/images/projects/cheers-hotel-pos/dashboard.jpg",
+      "caption": "Dashboard and live orders, with details blurred"
      },
      {
-      "src": "assets/images/cheers-pos-dashboard.webp",
-      "caption": "Dashboard and live orders"
-     },
-     {
-      "src": "assets/images/cheers-pos-new-order.webp",
+      "src": "assets/images/projects/cheers-hotel-pos/new-order.jpg",
       "caption": "New order"
      },
      {
-      "src": "assets/images/cheers-pos-menu-management.webp",
+      "src": "assets/images/projects/cheers-hotel-pos/menu-management.jpg",
       "caption": "Menu management"
      },
      {
-      "src": "assets/images/cheers-pos-analytics.webp",
-      "caption": "Sales analytics"
+      "src": "assets/images/projects/cheers-hotel-pos/analytics.jpg",
+      "caption": "Sales analytics, with figures blurred"
+     },
+     {
+      "src": "assets/images/projects/cheers-hotel-pos/sign-in.jpg",
+      "caption": "Sign-in with a shift PIN"
      }
     ]
    }
@@ -1494,88 +2813,108 @@
     ],
     "screenshots": [
      {
-      "src": "assets/images/arunga-bar-pos-terminal-lock.webp",
+      "src": "assets/images/projects/arunga-bar-pos/register.jpg",
+      "caption": "Register with low-stock flags, with details blurred"
+     },
+     {
+      "src": "assets/images/projects/arunga-bar-pos/analytics.jpg",
+      "caption": "Monthly analytics and sealed ledger, with figures blurred"
+     },
+     {
+      "src": "assets/images/projects/arunga-bar-pos/terminal-lock.jpg",
       "caption": "PIN-locked terminal"
-     },
-     {
-      "src": "assets/images/arunga-bar-pos-register.webp",
-      "caption": "Register with low-stock flags"
-     },
-     {
-      "src": "assets/images/arunga-bar-pos-analytics.webp",
-      "caption": "Monthly analytics and sealed ledger"
      }
     ]
    }
   },
   {
    "slug": "ai4smes-africa",
-   "title": "AI4SMEs Africa",
+   "title": "AI4SMEs",
    "featured": false,
    "pinned": false,
    "data": {
     "project": "ai4smes-africa",
-    "summary": "Run the demo and try each business tool with your own sample data.",
+    "summary": "Try the public demo, or run the full app on your own computer.",
     "gettingStarted": [
-     "Clone the repository and run npm install.",
-     "Run npm run dev and open the address it prints.",
-     "Use sample data only: records are stored unencrypted in the browser."
+     "Open the demo from the project page. It needs no account.",
+     "Use sample data only: the demo stores records unencrypted in your browser.",
+     "To run the full app, clone the repository and follow its README."
     ],
     "features": [
      {
-      "title": "Bookkeeping",
-      "text": "Create, print and track invoices, and export CSV. M-Pesa payment is simulated."
+      "title": "Customers",
+      "text": "Contacts, companies and a deal pipeline."
      },
      {
-      "title": "Sales",
-      "text": "Move leads through four stages and export CSV."
+      "title": "Finance",
+      "text": "Quotations, invoices and recorded payments."
      },
      {
-      "title": "Marketing",
-      "text": "Draft from templates and keep a campaign list."
+      "title": "Purchasing",
+      "text": "Suppliers, comparing quotations, approval and orders."
      },
      {
-      "title": "Jambo AI",
-      "text": "Answers a few set questions from saved records, in English. No AI model is connected yet."
+      "title": "Marketing and website",
+      "text": "Campaigns, a calendar and a page editor."
      },
      {
-      "title": "WhatsApp simulator",
-      "text": "Shows example replies. It sends nothing."
+      "title": "Members",
+      "text": "Eight roles, invitations and an activity log."
      }
     ],
     "navigation": [
-     "Each tool has its own page",
-     "Business Advisor summarises invoices and leads",
-     "Settings downloads all data as one file"
+     "The demo is smaller than the full app",
+     "The full app opens on Home, with areas for customers, sales, finance and marketing",
+     "Settings downloads your data"
     ],
     "examples": [
-     "Create an invoice, mark it paid with the simulation, then read the Business Advisor summary.",
+     "In the demo, create an invoice and mark it paid. The payment is simulated.",
      "Add a lead and move it through the stages."
     ],
     "troubleshooting": [
      {
       "title": "The app will not start",
-      "text": "Check your Node.js version. The project’s automated checks use Node.js 26."
+      "text": "Check your Node.js version against the README."
      },
      {
-      "title": "My records are gone",
-      "text": "They live in one browser. Clearing site data removes them, so download a copy from Settings."
+      "title": "My demo records are gone",
+      "text": "They live in one browser. Clearing site data removes them."
      }
     ],
     "faq": [
      {
       "title": "Is it a finished product?",
-      "text": "No. It is an early demo of what the team is building."
+      "text": "No. The demo is public and the full app is in development."
      },
      {
-      "title": "Does it contact my customers?",
-      "text": "No. The demo has no server and sends no messages."
+      "title": "Is there AI in it?",
+      "text": "Not yet. No AI model is connected."
      }
     ],
     "screenshots": [
      {
-      "src": "assets/images/ai4smes-africa-logo.webp",
-      "caption": "AI4SMEs Africa"
+      "src": "assets/images/projects/ai4smes-africa/app-home-desktop.jpg",
+      "caption": "Home of the full app, on a test business"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/new-invoice-desktop.jpg",
+      "caption": "Creating an invoice"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/marketing-calendar-desktop.jpg",
+      "caption": "Marketing calendar"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/members-and-roles-desktop.jpg",
+      "caption": "Members and roles"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/demo-website-desktop.jpg",
+      "caption": "The public demo"
+     },
+     {
+      "src": "assets/images/projects/ai4smes-africa/app-home-mobile.jpg",
+      "caption": "Home on a phone"
      }
     ]
    }
@@ -1587,34 +2926,37 @@
    "pinned": false,
    "data": {
     "project": "wild-safari-tours",
-    "summary": "Run the tour website and staff portal on your own computer.",
+    "summary": "Run the new version of the tour website and staff portal on your own computer.",
     "gettingStarted": [
-     "Install Node.js 22 or newer and Java 17 or newer.",
-     "Run npm install, then npm install --prefix functions and npm install --prefix admin.",
-     "Run npm run dev, then npm run seed in a second terminal.",
-     "Open http://127.0.0.1:5200."
+     "Install Node.js 22 or newer, Java 17 or newer, and Google Chrome.",
+     "Clone the repository and install the packages listed in its README.",
+     "Run npm run dev, then load the demo records from a second terminal."
     ],
     "features": [
      {
       "title": "Tour website",
-      "text": "Browse safari packages and send a booking."
+      "text": "Browse safari packages and send a booking request."
+     },
+     {
+      "title": "Quotations",
+      "text": "Staff prepare a quotation and the customer accepts it."
      },
      {
       "title": "Staff portal",
-      "text": "Manage the platform at /admin/ with a demo account."
+      "text": "Bookings, suppliers, pages and marketing, by role."
      },
      {
       "title": "Safe local data",
-      "text": "Emulators and a demo project keep live data untouched."
+      "text": "Emulators and demo records keep live data untouched."
      }
     ],
     "navigation": [
-     "Website: http://127.0.0.1:5200",
-     "Staff portal: http://127.0.0.1:5200/admin/",
-     "Emulator console: http://127.0.0.1:4200"
+     "Public website: packages, destinations and booking",
+     "Customer account: trips and quotations",
+     "Staff portal: daily work, suppliers and content"
     ],
     "examples": [
-     "Send a booking on the website, then sign in to the staff portal to see it."
+     "Send a booking request on the website, then sign in to the staff portal to prepare its quotation."
     ],
     "troubleshooting": [
      {
@@ -1623,7 +2965,7 @@
      },
      {
       "title": "There are no tours",
-      "text": "Run npm run seed while npm run dev is still running."
+      "text": "Load the demo records while the development server is running."
      },
      {
       "title": "Tests cannot start the emulators",
@@ -1632,155 +2974,227 @@
     ],
     "faq": [
      {
-      "title": "Where are the demo accounts?",
-      "text": "In scripts/seed-data.js in the repository."
+      "title": "Is the public site the same version?",
+      "text": "No. The public address still shows an earlier version."
      },
      {
-      "title": "Does merging deploy the site?",
-      "text": "No. Deployment is a separate, documented step."
+      "title": "Can I pay online?",
+      "text": "No. Online payment is not available."
      }
     ],
     "screenshots": [
      {
-      "src": "assets/images/opt/safari-platform.webp",
-      "caption": "Safari tour company platform home page"
+      "src": "assets/images/projects/wild-safari-tours/home-desktop.jpg",
+      "caption": "Home page of the new version"
      },
      {
-      "src": "assets/images/wild-safari-tours-logo.webp",
-      "caption": "Wild Safari Tours logo"
+      "src": "assets/images/projects/wild-safari-tours/safari-page-desktop.jpg",
+      "caption": "Safari package"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/booking-request-desktop.jpg",
+      "caption": "Booking request"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/customer-quote-desktop.jpg",
+      "caption": "Quotation, with a demo customer"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/staff-dashboard-desktop.jpg",
+      "caption": "Staff dashboard, with demo records"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/page-editor-desktop.jpg",
+      "caption": "Page editor"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/supplier-onboarding-desktop.jpg",
+      "caption": "Supplier onboarding"
+     },
+     {
+      "src": "assets/images/projects/wild-safari-tours/booking-summary-mobile.jpg",
+      "caption": "Booking summary on a phone"
      }
     ]
    }
   },
   {
    "slug": "lmonde-cafe",
-   "title": "Lmonde Cafe",
+   "title": "Lemonde Cafe",
    "featured": false,
    "pinned": false,
    "data": {
     "project": "lmonde-cafe",
-    "summary": "Order as a customer and run the kitchen as staff.",
+    "summary": "Order as a customer, then follow the order through the till and the kitchen.",
     "gettingStarted": [
-     "Install Node.js 18 or newer.",
-     "Run npm install, then npm run dev.",
-     "Open http://localhost:3000."
+     "Clone the repository and follow its README. The newest work is on the branch feat/lemonde-hospitality-platform.",
+     "Development uses an embedded database, so PostgreSQL is not needed to try it.",
+     "Open the address the development server prints."
     ],
     "features": [
      {
       "title": "Menu",
-      "text": "Browse by category, search, and filter by dietary tag."
+      "text": "Browse by category and choose options and extras."
      },
      {
-      "title": "Customise",
-      "text": "Choose options and extras; the price updates in KSh."
+      "title": "Ordering",
+      "text": "Place an order for collection or delivery. Cash orders work from start to finish."
      },
      {
-      "title": "Checkout",
-      "text": "Choose delivery or pickup, a time and a payment method."
-     },
-     {
-      "title": "Reservations",
-      "text": "Request a table for a date, time and party size."
+      "title": "Till",
+      "text": "Staff take orders at the counter."
      },
      {
       "title": "Kitchen display",
-      "text": "Staff move orders from New to Delivered."
+      "text": "The kitchen moves each order forward."
+     },
+     {
+      "title": "Stock",
+      "text": "Ingredients, suppliers and counts."
      }
     ],
     "navigation": [
-     "Customer app: http://localhost:3000",
-     "Staff portal: http://localhost:3000/admin"
+     "Customer website: menu, offers and reservations",
+     "Staff area: till, kitchen, stock, marketing and team"
     ],
     "examples": [
-     "Add a customised dish, enter the promo code LEMON10 and check out for pickup.",
-     "In the staff portal, accept an order, start cooking and mark it ready."
+     "Order a dish with an extra, open the kitchen display and mark it ready."
     ],
     "troubleshooting": [
      {
-      "title": "The app will not start",
-      "text": "Check that Node.js is version 18 or newer and run npm install again."
+      "title": "A dish cannot be ordered",
+      "text": "It may be marked as sold out in the staff area."
      },
      {
-      "title": "A dish cannot be ordered",
-      "text": "Its availability may be switched off in Menu Management."
+      "title": "A payment method is missing",
+      "text": "M-Pesa and cards need provider accounts before they can be switched on."
      }
     ],
     "faq": [
      {
-      "title": "Are the dashboard figures real?",
-      "text": "No. The figures in the repository are sample data."
+      "title": "Is there a hosted version?",
+      "text": "No. It is not deployed yet."
      },
      {
-      "title": "Is there a hosted version?",
-      "text": "Not linked here. The repository includes everything needed to run it."
+      "title": "Are the orders in the pictures real?",
+      "text": "No. They are test orders."
      }
     ],
     "screenshots": [
      {
-      "src": "assets/images/opt/lmonde-cafe-1.webp",
-      "caption": "Lmonde Cafe home page"
+      "src": "assets/images/projects/lmonde-cafe/menu-desktop.jpg",
+      "caption": "Menu"
      },
      {
-      "src": "assets/images/opt/lmonde-cafe-2.webp",
-      "caption": "About Lmonde Cafe"
+      "src": "assets/images/projects/lmonde-cafe/home-desktop.jpg",
+      "caption": "Home page"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/dish-options-desktop.jpg",
+      "caption": "Dish with options"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/till-desktop.jpg",
+      "caption": "Till"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/kitchen-desktop.jpg",
+      "caption": "Kitchen display, with one test order"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/inventory-desktop.jpg",
+      "caption": "Inventory"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/marketing-calendar-desktop.jpg",
+      "caption": "Marketing calendar, with test entries"
+     },
+     {
+      "src": "assets/images/projects/lmonde-cafe/home-mobile.jpg",
+      "caption": "Home page on a phone"
      }
     ]
    }
   },
   {
    "slug": "marketplace",
-   "title": "Marketplace (ApseShopping)",
+   "title": "ApseShopping",
    "featured": false,
    "pinned": false,
    "data": {
     "project": "marketplace",
-    "summary": "Shop, save items and explore vendor listings in the live demo.",
+    "summary": "Browse the public shop and see what the new version adds.",
     "gettingStarted": [
-     "Open the live demo.",
-     "Browse the retail, wholesale or services pages.",
-     "Create a demo account to reach the protected pages. Do not reuse a real password."
+     "Open the shop from the project page.",
+     "Browse retail, wholesale, services, or import and export.",
+     "To buy something, use the phone or WhatsApp link on the shop. Online ordering is switched off."
     ],
     "features": [
      {
-      "title": "Listings",
-      "text": "Products from several vendors."
+      "title": "Retail and wholesale",
+      "text": "Separate routes for single items and trade prices."
      },
      {
-      "title": "Cart and wishlist",
-      "text": "Keep items for now or for later."
+      "title": "Quotation requests",
+      "text": "Describe what you need and let sellers respond."
      },
      {
-      "title": "Protected routes",
-      "text": "Some pages, including the admin panel, need sign-in."
+      "title": "Services and pre-owned",
+      "text": "Service bookings and used goods."
+     },
+     {
+      "title": "Import and export",
+      "text": "Enquiries for goods from and to other countries."
      }
     ],
     "navigation": [
      "Retail",
      "Wholesale",
-     "Services",
-     "Cart",
-     "Wishlist"
+     "Request a quote",
+     "Services and pre-owned",
+     "Import and export"
     ],
     "examples": [
-     "Add one retail item to the cart and one wholesale item to the wishlist."
+     "Open Request a quote to see the five steps from request to delivery."
     ],
     "troubleshooting": [
      {
-      "title": "A page returns me to sign-in",
-      "text": "That route is protected. Sign in first."
+      "title": "A section says it is not open yet",
+      "text": "The public site is an earlier version without its server. Call or message the shop instead."
      },
      {
-      "title": "Run it locally",
-      "text": "Use npm install, then npm run dev."
+      "title": "Run the new version locally",
+      "text": "Follow the README in the repository."
      }
     ],
     "faq": [
      {
       "title": "Will I be charged?",
-      "text": "It is a demonstration shop. Do not enter real payment details."
+      "text": "No. Online ordering is off."
+     },
+     {
+      "title": "Are the products real?",
+      "text": "Most products on the public site are placeholders."
      }
     ],
-    "screenshots": []
+    "screenshots": [
+     {
+      "src": "assets/images/projects/marketplace/home-desktop.jpg",
+      "caption": "Home page of the public site"
+     },
+     {
+      "src": "assets/images/projects/marketplace/quotation-request-desktop.jpg",
+      "caption": "Quotation request"
+     },
+     {
+      "src": "assets/images/projects/marketplace/import-export-desktop.jpg",
+      "caption": "Import and export"
+     },
+     {
+      "src": "assets/images/projects/marketplace/home-mobile.jpg",
+      "caption": "Home page on a phone"
+     }
+    ]
    }
   },
   {
@@ -1790,127 +3204,144 @@
    "pinned": false,
    "data": {
     "project": "growai",
-    "summary": "Set up the creator tools and generate your first caption.",
+    "summary": "Set up a workspace and plan the first 90 days.",
     "gettingStarted": [
-     "Run npm install and copy .env.example to .env.",
-     "Add your own database, Google sign-in, OpenAI and Stripe test keys.",
-     "Run npx prisma db push, then npm run dev.",
-     "Open http://localhost:3000 and sign in with Google."
+     "Clone the repository and follow its README. The newest work is on the branch feat/growai-platform.",
+     "Add your own database address. AI and social accounts are optional.",
+     "Create an account, then a workspace."
     ],
     "features": [
      {
-      "title": "Captions",
-      "text": "A hook, caption and hashtags for a niche, tone and platform."
+      "title": "90-day plan",
+      "text": "A plan with themes, posts and dates."
      },
      {
-      "title": "Ideas",
-      "text": "Ten content ideas at a time."
+      "title": "Calendar and approval",
+      "text": "Nothing goes out without a person’s approval."
      },
      {
-      "title": "Growth plan",
-      "text": "Milestones, content mix and weekly actions."
+      "title": "AI roles",
+      "text": "Eleven roles that propose work."
      },
      {
-      "title": "Scheduler",
-      "text": "Plan posts for six social platforms."
+      "title": "Customers and campaigns",
+      "text": "Contacts and campaigns in one place."
      },
      {
-      "title": "Bio page",
-      "text": "A public page at /u/username."
+      "title": "Analytics",
+      "text": "Figures you type in or import."
      }
     ],
     "navigation": [
-     "Dashboard: all seven tools",
-     "Pricing: plans and checkout",
-     "/u/username: public bio page"
+     "Home: what to do next",
+     "Plan and calendar",
+     "AI team and approvals",
+     "Customers, campaigns and content",
+     "Analytics and reports"
     ],
     "examples": [
-     "Generate ideas, turn one into a caption, then place it in the scheduler."
+     "Create a plan, open one post in the calendar and approve it."
     ],
     "troubleshooting": [
      {
-      "title": "Sign-in fails",
-      "text": "Check the Google client values and NEXTAUTH_URL."
+      "title": "AI answers do not appear",
+      "text": "No AI provider is connected until you add a key."
      },
      {
-      "title": "Generation fails",
-      "text": "Check that OPENAI_API_KEY is set and has credit."
-     },
-     {
-      "title": "A daily limit appears",
-      "text": "The free plan limits generations each day."
+      "title": "A post was not published",
+      "text": "Automatic posting to some networks is not built. Publish by hand."
      }
     ],
     "faq": [
      {
       "title": "Is there a mobile app?",
-      "text": "Yes, a Flutter app in the growai_app folder."
+      "text": "Yes, for Android and iOS, in the growai_app folder. It is in no store yet."
      },
      {
       "title": "Are keys included?",
       "text": "No. Use your own, and never commit them."
      }
     ],
-    "screenshots": []
+    "screenshots": [
+     {
+      "src": "assets/images/projects/growai/landing-desktop.jpg",
+      "caption": "Public landing page"
+     },
+     {
+      "src": "assets/images/projects/growai/ninety-day-plan-desktop.jpg",
+      "caption": "90-day plan, with example records"
+     },
+     {
+      "src": "assets/images/projects/growai/proposal-approval-desktop.jpg",
+      "caption": "Approving a proposal, with example records"
+     },
+     {
+      "src": "assets/images/projects/growai/crm-desktop.jpg",
+      "caption": "Customer records, with example records"
+     },
+     {
+      "src": "assets/images/projects/growai/analytics-desktop.jpg",
+      "caption": "Analytics, with example figures"
+     },
+     {
+      "src": "assets/images/projects/growai/android-home.jpg",
+      "caption": "Android app"
+     },
+     {
+      "src": "assets/images/projects/growai/ios-home.jpg",
+      "caption": "iOS app"
+     }
+    ]
    }
   },
   {
    "slug": "securepay-fintech",
-   "title": "SecurePay Fintech",
+   "title": "SecurePay",
    "featured": false,
    "pinned": false,
    "data": {
     "project": "securepay-fintech",
-    "summary": "Explore the wallet, bills and business tools safely.",
+    "summary": "What the wallet does, and why there is no public demo.",
     "gettingStarted": [
-     "Open the live demo and use demonstration details only.",
-     "For mobile, open the mobile_app folder, then run flutter pub get and flutter run."
+     "SecurePay is private and not deployed, so there is nothing to install or open.",
+     "Read the project page for what is built and what is not.",
+     "For a guided look, ask through the contact page."
     ],
     "features": [
      {
       "title": "Wallet",
-      "text": "Balances in KES, USD, EUR and GBP."
+      "text": "Balances and movements in Kenyan shillings."
      },
      {
-      "title": "Bills",
-      "text": "Electricity tokens, home fibre, paybill and airtime."
+      "title": "Ledger",
+      "text": "Every movement is recorded with double-entry bookkeeping."
      },
      {
-      "title": "Business suite",
-      "text": "Invoices, payroll and accounting export."
-     },
-     {
-      "title": "Developer portal",
-      "text": "API keys and a request sandbox."
+      "title": "Two apps",
+      "text": "A web app and a mobile app on the same service."
      }
     ],
     "navigation": [
-     "Dashboard",
-     "Send Money",
-     "Bills",
-     "Cards",
-     "AI Advisor",
-     "Business",
-     "Security",
-     "Developer API"
+     "Project page: capabilities, evidence and limits",
+     "Contact page: ask for a walkthrough"
     ],
     "examples": [
-     "Create an invoice in Business, then export it for accounting."
+     "Evaluating fintech work? Ask how the ledger keeps both sides of a payment in balance."
     ],
     "troubleshooting": [
      {
-      "title": "A payment stays pending",
-      "text": "An M-Pesa request counts as paid only after Safaricom’s callback confirms it."
-     },
-     {
-      "title": "The mobile app does not build",
-      "text": "Run flutter doctor and fix anything it reports."
+      "title": "I found a SecurePay sign-in page online",
+      "text": "It is an old, unavailable page. Do not enter any details there."
      }
     ],
     "faq": [
      {
       "title": "Can I use it for real money?",
-      "text": "No. Treat it as a demonstration and do not enter real financial details."
+      "text": "No. Payments are switched off and no payment licence has been granted."
+     },
+     {
+      "title": "Why is the code private?",
+      "text": "To protect its security design."
      }
     ],
     "screenshots": []
@@ -1983,53 +3414,79 @@
    "pinned": false,
    "data": {
     "project": "swipe-next-door",
-    "summary": "Set up the app, backend and ranking service for development.",
+    "summary": "Run the resident app and the staff console on local emulators.",
     "gettingStarted": [
-     "Install Flutter 3.22, Node.js 20, Python 3.11, Docker, Firebase CLI and Melos.",
-     "Run melos bootstrap, then install the functions and ml-service packages.",
-     "Create your own Firebase project and run flutterfire configure.",
-     "Start firebase emulators:start, docker-compose up, then flutter run."
+     "Install Flutter, Node.js, Java and the Firebase tools named in the README.",
+     "Clone the repository and start the Firebase emulators.",
+     "Load the test residents, then start the app and the console."
     ],
     "features": [
      {
-      "title": "Resident check",
-      "text": "A housing key card is verified before anyone can join."
+      "title": "Key card check",
+      "text": "Staff check a housing key card before anyone can join."
      },
      {
-      "title": "Matching",
-      "text": "Daily swipes, matches and chat."
+      "title": "Discovery and chat",
+      "text": "Residents choose each other, then talk."
      },
      {
-      "title": "Reporting",
-      "text": "Residents can report a user, and admins moderate from a web dashboard."
+      "title": "Safety",
+      "text": "Reports and blocks go to staff."
+     },
+     {
+      "title": "Staff console",
+      "text": "Residents, reports, support and content."
      }
     ],
     "navigation": [
-     "mobile: resident app",
-     "admin: moderation dashboard",
-     "functions: backend",
-     "ml-service: ranking API"
+     "Resident app: discover, matches, chat and profile",
+     "Staff console: dashboard, key cards, residents and safety reports"
     ],
     "examples": [
-     "Run the emulators, sign in with a test phone number and swipe through seeded profiles."
+     "Sign in as a test resident, send a key card for checking and approve it in the console."
     ],
     "troubleshooting": [
      {
-      "title": "The feed is empty",
-      "text": "Check that docker-compose is running the ranking service."
+      "title": "Discovery is empty",
+      "text": "Load the test residents and check that the emulators are running."
      },
      {
-      "title": "Sign-in fails",
-      "text": "Enable Phone authentication in your Firebase project."
+      "title": "Notifications do not arrive",
+      "text": "They need real Firebase settings and have not been tested with a phone."
      }
     ],
     "faq": [
      {
-      "title": "Can anyone join?",
-      "text": "No. It is designed only for verified Qwetu and Qejani residents."
+      "title": "Can I join today?",
+      "text": "No. It is not released, and no residence has confirmed a partnership."
+     },
+     {
+      "title": "Does it cost anything?",
+      "text": "No. Payments are locked off."
      }
     ],
-    "screenshots": []
+    "screenshots": [
+     {
+      "src": "assets/images/projects/swipe-next-door/discover-mobile.jpg",
+      "caption": "Discovery, with a test resident"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/key-card-mobile.jpg",
+      "caption": "Key card check"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/chat-mobile.jpg",
+      "caption": "Chat between test residents"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/staff-dashboard-desktop.jpg",
+      "caption": "Staff dashboard, with test records"
+     },
+     {
+      "src": "assets/images/projects/swipe-next-door/safety-reports-desktop.jpg",
+      "caption": "Safety reports, with a test report"
+     }
+    ]
    }
   },
   {
@@ -2042,13 +3499,13 @@
     "summary": "Find what you need on this site, and get help from Ynot.",
     "gettingStarted": [
      "Start with the featured projects on the home page.",
-     "Use the category filters on the Projects page.",
+     "Use the category filters on the Projects page, then open a project for its pictures, evidence and limits.",
      "Open the chat button to ask Ynot a question in English, Kiswahili, French or Spanish."
     ],
     "features": [
      {
-      "title": "Project catalogue",
-      "text": "Search, filter, galleries, guides and walkthroughs."
+      "title": "Project collection",
+      "text": "Search, filters, and a page with a gallery for every project."
      },
      {
       "title": "Certification library",
@@ -2066,12 +3523,12 @@
     "navigation": [
      "About: experience, education and skills",
      "Certifications: the credential library",
-     "Projects: catalogue, walkthroughs and guides",
+     "Projects: collection, walkthroughs and guides",
      "Expertise: communications and support",
      "Contact: message, email or WhatsApp"
     ],
     "examples": [
-     "Hiring for a POS role? Filter projects by POS, then open the Cheers Hotel walkthrough.",
+     "Hiring for a POS role? Filter projects by Hospitality, then open Cheers Hotel.",
      "Ask Ynot “Which projects use Flutter?”"
     ],
     "troubleshooting": [
@@ -2086,6 +3543,10 @@
     ],
     "faq": [
      {
+      "title": "Why do some projects say Private Repository?",
+      "text": "The project is real, but its source is not public. The page shows what may be shared."
+     },
+     {
       "title": "Does Ynot store my chat?",
       "text": "No. The conversation stays in your browser tab and is cleared when you close it."
      },
@@ -2096,20 +3557,24 @@
     ],
     "screenshots": [
      {
-      "src": "assets/images/opt/portfolio-1.webp",
-      "caption": "Earlier version: home"
+      "src": "assets/images/projects/portfolio-platform/home-desktop.jpg",
+      "caption": "Home page"
      },
      {
-      "src": "assets/images/opt/portfolio-2.webp",
-      "caption": "Earlier version: about"
+      "src": "assets/images/projects/portfolio-platform/projects-desktop.jpg",
+      "caption": "Project collection"
      },
      {
-      "src": "assets/images/opt/portfolio-3.webp",
-      "caption": "Earlier version: projects"
+      "src": "assets/images/projects/portfolio-platform/project-page-desktop.jpg",
+      "caption": "Project page"
      },
      {
-      "src": "assets/images/opt/portfolio-4.webp",
-      "caption": "Earlier version: contact"
+      "src": "assets/images/projects/portfolio-platform/light-theme-desktop.jpg",
+      "caption": "Light theme"
+     },
+     {
+      "src": "assets/images/projects/portfolio-platform/home-mobile.jpg",
+      "caption": "Home page on a phone"
      }
     ]
    }
@@ -2143,7 +3608,7 @@
    "pinned": false,
    "data": {
     "pageTitle": "Projects | Antony Arunga",
-    "description": "Web, mobile, AI, POS and SaaS projects by Antony Arunga, with galleries, user guides, live demos and private walkthroughs."
+    "description": "Business systems, AI, fintech, security, mobile and operating system projects by Antony Arunga, with real screenshots, evidence and links."
    }
   },
   {

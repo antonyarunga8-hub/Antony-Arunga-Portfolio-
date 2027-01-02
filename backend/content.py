@@ -14,7 +14,11 @@ KINDS = {
         'summary': 'long', 'category': 'text', 'filters': 'list', 'technologies': 'list',
         'status': 'text', 'image': 'url', 'imageFit': 'text', 'imageBg': 'text', 'logo': 'url',
         'icon': 'text', 'gallery': 'images', 'links': 'links', 'walkthrough': 'text',
-        'guide': 'text', 'privacy': 'text'}, 'required': ['summary']},
+        'guide': 'text', 'privacy': 'text', 'visibility': 'text', 'tagline': 'text',
+        'problem': 'long', 'solution': 'long', 'capabilities': 'list', 'architecture': 'list',
+        'platforms': 'list', 'security': 'list', 'verification': 'long', 'limitations': 'list',
+        'mark': 'url', 'logoDark': 'url', 'logoSource': 'text',
+        'checked': 'text'}, 'required': ['summary']},
     'experience': {'label': 'Experience', 'fields': {
         'organization': 'text', 'role': 'text', 'employmentType': 'text', 'location': 'text',
         'startDate': 'text', 'endDate': 'text', 'current': 'bool', 'duration': 'text',
@@ -50,6 +54,8 @@ KINDS = {
         'avatar': 'url', 'text': 'long'}, 'required': []},
 }
 CHOICES = {
+    ('project', 'visibility'): ('public', 'private', 'none'),
+    ('project', 'logoSource'): ('official', 'portfolio'),
     ('skill', 'level'): ('Foundational', 'Intermediate', 'Advanced', 'Professional'),
     ('learning', 'type'): ('Completed training', 'Ongoing learning', 'Development programme'),
     ('setting', 'shuffle'): ('daily', 'visit', 'off'),
@@ -69,6 +75,10 @@ def safe_url(value):
     if (scheme and scheme.group(1).lower() not in ('http', 'https', 'mailto')) or value.startswith('//'):
         raise Invalid(f'Not an allowed link: {value[:60]}')
     return value[:500]
+
+
+# Matches the address of a repository, however it is written.
+REPOSITORY = re.compile(r'(github|gitlab|bitbucket)\.(com|org)/', re.I)
 
 
 def _clean(kind, name, type_, value):
@@ -124,6 +134,9 @@ def clean_data(kind, data, partial_of=None):
     missing = [f for f in spec['required'] if not result.get(f)]
     if missing:
         raise Invalid(f'Required: {", ".join(missing)}')
+    if kind == 'project' and result.get('visibility') == 'private' and REPOSITORY.search(
+            json.dumps(result, ensure_ascii=False)):
+        raise Invalid('This project is private, so its record cannot contain a repository address')
     return result
 
 
@@ -186,6 +199,21 @@ def seed():
     return changed
 
 
+def public_link(url):
+    """The link, or nothing when it names a repository outside the public projects.
+
+    Rows in the old `projects` table may still hold addresses of private repositories.
+    """
+    url = str(url or '')
+    if not REPOSITORY.search(url):
+        return url
+    with open(SEED_PATH, encoding='utf-8') as handle:
+        projects = json.load(handle)['project']
+    known = {link['url'].lower() for p in projects if p['data'].get('visibility') == 'public'
+             for link in p['data'].get('links', [])}
+    return url if url.lower().rstrip('/').removesuffix('.git') in known else ''
+
+
 def import_legacy_projects():
     """Copy rows of the old `projects` table the catalogue lacks into the CMS, as drafts."""
     titles = {i.title.lower() for i in ContentItem.query.filter_by(kind='project')}
@@ -197,7 +225,7 @@ def import_legacy_projects():
             continue
         links = []
         try:
-            if row.link:
+            if public_link(row.link):
                 links = [{'label': 'View project', 'url': safe_url(row.link)}]
             image = safe_url(row.image_url)
         except Invalid:
